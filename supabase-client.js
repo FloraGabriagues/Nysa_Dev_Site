@@ -35,6 +35,9 @@
 //   Le drapeau reste dans le navigateur (localStorage), il survit à l'arrêt de l'ordinateur ;
 //   il disparaît si les données du site sont effacées, et il n'existe pas en navigation privée
 //   (il faut alors rouvrir le lien dans la fenêtre). Rien n'est envoyé nulle part.
+//
+// 03/12/2026 : langues supplémentaires (allemand, espagnol, italien). La langue du
+//   compte est reconnue dès qu'elle fait partie de I18N_LANGS (i18n.js).
 // ============================================================================
 
 // ---------------------------------------------------------------------------
@@ -240,7 +243,8 @@ async function requireAuth() {
     if (typeof nysaLang === "function") {
       const pref = session.user.user_metadata ? session.user.user_metadata.lang : null;
       const shown = nysaLang();
-      if ((pref === "en" || pref === "fr") && pref !== shown && !window.__nysaLangFromUrl) {
+      const known = (typeof I18N_LANGS !== "undefined") ? I18N_LANGS : ["en", "fr"];
+      if (known.indexOf(pref) >= 0 && pref !== shown && !window.__nysaLangFromUrl) {
         nysaStoreLang(pref);
         window.location.reload();
         return null;

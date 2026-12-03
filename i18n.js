@@ -24,10 +24,18 @@
 //     son compte : choisie à l'inscription, modifiable dans Paramètres ou par
 //     le sélecteur. Elle s'applique à l'interface et aux e-mails.
 // Pour revenir à un site tout en français : "fr" et false ci-dessous.
+//
+// AUTRES LANGUES (03/12/2026)
+//   Le français et l'anglais restent dans ce fichier. Chaque autre langue a son
+//   propre fichier, i18n/<code>.js (par exemple i18n/de.js), chargé seulement
+//   quand cette langue est choisie. Un texte absent de ce fichier s'affiche en
+//   anglais. Pour activer une langue : ajouter son code dans I18N_LANGS une fois
+//   son fichier en place (fait le 03/12/2026 pour de, es, it).
 // ============================================================================
 var I18N_DEFAULT = "en";
 var I18N_SWITCH = true;
-var I18N_LANGS = ["en", "fr"];
+var I18N_LANGS = ["en", "fr", "de", "es", "it"];
+var I18N_EXTRA = { de: "de-DE", es: "es-ES", it: "it-IT" };   // langues à fichier séparé → format des dates
 var I18N_STORAGE_KEY = "nysa_lang";
 
 var I18N = {
@@ -36,6 +44,9 @@ var I18N = {
   "lang.switch.label":   { fr: "Langue", en: "Language" },
   "lang.en":             { fr: "English", en: "English" },
   "lang.fr":             { fr: "Français", en: "Français" },
+  "lang.de":             { fr: "Deutsch", en: "Deutsch" },
+  "lang.es":             { fr: "Español", en: "Español" },
+  "lang.it":             { fr: "Italiano", en: "Italiano" },
   "login.lang":          { fr: "Langue de l'interface et des e-mails", en: "Language for the interface and emails" },
   "settings.lang.label": { fr: "Langue", en: "Language" },
   "settings.lang.note":  { fr: "Langue de l'interface et des e-mails que vous recevez.", en: "Language of the interface and of the emails you receive." },
@@ -427,6 +438,7 @@ var I18N = {
   "field.perfoCsvConvention": { fr: "Convention Zernike du cas WFE", en: "Zernike convention of the WFE case" },
   "field.qeSpectral":    { fr: "Courbe QE(λ)", en: "QE(λ) curve" },
   "field.pupilFree":     { fr: "Pupille libre", en: "Free pupil" },
+  "field.spectral_curve": { fr: "courbe spectrale ({label})", en: "spectral curve ({label})" },
 
   // ---------------- messages renvoyés par le serveur de simulation ----------------
   "api.server_error":    { fr: "Erreur serveur ({status})", en: "Server error ({status})" },
@@ -1183,6 +1195,98 @@ var I18N_TEXT = {
   "Image de résultat illisible.": "Unreadable result image.",
   "Nouvelle tentative ({a}/{m})…": "Retrying ({a}/{m})…",
   "Serveur injoignable. L'aperçu navigateur reste disponible.": "Server unreachable. The browser preview remains available.",
+  // ---- nouvelle page d'accueil (03/12/2026) ----
+  "Pour les équipes": "For teams",
+  "Méthode": "Method",
+  "Tarifs": "Pricing",
+  "Lecture": "Reading",
+  "Expert": "Expert",
+  "Découverte": "Discovery",
+  "Se connecter": "Sign in",
+  "Essai gratuit": "Free trial",
+  "Expérience n° 0": "Experiment no. 0",
+  "Ou simulez votre propre instrument →": "Or simulate your own instrument →",
+  "Scène réelle": "Real scene",
+  "Vue par votre satellite": "Seen by your satellite",
+  "Fig. 1.": "Fig. 1.",
+  "Aéroport, BD ORTHO IGN. Glissez sur l'image.": "Airport, IGN BD ORTHO. Drag across the image.",
+  "Simuler mes propres images →": "Simulate my own images →",
+  "Carnet d'expériences": "Experiment notebook",
+  "Cinq planches pour comprendre une image satellite.": "Five plates to understand a satellite image.",
+  "Une question, un curseur, une explication. En lecture Découverte ou Expert.": "One question, one slider, one explanation. In Discovery or Expert reading.",
+  "PLANCHE 01": "PLATE 01",
+  "Même GSD, netteté différente ?": "Same GSD, different sharpness?",
+  "Essayer →": "Try it →",
+  "PLANCHE 02": "PLATE 02",
+  "Optique et pixel": "Optics and pixel",
+  "Où sont passés les détails ?": "Where did the details go?",
+  "PLANCHE 03": "PLATE 03",
+  "Voyez-vous le bruit ?": "Can you see the noise?",
+  "PLANCHE 04": "PLATE 04",
+  "Un miroir hexagonal laisse-t-il une signature ?": "Does a hexagonal mirror leave a signature?",
+  "PLANCHE 05": "PLATE 05",
+  "Que cache l’atmosphère ?": "What does the atmosphere hide?",
+  "Bientôt": "Soon",
+  "À venir": "Coming soon",
+  "Simulateur complet": "Full simulator",
+  "Décrivez l'optique, le détecteur et l'orbite. Nysa calcule l'image de chaque bande et ses mesures de qualité, avant que l'instrument existe.": "Describe the optics, the detector and the orbit. Nysa computes the image of each band and its quality metrics, before the instrument exists.",
+  "01 · INSTRUMENT": "01 · INSTRUMENT",
+  "Pupille libre, Zernike, détecteur, bruit, TDI.": "Free pupil, Zernike, detector, noise, TDI.",
+  "02 · ACQUISITION": "02 · ACQUISITION",
+  "Orbite, soleil, temps d'intégration, scène.": "Orbit, sun, integration time, scene.",
+  "03 · MESURES": "03 · METRICS",
+  "Image par bande, MTF, PSF, SNR, révisions.": "Image per band, MTF, PSF, SNR, revisions.",
+  "Essai gratuit du simulateur": "Free trial of the simulator",
+  "Parler de ma mission": "Talk about my mission",
+  "FIG. 2 · BANDE R · MTF 0,14 · SNR 64": "FIG. 2 · R BAND · MTF 0.14 · SNR 64",
+  "RÉV. B": "REV. B",
+  "Pupille": "Pupil",
+  "D 0,12 m · obsc. 0,04": "D 0.12 m · obsc. 0.04",
+  "6,0 µrad · 3,06 m": "6.0 µrad · 3.06 m",
+  "5,5 µm · TDI 8": "5.5 µm · TDI 8",
+  "Orbite": "Orbit",
+  "Bandes": "Bands",
+  "B · V · R · NIR": "B · G · R · NIR",
+  "Lecture Expert": "Expert reading",
+  "Pour concevoir": "To design",
+  "Bureaux d'études, équipes instrument, startups spatiales : comparez des choix de conception sur l'image elle-même, avec des hypothèses écrites et des sources.": "Engineering firms, instrument teams, space startups: compare design choices on the image itself, with written assumptions and sources.",
+  "Lecture Découverte": "Discovery reading",
+  "Pour comprendre": "To understand",
+  "Étudiants, enseignants, curieux : voyez pourquoi une image satellite est nette, floue ou bruitée, en bougeant un seul curseur.": "Students, teachers, curious minds: see why a satellite image is sharp, blurry or noisy, by moving a single slider.",
+  "Ouvrir le carnet": "Open the notebook",
+  "Simulation d'images d'observation de la Terre. Du photon au pixel.": "Earth observation image simulation. From photon to pixel.",
+  "MÉTHODE": "METHOD",
+  "SCÈNES": "SCENES",
+  "CONTACT": "CONTACT",
+  "Mentions légales": "Legal notice",
+  "Confidentialité": "Privacy",
+  "Comparer la scène réelle et l'image simulée": "Compare the real scene and the simulated image",
+  "Quatre réglages. <em>Une image.</em>": "Four settings. <em>One image.</em>",
+  "Et votre instrument ? <em>Décrivez-le, Nysa simule ses images.</em>": "What about your instrument? <em>Describe it, Nysa simulates its images.</em>",
+  "Concevez votre mission,<br/><em>voyez ses images.</em>": "Design your mission,<br/><em>see its images.</em>",
+  "Que verrait <em>votre</em> instrument ?": "What would <em>your</em> instrument see?",
+  "Le bruit domine : l'image grésille. Ajoutez des étages TDI ou agrandissez le miroir.": "Noise dominates: the image is grainy. Add TDI stages or enlarge the mirror.",
+  "SNR = {snr} : bruits de photons et de lecture dominants. Le SNR croît comme √N.": "SNR = {snr}: photon and read noise dominate. SNR grows as √N.",
+  "Le miroir est trop petit pour ce pixel : la lumière s'étale sur plusieurs pixels.": "The mirror is too small for this pixel: the light spreads over several pixels.",
+  "Q = {q} : coupure optique proche de Nyquist ou en dessous, l'optique limite.": "Q = {q}: optical cutoff near or below Nyquist, the optics are the limit.",
+  "Les défauts de polissage du miroir brouillent l'image, même avec un grand miroir.": "Mirror polishing errors blur the image, even with a large mirror.",
+  "WFE = {w} nm RMS : facteur de MTF ≈ {m} (approximation).": "WFE = {w} nm RMS: MTF factor ≈ {m} (approximation).",
+  "C'est maintenant le pixel qui limite : réduisez la taille du pixel au sol.": "Now the pixel is the limit: reduce the ground pixel size.",
+  "Q = {q} < 1 : le pixel limite, repliement de spectre possible.": "Q = {q} < 1: the pixel is the limit, aliasing possible.",
+  "Bel équilibre entre le miroir, le pixel et le bruit : l'avion est net et lisible.": "A good balance between mirror, pixel and noise: the aircraft is sharp and readable.",
+  "Q = {q}, MTF = {mtf}, SNR = {snr} : compromis équilibré.": "Q = {q}, MTF = {mtf}, SNR = {snr}: balanced trade-off.",
+  "Taille du miroir": "Mirror size",
+  "Diamètre de pupille D": "Pupil diameter D",
+  "Taille d'un pixel au sol": "Ground pixel size",
+  "iFoV (GSD à 620 km)": "iFoV (GSD at 620 km)",
+  "Défauts de l'optique": "Optical errors",
+  "Temps de pose": "Exposure time",
+  // ---- menu de gauche, nouvelle organisation (03/12/2026) ----
+  "Nouvelle simulation": "New simulation",
+  "Travail": "Work",
+  "Apprendre": "Learn",
+  "Carnet": "Notebook",
+  "Hypothèses": "Assumptions",
   // ---- éditeur de pupille libre et choix de la forme de pupille (27/11/2026) ----
   "Éditeur de pupille libre": "Free pupil editor",
   "Appliquer à l'instrument": "Apply to the instrument",
@@ -1352,6 +1456,19 @@ var I18N_API_FR = {
 
   var saved = stored();
   var lang = fromUrl || (I18N_LANGS.indexOf(saved) >= 0 ? saved : I18N_DEFAULT);
+
+  // Langue à fichier séparé : ses textes arrivent par i18n/<code>.js, chargé ici
+  // avant la suite de la page (même dossier que ce fichier).
+  var EXTRA_KEYS = {}, EXTRA_TEXT = {};
+  window.nysaAddLang = function(code, keys, texts){
+    if(code !== lang) return;
+    EXTRA_KEYS = keys || {}; EXTRA_TEXT = texts || {};
+  };
+  if(I18N_EXTRA[lang]){
+    var me = document.currentScript && document.currentScript.src;
+    var base = me ? me.replace(/[^\/]*$/, "") : "";
+    document.write('<script src="' + base + 'i18n/' + lang + '.js"><\/script>');
+  }
   // Tant que le basculement n'a pas eu lieu, seul un choix explicite par
   // ?lang= active l'anglais : un visiteur ordinaire reste en français.
   var explicit = !!fromUrl || (I18N_LANGS.indexOf(saved) >= 0);
@@ -1360,12 +1477,14 @@ var I18N_API_FR = {
   window.__nysaLangFromUrl = !!fromUrl;
 
   window.nysaLang = function(){ return lang; };
-  window.nysaLocale = function(){ return lang === "fr" ? "fr-FR" : "en-GB"; };
+  window.nysaLocale = function(){ return lang === "fr" ? "fr-FR" : (I18N_EXTRA[lang] || "en-GB"); };
 
   var missing = {};
   window.t = function(key, vars){
     var entry = I18N[key];
-    var s = entry ? (entry[lang] != null ? entry[lang] : entry.fr) : null;
+    var s = null;
+    if(EXTRA_KEYS[key] != null) s = EXTRA_KEYS[key];
+    else if(entry) s = entry[lang] != null ? entry[lang] : (entry.en != null ? entry.en : entry.fr);
     if(s == null){
       if(!missing[key]){ missing[key] = true; console.warn("Texte manquant dans i18n.js :", key); }
       return key;
@@ -1395,8 +1514,8 @@ var I18N_API_FR = {
     var m = /^courbe spectrale \((.+)\)$/.exec(frLabel);
     if(m){
       var inner = m[1];
-      for(var fr in I18N_TEXT){ if(fr.toLowerCase() === inner){ inner = I18N_TEXT[fr].toLowerCase(); break; } }
-      return "spectral curve (" + inner + ")";
+      for(var fr in I18N_TEXT){ if(fr.toLowerCase() === inner){ inner = txq(fr).toLowerCase(); break; } }
+      return t("field.spectral_curve", { label: inner });
     }
     return txq(frLabel);
   };
@@ -1409,7 +1528,7 @@ var I18N_API_FR = {
   window.tx = function(fr, vars){
     var s = fr;
     if(lang !== "fr" && fr){
-      var en = I18N_TEXT[fr];
+      var en = EXTRA_TEXT[fr] != null ? EXTRA_TEXT[fr] : I18N_TEXT[fr];
       if(en != null) s = en;
       else if(!missingTx[fr]){ missingTx[fr] = true; console.warn("Texte manquant dans i18n.js (I18N_TEXT) :", fr); }
     }
@@ -1417,7 +1536,9 @@ var I18N_API_FR = {
   };
   // Même chose, sans avertissement : unités et valeurs souvent identiques dans les deux langues.
   window.txq = function(fr){
-    return (lang !== "fr" && fr && I18N_TEXT[fr] != null) ? I18N_TEXT[fr] : fr;
+    if(lang === "fr" || !fr) return fr;
+    if(EXTRA_TEXT[fr] != null) return EXTRA_TEXT[fr];
+    return I18N_TEXT[fr] != null ? I18N_TEXT[fr] : fr;
   };
   // Même chose, pour un attribut HTML écrit entre apostrophes.
   window.txa = function(fr, vars){
@@ -1498,6 +1619,9 @@ var I18N_API_FR = {
   // ne s'affichent pas sous Windows). Anglais : drapeau britannique.
   var FLAGS = {
     fr: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='1' height='2' fill='#0055A4'/><rect x='1' width='1' height='2' fill='#fff'/><rect x='2' width='1' height='2' fill='#EF4135'/></svg>",
+    de: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3'><rect width='5' height='1' fill='#000'/><rect y='1' width='5' height='1' fill='#DD0000'/><rect y='2' width='5' height='1' fill='#FFCE00'/></svg>",
+    es: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='#AA151B'/><rect y='0.5' width='3' height='1' fill='#F1BF00'/></svg>",
+    it: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='1' height='2' fill='#009246'/><rect x='1' width='1' height='2' fill='#fff'/><rect x='2' width='1' height='2' fill='#CE2B37'/></svg>",
     en: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='40' fill='#012169'/><path d='M0 0L60 40M60 0L0 40' stroke='#fff' stroke-width='8'/><path d='M0 0L60 40M60 0L0 40' stroke='#C8102E' stroke-width='3'/><path d='M30 0V40M0 20H60' stroke='#fff' stroke-width='13'/><path d='M30 0V40M0 20H60' stroke='#C8102E' stroke-width='8'/></svg>"
   };
   window.nysaFlagSrc = function(code){ return "data:image/svg+xml," + encodeURIComponent(FLAGS[code] || FLAGS.en); };
@@ -1510,6 +1634,22 @@ var I18N_API_FR = {
       host.classList.add("langswitch");
       host.setAttribute("role", "group");
       host.setAttribute("aria-label", t("lang.switch.label"));
+      // Plus de deux langues : un menu déroulant (la rangée de boutons serait trop large).
+      if(I18N_LANGS.length > 2){
+        var sel = document.createElement("select");
+        sel.setAttribute("aria-label", t("lang.switch.label"));
+        I18N_LANGS.forEach(function(code){
+          var o = document.createElement("option");
+          o.value = code; o.textContent = code.toUpperCase() + " · " + t("lang." + code);
+          if(code === lang) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", function(){ setNysaLang(sel.value); });
+        var cur = document.createElement("img");
+        cur.src = window.nysaFlagSrc(lang); cur.alt = ""; cur.width = 16; cur.height = 11;
+        host.appendChild(cur); host.appendChild(sel);
+        return;
+      }
       I18N_LANGS.forEach(function(code){
         var b = document.createElement("button");
         b.type = "button";
@@ -1534,7 +1674,9 @@ var I18N_API_FR = {
       "color:var(--muted-2,#8497AA);cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px}"+
     ".langswitch img{border-radius:2px;display:block}"+
     ".langswitch button:hover{color:var(--paper,#C4D6D4)}"+
-    ".langswitch button[aria-pressed='true']{color:var(--paper,#C4D6D4);border-color:var(--line,#2E4152)}";
+    ".langswitch button[aria-pressed='true']{color:var(--paper,#C4D6D4);border-color:var(--line,#2E4152)}"+
+    ".langswitch{align-items:center}"+
+    ".langswitch select{font:inherit;color:var(--paper,#C4D6D4);background:transparent;border:1px solid var(--line,#2E4152);border-radius:4px;padding:3px 6px;cursor:pointer;margin-left:6px}";
   document.head.appendChild(css);
 
   document.documentElement.lang = lang;

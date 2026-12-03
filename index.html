@@ -3,12 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nysa : simulez les images de votre satellite d'observation de la Terre</title>
-<meta name="description" content="Simulez les images de votre instrument d'observation de la Terre : optique, détecteur, acquisition. Carnet d'expériences et simulateur complet.">
+<meta name="author" content="Flora Gabriagues">
+<!-- Description pour les moteurs de recherche, et aperçu affiché quand
+     l'adresse du site est partagée (e-mail, LinkedIn, messagerie). -->
+<meta name="description" id="metaDesc" data-fr="Simulez des images satellite réalistes à partir de votre instrument : optique, détecteur, atmosphère, acquisition. Analysez MTF, PSF et SNR avec Nysa." content="Simulate realistic satellite images from your instrument's optics, detector, atmosphere and acquisition. Analyze MTF, PSF and SNR with Nysa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nysa">
+<meta property="og:title" content="Satellite Image Simulation and Optical Quality | Nysa">
+<meta property="og:description" content="Simulate realistic satellite images from your instrument's optics, detector, atmosphere and acquisition. Analyze MTF, PSF and SNR with Nysa.">
+<meta property="og:url" content="https://nysa-imaging.com/">
 <link rel="canonical" href="https://nysa-imaging.com/">
+<meta property="og:image" content="https://nysa-imaging.com/apercu-nysa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title data-tx>Simulation d'images satellite et qualité optique | Nysa</title>
+<!-- Traduction : textes et moteur dans i18n.js (langues supplémentaires dans i18n/) -->
+<script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Ccircle%20cx%3D%2224.00%22%20cy%3D%2213.70%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2232.92%22%20cy%3D%2218.85%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2232.92%22%20cy%3D%2229.15%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2224.00%22%20cy%3D%2234.30%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2215.08%22%20cy%3D%2229.15%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2215.08%22%20cy%3D%2218.85%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225.3%22%20fill%3D%22%231D3C8F%22/%3E%3C/svg%3E">
+<!-- Polices hébergées avec le site (dossier fonts/) : aucun appel à Google. -->
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
+:root{--paper:#14213D;--line:#C9C2B3;--muted-2:#61666E;--mono:"IBM Plex Mono",monospace}
+.langswitch select{background:#FFFFFF}
+
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:300 400;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:italic;font-weight:300 400;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
@@ -17,226 +35,284 @@ body{margin:0;background:#F5F2EB;color:#14213D;font-family:"IBM Plex Sans",sans-
 button{font-family:inherit}
 .page{width:1440px;margin:0 auto}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D3C8F;outline-offset:2px}
+
+/* ===== Mise en page adaptative ===== */
+:root{--gut:clamp(16px,4.4vw,64px)}
+.page{width:auto!important;max-width:none;overflow-x:hidden}
+.hero{width:100%!important;height:auto!important;min-height:min(900px,100vh);padding:0 var(--gut) 56px!important}
+.hero-bg{width:100%!important;height:100%!important}
+.hero-row,.nav{max-width:1312px;margin:0 auto}
+.below{width:100%!important;max-width:1440px;margin:0 auto;padding:0 var(--gut)!important}
+.h1{font-size:clamp(32px,3.1vw,44px)!important}
+.h2{font-size:clamp(30px,3.3vw,48px)!important}
+.band-t{font-size:clamp(21px,2vw,28px)!important}
+.cta-t{font-size:clamp(26px,2.5vw,36px)!important}
+.nav-links a,.nav-links span{white-space:nowrap}
+img{max-width:100%}
+
+@media (max-width:1180px){
+  .nav-links a:not(:last-child){display:none}
+  .nav-links a[href="login.html"]{display:inline}
+  .hero-row{gap:40px!important}
+  .hero-left{width:340px!important}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .own{flex-direction:column!important;align-items:flex-start!important;gap:40px!important}
+  .own-right{flex:1 1 auto!important;flex-wrap:wrap}
+  .band,.carnet-head,.cta{flex-wrap:wrap}
+}
+/* Une colonne : titre, puis image, puis curseurs (on voit l'image en bougeant les réglages) */
+@media (max-width:960px){
+  .hero-row{flex-direction:column!important;gap:0!important;padding-top:28px!important}
+  .hero-left{display:contents}
+  .hero-left>*{order:2;width:100%;max-width:640px}
+  .hero-left>:nth-child(-n+2){order:0}
+  .hero-fig{order:1;margin:20px 14px 36px!important;width:calc(100% - 28px)}
+}
+@media (max-width:760px){
+  .lecture{display:none!important}
+  .nav{padding:14px 0!important}
+  .chip{font-size:10px!important;padding:3px 6px!important;top:8px!important;letter-spacing:.04em!important}
+  .chip:first-of-type{left:8px!important}.chip:last-of-type{right:8px!important}
+  .hero-fig figcaption{flex-direction:column;gap:6px}
+  /* Carnet : vignettes en bandeau défilant */
+  .tiles{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:72%;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-right:calc(-1 * var(--gut));padding-right:var(--gut)}
+  .tiles>a{scroll-snap-align:start}
+  .steps{grid-template-columns:1fr!important;gap:12px!important}
+  .readings{grid-template-columns:1fr!important;gap:36px!important;padding:56px 0!important}
+  .own{margin-top:64px!important;padding:40px 0!important}
+  .own-right{flex-direction:column!important;align-items:stretch!important;width:100%}
+  .own-fig,.cartouche{width:100%!important;max-width:340px}
+  .own-fig{margin:10px}
+  .cta{padding:32px 24px!important}
+  .foot{grid-template-columns:1fr 1fr!important}
+  .foot>div{border-right:0!important;border-bottom:1px solid #14213D}
+  .foot>div:first-child{grid-column:1/-1}
+  .band a,.cta a,.own a{flex:1 1 auto;text-align:center}
+}
+@media (max-width:600px){
+  .nav{align-items:flex-start!important}
+  .nav-links{flex-wrap:wrap;justify-content:flex-end;gap:8px 12px!important;max-width:70%}
+  .nav-links a:last-child{padding:8px 14px!important;font-size:14px}
+}
+@media (max-width:440px){
+  .nav-links a[href="login.html"]{display:none}
+  .tiles{grid-auto-columns:84%}
+  .foot{grid-template-columns:1fr!important}
+  .own-right a,.own .steps+div{flex-direction:column}
+}
 </style>
 </head>
 <body>
 <!-- Aperçu : page d'accueil "papier et encre bleue". Images de la démo précalculées (grille 4 GSD x 7 flous + bruit). -->
 <div class="page">
-
-<div style="position:relative;width:1440px;height:900px;box-sizing:border-box;overflow:hidden;background:#F5F2EB;padding:0 64px">
-<svg width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none">
-<g stroke="#1D3C8F" fill="none" stroke-opacity=".09"><path d="M-100 0 Q 20 450 -100 900"/><path d="M60 0 Q 180 450 60 900"/><path d="M220 0 Q 340 450 220 900"/><path d="M380 0 Q 500 450 380 900"/><path d="M540 0 Q 660 450 540 900"/><path d="M700 0 Q 820 450 700 900"/><path d="M860 0 Q 980 450 860 900"/><path d="M1020 0 Q 1140 450 1020 900"/><path d="M1180 0 Q 1300 450 1180 900"/><path d="M1340 0 Q 1460 450 1340 900"/><path d="M1500 0 Q 1620 450 1500 900"/><path d="M0 80 Q 720 20 1440 80"/><path d="M0 200 Q 720 140 1440 200"/><path d="M0 320 Q 720 260 1440 320"/><path d="M0 440 Q 720 380 1440 440"/><path d="M0 560 Q 720 500 1440 560"/><path d="M0 680 Q 720 620 1440 680"/><path d="M0 800 Q 720 740 1440 800"/><path d="M0 920 Q 720 860 1440 920"/></g>
-<g stroke="#1D3C8F" fill="none">
-<path d="M380 900 L1220 0 L1440 0 L1440 120 L760 900 Z" fill="#1D3C8F" fill-opacity=".045" stroke="none"/>
-<line x1="380" y1="900" x2="1220" y2="0" stroke-opacity=".3"/><line x1="760" y1="900" x2="1440" y2="120" stroke-opacity=".3"/>
-<line x1="570" y1="900" x2="1330" y2="60" stroke-opacity=".35" stroke-dasharray="8 6"/>
-<ellipse cx="560" cy="520" rx="800" ry="250" stroke-opacity=".12" transform="rotate(-14 560 520)"/>
+<div class="hero" style="position:relative;width:1440px;height:900px;box-sizing:border-box;overflow:hidden;background:#F5F2EB;padding:0 64px">
+<svg aria-hidden="true" class="hero-bg" height="100%" preserveaspectratio="xMidYMid slice" style="position:absolute;inset:0;z-index:0;pointer-events:none" viewbox="0 0 1440 900" width="100%">
+<g fill="none" stroke="#1D3C8F" stroke-opacity=".09"><path d="M-100 0 Q 20 450 -100 900"></path><path d="M60 0 Q 180 450 60 900"></path><path d="M220 0 Q 340 450 220 900"></path><path d="M380 0 Q 500 450 380 900"></path><path d="M540 0 Q 660 450 540 900"></path><path d="M700 0 Q 820 450 700 900"></path><path d="M860 0 Q 980 450 860 900"></path><path d="M1020 0 Q 1140 450 1020 900"></path><path d="M1180 0 Q 1300 450 1180 900"></path><path d="M1340 0 Q 1460 450 1340 900"></path><path d="M1500 0 Q 1620 450 1500 900"></path><path d="M0 80 Q 720 20 1440 80"></path><path d="M0 200 Q 720 140 1440 200"></path><path d="M0 320 Q 720 260 1440 320"></path><path d="M0 440 Q 720 380 1440 440"></path><path d="M0 560 Q 720 500 1440 560"></path><path d="M0 680 Q 720 620 1440 680"></path><path d="M0 800 Q 720 740 1440 800"></path><path d="M0 920 Q 720 860 1440 920"></path></g>
+<g fill="none" stroke="#1D3C8F">
+<path d="M380 900 L1220 0 L1440 0 L1440 120 L760 900 Z" fill="#1D3C8F" fill-opacity=".045" stroke="none"></path>
+<line stroke-opacity=".3" x1="380" x2="1220" y1="900" y2="0"></line><line stroke-opacity=".3" x1="760" x2="1440" y1="900" y2="120"></line>
+<line stroke-dasharray="8 6" stroke-opacity=".35" x1="570" x2="1330" y1="900" y2="60"></line>
+<ellipse cx="560" cy="520" rx="800" ry="250" stroke-opacity=".12" transform="rotate(-14 560 520)"></ellipse>
 </g>
-<circle cx="1205" cy="190" r="4" fill="#1D3C8F"/><circle cx="1205" cy="190" r="11" fill="none" stroke="#1D3C8F" stroke-opacity=".3"/>
+<circle cx="1205" cy="190" fill="#1D3C8F" r="4"></circle><circle cx="1205" cy="190" fill="none" r="11" stroke="#1D3C8F" stroke-opacity=".3"></circle>
 </svg>
-<div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #14213D">
-<div style="display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#14213D" stroke-width="3.2"><circle cx="24" cy="13.7" r="9.7"/><circle cx="32.92" cy="18.85" r="9.7"/><circle cx="32.92" cy="29.15" r="9.7"/><circle cx="24" cy="34.3" r="9.7"/><circle cx="15.08" cy="29.15" r="9.7"/><circle cx="15.08" cy="18.85" r="9.7"/></g><circle cx="24" cy="24" r="5.3" fill="#1D3C8F"/></svg><span style="font-family:'Source Serif 4',serif;font-weight:600;font-size:24px">Nysa</span></div>
-<div style="display:flex;align-items:center;gap:24px;font-size:15px"><a href="#carnet" style="color:inherit;text-decoration:none">Carnet</a><a href="#own" style="color:inherit;text-decoration:none">Pour les équipes</a><a href="hypotheses.html" style="color:inherit;text-decoration:none">Méthode</a><a href="#own" style="color:inherit;text-decoration:none">Tarifs</a>
-<span style="display:inline-flex;align-items:center;gap:8px;border:1px solid #14213D;padding:3px 4px 3px 10px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">Lecture</span>
-<button type="button" data-on-click="setExplain" style="border:0;padding:5px 10px;font-size:13.5px;cursor:pointer;{{ navExplain }}">Découverte</button><button type="button" data-on-click="setExpert" style="border:0;padding:5px 10px;font-size:13.5px;cursor:pointer;{{ navExpert }}">Expert</button></span>
-<a href="login.html" style="color:inherit;text-decoration:none">Se connecter</a><a href="espace-personnel.html?invite=1" style="background:#1D3C8F;color:#FFFFFF;text-decoration:none;padding:10px 18px;font-weight:600">Essai gratuit</a></div>
+<div class="nav" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #14213D">
+<div style="display:flex;align-items:center;gap:10px"><svg aria-hidden="true" height="28" viewbox="0 0 48 48" width="28"><g fill="none" stroke="#14213D" stroke-width="3.2"><circle cx="24" cy="13.7" r="9.7"></circle><circle cx="32.92" cy="18.85" r="9.7"></circle><circle cx="32.92" cy="29.15" r="9.7"></circle><circle cx="24" cy="34.3" r="9.7"></circle><circle cx="15.08" cy="29.15" r="9.7"></circle><circle cx="15.08" cy="18.85" r="9.7"></circle></g><circle cx="24" cy="24" fill="#1D3C8F" r="5.3"></circle></svg><span style="font-family:'Source Serif 4',serif;font-weight:600;font-size:24px">Nysa</span></div>
+<div class="nav-links" style="display:flex;align-items:center;gap:24px;font-size:15px"><a data-tx href="#carnet" style="color:inherit;text-decoration:none">Carnet</a><a data-tx href="#own" style="color:inherit;text-decoration:none">Pour les équipes</a><a data-tx href="hypotheses.html" style="color:inherit;text-decoration:none">Méthode</a><a data-tx href="#own" style="color:inherit;text-decoration:none">Tarifs</a>
+<span class="lecture" style="display:inline-flex;align-items:center;gap:8px;border:1px solid #14213D;padding:3px 4px 3px 10px"><span data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">Lecture</span>
+<button data-on-click="setExplain" data-tx style="border:0;padding:5px 10px;font-size:13.5px;cursor:pointer;{{ navExplain }}" type="button">Découverte</button><button data-on-click="setExpert" data-tx style="border:0;padding:5px 10px;font-size:13.5px;cursor:pointer;{{ navExpert }}" type="button">Expert</button></span>
+<span data-lang-switch></span><a data-tx href="login.html" style="color:inherit;text-decoration:none">Se connecter</a><a data-tx href="espace-personnel.html?invite=1" style="background:#1D3C8F;color:#FFFFFF;text-decoration:none;padding:10px 18px;font-weight:600">Essai gratuit</a></div>
 </div>
-<div style="position:relative;z-index:1;display:flex;gap:64px;padding-top:38px;align-items:flex-start">
-<div style="width:420px;flex:none"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F;margin-bottom:10px">Expérience n° 0</div>
-<h1 style="font-family:'Source Serif 4',serif;font-weight:300;font-size:44px;line-height:1.04;letter-spacing:-.02em;margin:0 0 20px">Quatre réglages. <em style="color:#1D3C8F">Une image.</em></h1><div style="margin-bottom:10px">
+<div class="hero-row" style="position:relative;z-index:1;display:flex;gap:64px;padding-top:38px;align-items:flex-start">
+<div class="hero-left" style="width:420px;flex:none"><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F;margin-bottom:10px">Expérience n° 0</div>
+<h1 class="h1" data-txh="Quatre réglages. &lt;em&gt;Une image.&lt;/em&gt;" style="font-family:'Source Serif 4',serif;font-weight:300;font-size:44px;line-height:1.04;letter-spacing:-.02em;margin:0 0 20px">Quatre réglages. <em style="color:#1D3C8F">Une image.</em></h1><div style="margin-bottom:10px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px"><label for="D">{{ lD }}</label><span style="font-family:'IBM Plex Mono',monospace;font-size:17px;color:#1D3C8F">{{ vD }}</span></div>
-<input id="D" type="range" min="0.2" max="1" step="0.05" value="{{ D }}" data-on-input="onD" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0">
+<input data-on-input="onD" id="D" max="1" min="0.2" step="0.05" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0" type="range" value="{{ D }}"/>
 </div><div style="margin-bottom:10px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px"><label for="g">{{ lG }}</label><span style="font-family:'IBM Plex Mono',monospace;font-size:17px;color:#1D3C8F">{{ vG }}</span></div>
-<input id="g" type="range" min="0" max="3" step="1" value="{{ g }}" data-on-input="onG" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0">
+<input data-on-input="onG" id="g" max="3" min="0" step="1" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0" type="range" value="{{ g }}"/>
 </div><div style="margin-bottom:10px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px"><label for="W">{{ lW }}</label><span style="font-family:'IBM Plex Mono',monospace;font-size:17px;color:#1D3C8F">{{ vW }}</span></div>
-<input id="W" type="range" min="0" max="150" step="10" value="{{ W }}" data-on-input="onW" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0">
+<input data-on-input="onW" id="W" max="150" min="0" step="10" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0" type="range" value="{{ W }}"/>
 </div><div style="margin-bottom:10px">
 <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px"><label for="tdi">{{ lT }}</label><span style="font-family:'IBM Plex Mono',monospace;font-size:17px;color:#1D3C8F">{{ vT }}</span></div>
-<input id="tdi" type="range" min="1" max="20" step="1" value="{{ tdi }}" data-on-input="onT" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0">
+<input data-on-input="onT" id="tdi" max="20" min="1" step="1" style="width:100%;height:26px;accent-color:#1D3C8F;cursor:pointer;margin:2px 0 0" type="range" value="{{ tdi }}"/>
 </div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #14213D;border-bottom:1px solid #D6D1C4;margin-top:6px"><div style="padding:8px 0"><div style="font-size:12px;color:#4A4F55">GSD</div><div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#14213D">{{ gsd }}</div></div><div style="padding:8px 0"><div style="font-size:12px;color:#4A4F55">MTF Nyq.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#1D3C8F">{{ mtf }}</div></div><div style="padding:8px 0"><div style="font-size:12px;color:#4A4F55">Q</div><div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#14213D">{{ q }}</div></div><div style="padding:8px 0"><div style="font-size:12px;color:#4A4F55">SNR</div><div style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#14213D">{{ snr }}</div></div></div><p style="margin:10px 0 0;font-size:15px;min-height:46px">{{ readout }}</p>
-<a href="#own" style="display:inline-block;margin-top:8px;font-size:14.5px;font-weight:600;color:#1D3C8F;text-decoration:underline;text-underline-offset:3px">Ou simulez votre propre instrument →</a></div>
-<figure style="flex:1;margin:26px 26px 0 0;position:relative"><span style="position:absolute;width:18px;height:18px;top:-14px;left:-14px;border-top:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:18px;height:18px;top:-14px;right:-14px;border-top:1px solid;border-right:1px solid;border-color:#14213D"></span><span style="position:absolute;width:18px;height:18px;bottom:-14px;left:-14px;border-bottom:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:18px;height:18px;bottom:-14px;right:-14px;border-bottom:1px solid;border-right:1px solid;border-color:#14213D"></span><div style="background:#FFFFFF;padding:10px;box-shadow:0 1px 2px rgba(20,33,61,.1),0 22px 50px rgba(20,33,61,.14)"><div style="position:relative;width:100%;aspect-ratio:717/502;overflow:hidden;background:#000">
-<img src="img/accueil/source.jpg" alt="Scène réelle" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated">
+<a data-tx href="#own" style="display:inline-block;margin-top:8px;font-size:14.5px;font-weight:600;color:#1D3C8F;text-decoration:underline;text-underline-offset:3px">Ou simulez votre propre instrument →</a></div>
+<figure class="hero-fig" style="flex:1;margin:26px 26px 0 0;position:relative"><span style="position:absolute;width:18px;height:18px;top:-14px;left:-14px;border-top:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:18px;height:18px;top:-14px;right:-14px;border-top:1px solid;border-right:1px solid;border-color:#14213D"></span><span style="position:absolute;width:18px;height:18px;bottom:-14px;left:-14px;border-bottom:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:18px;height:18px;bottom:-14px;right:-14px;border-bottom:1px solid;border-right:1px solid;border-color:#14213D"></span><div style="background:#FFFFFF;padding:10px;box-shadow:0 1px 2px rgba(20,33,61,.1),0 22px 50px rgba(20,33,61,.14)"><div style="position:relative;width:100%;aspect-ratio:717/502;overflow:hidden;background:#000">
+<img alt="Scène réelle" src="img/accueil/source.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated"/>
 <div style="position:absolute;inset:0;isolation:isolate;clip-path:inset(0 0 0 {{ wipe }}%)">
-<img src="{{ simSrc }}" alt="Image simulée" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated">
-<img src="{{ noiseSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;mix-blend-mode:overlay;opacity:{{ nop }}">
+<img alt="Image simulée" src="{{ simSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated"/>
+<img alt="" src="{{ noiseSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;mix-blend-mode:overlay;opacity:{{ nop }}"/>
 </div>
 <div style="position:absolute;top:0;bottom:0;left:{{ wipe }}%;width:1px;background:#FFFFFF;pointer-events:none"></div>
 <div style="position:absolute;top:50%;left:{{ wipe }}%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid #FFFFFF;background:rgba(20,33,61,.55);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;pointer-events:none">⟷</div>
-<span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#14213D;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;pointer-events:none">Scène réelle</span>
-<span style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:#14213D;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;pointer-events:none">Vue par votre satellite</span>
-<input type="range" min="0" max="100" value="{{ wipe }}" data-on-input="onWipe" aria-label="Comparer la scène réelle et l'image simulée" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize">
+<span class="chip" data-tx style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#14213D;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;pointer-events:none">Scène réelle</span>
+<span class="chip" data-tx style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:#14213D;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;pointer-events:none">Vue par votre satellite</span>
+<input aria-label="Comparer la scène réelle et l'image simulée" data-on-input="onWipe" data-tx-aria max="100" min="0" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize" type="range" value="{{ wipe }}"/>
 </div></div>
-<figcaption style="display:flex;justify-content:space-between;margin-top:24px;font-size:13px;color:#4A4F55"><span><b style="color:#14213D">Fig. 1.</b> Aéroport, BD ORTHO IGN. Glissez sur l'image.</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">620 KM · GSD {{ gsd }}</span></figcaption></figure>
+<figcaption style="display:flex;justify-content:space-between;margin-top:24px;font-size:13px;color:#4A4F55"><span><b data-tx style="color:#14213D">Fig. 1.</b> <span data-tx>Aéroport, BD ORTHO IGN. Glissez sur l'image.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">620 KM · GSD {{ gsd }}</span></figcaption></figure>
 </div>
-</div><div style="width:1440px;box-sizing:border-box;padding:0 64px 0;background:#F5F2EB;color:#14213D;font-family:'IBM Plex Sans',sans-serif">
-
-<div style="display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1.5px solid #14213D;border-bottom:1px solid #D6D1C4;padding:22px 0">
-<div style="font-family:'Source Serif 4',serif;font-weight:300;font-size:28px">Et votre instrument ? <em style="color:#1D3C8F">Décrivez-le, Nysa simule ses images.</em></div>
-<a href="espace-personnel.html?invite=1" style="flex:none;background:#1D3C8F;color:#FFFFFF;text-decoration:none;padding:12px 20px;font-weight:600">Simuler mes propres images →</a>
+</div><div class="below" style="width:1440px;box-sizing:border-box;padding:0 64px 0;background:#F5F2EB;color:#14213D;font-family:'IBM Plex Sans',sans-serif">
+<div class="band" style="display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1.5px solid #14213D;border-bottom:1px solid #D6D1C4;padding:22px 0">
+<div class="band-t" data-txh="Et votre instrument ? &lt;em&gt;Décrivez-le, Nysa simule ses images.&lt;/em&gt;" style="font-family:'Source Serif 4',serif;font-weight:300;font-size:28px">Et votre instrument ? <em style="color:#1D3C8F">Décrivez-le, Nysa simule ses images.</em></div>
+<a data-tx href="espace-personnel.html?invite=1" style="flex:none;background:#1D3C8F;color:#FFFFFF;text-decoration:none;padding:12px 20px;font-weight:600">Simuler mes propres images →</a>
 </div>
-
 <div id="carnet" style="padding-top:80px">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
-<div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Carnet d'expériences</div>
-<h2 style="font-family:'Source Serif 4',serif;font-weight:300;font-size:44px;line-height:1.08;margin:10px 0 0;max-width:24ch">Cinq planches pour comprendre une image satellite.</h2></div>
-<p style="margin:0;max-width:34ch;color:#4A4F55;font-size:15px">Une question, un curseur, une explication. En lecture Découverte ou Expert.</p>
+<div class="carnet-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
+<div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Carnet d'expériences</div>
+<h2 class="h2" data-tx style="font-family:'Source Serif 4',serif;font-weight:300;font-size:44px;line-height:1.08;margin:10px 0 0;max-width:24ch">Cinq planches pour comprendre une image satellite.</h2></div>
+<p data-tx style="margin:0;max-width:34ch;color:#4A4F55;font-size:15px">Une question, un curseur, une explication. En lecture Découverte ou Expert.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px"><a href="#carnet" style="display:flex;flex-direction:column;text-decoration:none;color:#14213D;background:#FFFFFF;border:1px solid #D6D1C4;padding:10px">
-<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img src="img/accueil/carnet-001.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"></div>
+<div class="tiles" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px"><a href="#carnet" style="display:flex;flex-direction:column;text-decoration:none;color:#14213D;background:#FFFFFF;border:1px solid #D6D1C4;padding:10px">
+<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img alt="" src="img/accueil/carnet-001.jpg" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"/></div>
 <div style="padding:12px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1">
-<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span>PLANCHE 01</span><span>Optique</span></div>
-<div style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Même GSD, netteté différente ?</div>
-<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">2 min</span><span style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span data-tx>PLANCHE 01</span><span data-tx>Optique</span></div>
+<div data-tx style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Même GSD, netteté différente ?</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">2 min</span><span data-tx style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
 </div></a><a href="#carnet" style="display:flex;flex-direction:column;text-decoration:none;color:#14213D;background:#FFFFFF;border:1px solid #D6D1C4;padding:10px">
-<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img src="img/accueil/carnet-002.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"></div>
+<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img alt="" src="img/accueil/carnet-002.jpg" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"/></div>
 <div style="padding:12px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1">
-<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span>PLANCHE 02</span><span>Optique et pixel</span></div>
-<div style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Où sont passés les détails ?</div>
-<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">2 min</span><span style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span data-tx>PLANCHE 02</span><span data-tx>Optique et pixel</span></div>
+<div data-tx style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Où sont passés les détails ?</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">2 min</span><span data-tx style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
 </div></a><a href="#carnet" style="display:flex;flex-direction:column;text-decoration:none;color:#14213D;background:#FFFFFF;border:1px solid #D6D1C4;padding:10px">
-<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img src="img/accueil/carnet-003.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"></div>
+<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img alt="" src="img/accueil/carnet-003.jpg" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"/></div>
 <div style="padding:12px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1">
-<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span>PLANCHE 03</span><span>Détecteur</span></div>
-<div style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Voyez-vous le bruit ?</div>
-<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">2 min</span><span style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span data-tx>PLANCHE 03</span><span data-tx>Détecteur</span></div>
+<div data-tx style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Voyez-vous le bruit ?</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">2 min</span><span data-tx style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
 </div></a><a href="#carnet" style="display:flex;flex-direction:column;text-decoration:none;color:#14213D;background:#FFFFFF;border:1px solid #D6D1C4;padding:10px">
-<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img src="img/accueil/carnet-004.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"></div>
+<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img alt="" src="img/accueil/carnet-004.png" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"/></div>
 <div style="padding:12px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1">
-<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span>PLANCHE 04</span><span>Optique</span></div>
-<div style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Un miroir hexagonal laisse-t-il une signature ?</div>
-<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">3 min</span><span style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span data-tx>PLANCHE 04</span><span data-tx>Optique</span></div>
+<div data-tx style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Un miroir hexagonal laisse-t-il une signature ?</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">3 min</span><span data-tx style="color:#1D3C8F;font-weight:600">Essayer →</span></div>
 </div></a><a href="#carnet" style="display:flex;flex-direction:column;text-decoration:none;color:#14213D;background:#FFFFFF;border:1px solid #D6D1C4;padding:10px">
-<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img src="img/accueil/carnet-005.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"></div>
+<div style="position:relative;aspect-ratio:4/3;background:#14213D"><img alt="" src="img/accueil/carnet-005.jpg" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"/></div>
 <div style="padding:12px 4px 4px;display:flex;flex-direction:column;gap:6px;flex:1">
-<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span>PLANCHE 05</span><span>Atmosphère</span></div>
-<div style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Que cache l’atmosphère ?</div>
-<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">Bientôt</span><span style="color:#1D3C8F;font-weight:600">À venir</span></div>
+<div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55"><span data-tx>PLANCHE 05</span><span data-tx>Atmosphère</span></div>
+<div data-tx style="font-family:'Source Serif 4',serif;font-size:21px;line-height:1.2;flex:1">Que cache l’atmosphère ?</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D6D1C4;padding-top:8px;margin-top:4px;font-size:13.5px"><span data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">Bientôt</span><span data-tx style="color:#1D3C8F;font-weight:600">À venir</span></div>
 </div></a></div>
 </div>
-
-<div id="own" style="position:relative;margin-top:96px;padding:56px 0;border-top:1.5px solid #14213D;border-bottom:1px solid #D6D1C4;display:flex;gap:64px;align-items:center;overflow:hidden">
-<svg width="1312" height="520" viewBox="0 0 1312 520" aria-hidden="true" style="position:absolute;left:0;top:0;z-index:0;pointer-events:none"><ellipse cx="900" cy="300" rx="700" ry="180" fill="none" stroke="#1D3C8F" stroke-opacity=".10" transform="rotate(-10 900 300)"/></svg>
+<div class="own" id="own" style="position:relative;margin-top:96px;padding:56px 0;border-top:1.5px solid #14213D;border-bottom:1px solid #D6D1C4;display:flex;gap:64px;align-items:center;overflow:hidden">
+<svg aria-hidden="true" height="100%" preserveaspectratio="xMidYMid slice" style="position:absolute;left:0;top:0;z-index:0;pointer-events:none" viewbox="0 0 1312 520" width="100%"><ellipse cx="900" cy="300" fill="none" rx="700" ry="180" stroke="#1D3C8F" stroke-opacity=".10" transform="rotate(-10 900 300)"></ellipse></svg>
 <div style="position:relative;flex:1">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Simulateur complet</div>
-<h2 style="font-family:'Source Serif 4',serif;font-weight:300;font-size:48px;line-height:1.05;margin:10px 0 18px">Concevez votre mission,<br><em style="color:#1D3C8F">voyez ses images.</em></h2>
-<p style="margin:0 0 24px;font-size:17px;color:#4A4F55;max-width:46ch">Décrivez l'optique, le détecteur et l'orbite. Nysa calcule l'image de chaque bande et ses mesures de qualité, avant que l'instrument existe.</p>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:28px;border-top:1px solid #D6D1C4;padding-top:16px">
-<div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1D3C8F">01 · INSTRUMENT</div><div style="font-size:14.5px;margin-top:4px">Pupille libre, Zernike, détecteur, bruit, TDI.</div></div>
-<div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1D3C8F">02 · ACQUISITION</div><div style="font-size:14.5px;margin-top:4px">Orbite, soleil, temps d'intégration, scène.</div></div>
-<div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1D3C8F">03 · MESURES</div><div style="font-size:14.5px;margin-top:4px">Image par bande, MTF, PSF, SNR, révisions.</div></div>
+<div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Simulateur complet</div>
+<h2 class="h2" data-txh="Concevez votre mission,&lt;br/&gt;&lt;em&gt;voyez ses images.&lt;/em&gt;" style="font-family:'Source Serif 4',serif;font-weight:300;font-size:48px;line-height:1.05;margin:10px 0 18px">Concevez votre mission,<br/><em style="color:#1D3C8F">voyez ses images.</em></h2>
+<p data-tx style="margin:0 0 24px;font-size:17px;color:#4A4F55;max-width:46ch">Décrivez l'optique, le détecteur et l'orbite. Nysa calcule l'image de chaque bande et ses mesures de qualité, avant que l'instrument existe.</p>
+<div class="steps" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:28px;border-top:1px solid #D6D1C4;padding-top:16px">
+<div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1D3C8F">01 · INSTRUMENT</div><div data-tx style="font-size:14.5px;margin-top:4px">Pupille libre, Zernike, détecteur, bruit, TDI.</div></div>
+<div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1D3C8F">02 · ACQUISITION</div><div data-tx style="font-size:14.5px;margin-top:4px">Orbite, soleil, temps d'intégration, scène.</div></div>
+<div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#1D3C8F">03 · MESURES</div><div data-tx style="font-size:14.5px;margin-top:4px">Image par bande, MTF, PSF, SNR, révisions.</div></div>
 </div>
-<div style="display:flex;gap:12px"><a href="espace-personnel.html?invite=1" style="background:#1D3C8F;color:#FFFFFF;text-decoration:none;padding:14px 22px;font-weight:600">Essai gratuit du simulateur</a><a href="mailto:contact@nysa-imaging.com?subject=Ma%20mission" style="color:#14213D;text-decoration:none;padding:13px 22px;border:1.5px solid #14213D;font-weight:500">Parler de ma mission</a></div>
+<div style="display:flex;gap:12px"><a data-tx href="espace-personnel.html?invite=1" style="background:#1D3C8F;color:#FFFFFF;text-decoration:none;padding:14px 22px;font-weight:600">Essai gratuit du simulateur</a><a data-tx href="mailto:contact@nysa-imaging.com?subject=Ma%20mission" style="color:#14213D;text-decoration:none;padding:13px 22px;border:1.5px solid #14213D;font-weight:500">Parler de ma mission</a></div>
 </div>
-<div style="position:relative;display:flex;gap:28px;align-items:flex-end;flex:none">
-<div style="position:relative;width:260px"><span style="position:absolute;width:14px;height:14px;top:-10px;left:-10px;border-top:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:14px;height:14px;top:-10px;right:-10px;border-top:1px solid;border-right:1px solid;border-color:#14213D"></span><span style="position:absolute;width:14px;height:14px;bottom:-10px;left:-10px;border-bottom:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:14px;height:14px;bottom:-10px;right:-10px;border-bottom:1px solid;border-right:1px solid;border-color:#14213D"></span><div style="background:#FFFFFF;padding:10px;box-shadow:0 1px 2px rgba(20,33,61,.1),0 22px 50px rgba(20,33,61,.14)"><div style="aspect-ratio:1/1;background:#14213D"><img src="img/accueil/carnet-002.jpg" alt="Image simulée du prototype" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"></div></div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;margin-top:16px">FIG. 2 · BANDE R · MTF 0,14 · SNR 64</div></div>
-<div style="border:1.5px solid #14213D;background:#FFFFFF;width:300px">
-<div style="padding:10px 12px;border-bottom:1.5px solid #14213D;display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Source Serif 4',serif;font-size:20px">Prototype 12U</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">RÉV. B</span></div>
-<div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Pupille</span><span style="font-family:'IBM Plex Mono',monospace">D 0,12 m · obsc. 0,04</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">iFoV / GSD</span><span style="font-family:'IBM Plex Mono',monospace">6,0 µrad · 3,06 m</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Pixel</span><span style="font-family:'IBM Plex Mono',monospace">5,5 µm · TDI 8</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">WFE RMS</span><span style="font-family:'IBM Plex Mono',monospace">40 nm</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Orbite</span><span style="font-family:'IBM Plex Mono',monospace">510 km</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Bandes</span><span style="font-family:'IBM Plex Mono',monospace">B · V · R · NIR</span></div>
-</div>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;padding:80px 0">
-<div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Lecture Expert</div>
-<h3 style="font-family:'Source Serif 4',serif;font-weight:400;font-size:30px;margin:8px 0 10px">Pour concevoir</h3>
-<p style="margin:0;color:#4A4F55">Bureaux d'études, équipes instrument, startups spatiales : comparez des choix de conception sur l'image elle-même, avec des hypothèses écrites et des sources.</p></div>
-<div><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Lecture Découverte</div>
-<h3 style="font-family:'Source Serif 4',serif;font-weight:400;font-size:30px;margin:8px 0 10px">Pour comprendre</h3>
-<p style="margin:0;color:#4A4F55">Étudiants, enseignants, curieux : voyez pourquoi une image satellite est nette, floue ou bruitée, en bougeant un seul curseur.</p></div>
-</div>
-
-<div style="position:relative;background:#14213D;color:#F5F2EB;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden">
-<svg width="1312" height="200" viewBox="0 0 1312 200" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><g stroke="#F5F2EB" stroke-opacity=".08" fill="none"><path d="M0 0 Q 60 100 0 200"/><path d="M120 0 Q 180 100 120 200"/><path d="M240 0 Q 300 100 240 200"/><path d="M360 0 Q 420 100 360 200"/><path d="M480 0 Q 540 100 480 200"/><path d="M600 0 Q 660 100 600 200"/><path d="M720 0 Q 780 100 720 200"/><path d="M840 0 Q 900 100 840 200"/><path d="M960 0 Q 1020 100 960 200"/><path d="M1080 0 Q 1140 100 1080 200"/><path d="M1200 0 Q 1260 100 1200 200"/><path d="M1320 0 Q 1380 100 1320 200"/></g></svg>
-<div style="position:relative;font-family:'Source Serif 4',serif;font-weight:300;font-size:36px;line-height:1.1">Que verrait <em>votre</em> instrument ?</div>
-<div style="position:relative;display:flex;gap:12px"><a href="espace-personnel.html?invite=1" style="background:#F5F2EB;color:#14213D;text-decoration:none;padding:14px 22px;font-weight:600">Essai gratuit</a><a href="#carnet" style="color:#F5F2EB;text-decoration:none;padding:13px 22px;border:1.5px solid #F5F2EB">Ouvrir le carnet</a></div>
-</div>
-
-<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border:1.5px solid #14213D;margin:56px 0 48px;font-size:13px">
-<div style="padding:14px 16px;border-right:1px solid #14213D"><div style="font-family:'Source Serif 4',serif;font-size:20px">Nysa</div><div style="color:#4A4F55">Simulation d'images d'observation de la Terre. Du photon au pixel.</div></div>
-<div style="padding:14px 16px;border-right:1px solid #14213D"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">MÉTHODE</div><a href="hypotheses.html" style="color:inherit">Hypothèses et sources</a></div>
-<div style="padding:14px 16px;border-right:1px solid #14213D"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">SCÈNES</div>BD ORTHO® IGN 2023, Etalab 2.0</div>
-<div style="padding:14px 16px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">CONTACT</div><a href="mailto:contact@nysa-imaging.com" style="color:inherit">contact@nysa-imaging.com</a><br><a href="conditions.html" style="color:inherit">Mentions légales</a> · <a href="confidentialite.html" style="color:inherit">Confidentialité</a></div>
+<div class="own-right" style="position:relative;display:flex;gap:28px;align-items:flex-end;flex:none">
+<div class="own-fig" style="position:relative;width:260px"><span style="position:absolute;width:14px;height:14px;top:-10px;left:-10px;border-top:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:14px;height:14px;top:-10px;right:-10px;border-top:1px solid;border-right:1px solid;border-color:#14213D"></span><span style="position:absolute;width:14px;height:14px;bottom:-10px;left:-10px;border-bottom:1px solid;border-left:1px solid;border-color:#14213D"></span><span style="position:absolute;width:14px;height:14px;bottom:-10px;right:-10px;border-bottom:1px solid;border-right:1px solid;border-color:#14213D"></span><div style="background:#FFFFFF;padding:10px;box-shadow:0 1px 2px rgba(20,33,61,.1),0 22px 50px rgba(20,33,61,.14)"><div style="aspect-ratio:1/1;background:#14213D"><img alt="Image simulée du prototype" src="img/accueil/carnet-002.jpg" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"/></div></div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;margin-top:16px">FIG. 2 · BANDE R · MTF 0,14 · SNR 64</div></div>
+<div class="cartouche" style="border:1.5px solid #14213D;background:#FFFFFF;width:300px">
+<div style="padding:10px 12px;border-bottom:1.5px solid #14213D;display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Source Serif 4',serif;font-size:20px">Prototype 12U</span><span data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px">RÉV. B</span></div>
+<div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Pupille</span><span data-tx style="font-family:'IBM Plex Mono',monospace">D 0,12 m · obsc. 0,04</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">iFoV / GSD</span><span data-tx style="font-family:'IBM Plex Mono',monospace">6,0 µrad · 3,06 m</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Pixel</span><span data-tx style="font-family:'IBM Plex Mono',monospace">5,5 µm · TDI 8</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">WFE RMS</span><span style="font-family:'IBM Plex Mono',monospace">40 nm</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;border-bottom:1px solid #14213D;font-size:13.5px"><span data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Orbite</span><span style="font-family:'IBM Plex Mono',monospace">510 km</span></div><div style="display:flex;justify-content:space-between;padding:7px 12px;;font-size:13.5px"><span data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55;text-transform:uppercase;letter-spacing:.06em">Bandes</span><span data-tx style="font-family:'IBM Plex Mono',monospace">B · V · R · NIR</span></div>
 </div>
 </div>
-
+</div>
+<div class="readings" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;padding:80px 0">
+<div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Lecture Expert</div>
+<h3 data-tx style="font-family:'Source Serif 4',serif;font-weight:400;font-size:30px;margin:8px 0 10px">Pour concevoir</h3>
+<p data-tx style="margin:0;color:#4A4F55">Bureaux d'études, équipes instrument, startups spatiales : comparez des choix de conception sur l'image elle-même, avec des hypothèses écrites et des sources.</p></div>
+<div><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1D3C8F">Lecture Découverte</div>
+<h3 data-tx style="font-family:'Source Serif 4',serif;font-weight:400;font-size:30px;margin:8px 0 10px">Pour comprendre</h3>
+<p data-tx style="margin:0;color:#4A4F55">Étudiants, enseignants, curieux : voyez pourquoi une image satellite est nette, floue ou bruitée, en bougeant un seul curseur.</p></div>
+</div>
+<div class="cta" style="position:relative;background:#14213D;color:#F5F2EB;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden">
+<svg aria-hidden="true" height="100%" preserveaspectratio="xMidYMid slice" style="position:absolute;inset:0;pointer-events:none" viewbox="0 0 1312 200" width="100%"><g fill="none" stroke="#F5F2EB" stroke-opacity=".08"><path d="M0 0 Q 60 100 0 200"></path><path d="M120 0 Q 180 100 120 200"></path><path d="M240 0 Q 300 100 240 200"></path><path d="M360 0 Q 420 100 360 200"></path><path d="M480 0 Q 540 100 480 200"></path><path d="M600 0 Q 660 100 600 200"></path><path d="M720 0 Q 780 100 720 200"></path><path d="M840 0 Q 900 100 840 200"></path><path d="M960 0 Q 1020 100 960 200"></path><path d="M1080 0 Q 1140 100 1080 200"></path><path d="M1200 0 Q 1260 100 1200 200"></path><path d="M1320 0 Q 1380 100 1320 200"></path></g></svg>
+<div class="cta-t" data-txh="Que verrait &lt;em&gt;votre&lt;/em&gt; instrument ?" style="position:relative;font-family:'Source Serif 4',serif;font-weight:300;font-size:36px;line-height:1.1">Que verrait <em>votre</em> instrument ?</div>
+<div style="position:relative;display:flex;gap:12px"><a data-tx href="espace-personnel.html?invite=1" style="background:#F5F2EB;color:#14213D;text-decoration:none;padding:14px 22px;font-weight:600">Essai gratuit</a><a data-tx href="#carnet" style="color:#F5F2EB;text-decoration:none;padding:13px 22px;border:1.5px solid #F5F2EB">Ouvrir le carnet</a></div>
+</div>
+<div class="foot" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border:1.5px solid #14213D;margin:56px 0 48px;font-size:13px">
+<div style="padding:14px 16px;border-right:1px solid #14213D"><div style="font-family:'Source Serif 4',serif;font-size:20px">Nysa</div><div data-tx style="color:#4A4F55">Simulation d'images d'observation de la Terre. Du photon au pixel.</div></div>
+<div style="padding:14px 16px;border-right:1px solid #14213D"><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">MÉTHODE</div><a data-tx href="hypotheses.html" style="color:inherit">Hypothèses et sources</a></div>
+<div style="padding:14px 16px;border-right:1px solid #14213D"><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">SCÈNES</div>BD ORTHO® IGN 2023, Etalab 2.0</div>
+<div style="padding:14px 16px"><div data-tx style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4A4F55">CONTACT</div><a href="mailto:contact@nysa-imaging.com" style="color:inherit">contact@nysa-imaging.com</a><br/><a data-tx href="conditions.html" style="color:inherit">Mentions légales</a> · <a data-tx href="confidentialite.html" style="color:inherit">Confidentialité</a></div>
+</div>
+</div>
 </div>
 <script>
 (function(){
 "use strict";
-var S={ D: 0.35, g: 1, W: 60, tdi: 4, wipe: 50, level: 'explain' };
+// Textes à mise en forme (<em>, <br>) : traduits d'un bloc.
+Array.prototype.forEach.call(document.querySelectorAll('[data-txh]'), function(el){
+  el.innerHTML = tx(el.getAttribute('data-txh'));
+});
+var S = { D: 0.35, g: 1, W: 60, tdi: 4, wipe: 50, level: 'explain' };
+var G = [["img/accueil/grille/g0s0.png", "img/accueil/grille/g0s1.png", "img/accueil/grille/g0s2.png", "img/accueil/grille/g0s3.png", "img/accueil/grille/g0s4.png", "img/accueil/grille/g0s5.png", "img/accueil/grille/g0s6.png"], ["img/accueil/grille/g1s0.png", "img/accueil/grille/g1s1.png", "img/accueil/grille/g1s2.png", "img/accueil/grille/g1s3.png", "img/accueil/grille/g1s4.png", "img/accueil/grille/g1s5.png", "img/accueil/grille/g1s6.png"], ["img/accueil/grille/g2s0.png", "img/accueil/grille/g2s1.png", "img/accueil/grille/g2s2.png", "img/accueil/grille/g2s3.png", "img/accueil/grille/g2s4.png", "img/accueil/grille/g2s5.png", "img/accueil/grille/g2s6.png"], ["img/accueil/grille/g3s0.png", "img/accueil/grille/g3s1.png", "img/accueil/grille/g3s2.png", "img/accueil/grille/g3s3.png", "img/accueil/grille/g3s4.png", "img/accueil/grille/g3s5.png", "img/accueil/grille/g3s6.png"]], N = ["img/accueil/grille/n0.png", "img/accueil/grille/n1.png", "img/accueil/grille/n2.png", "img/accueil/grille/n3.png"];
+var IF = [0.5, 1, 2, 4], SIG = [0.15, 0.25, 0.4, 0.6, 0.9, 1.4, 2.0];
+var DEC = (typeof nysaLang === 'function' && nysaLang() === 'en') ? '.' : ',';
+function f(v, n){ return v.toFixed(n).replace('.', DEC); }
 function vals(){
-
-    const G = [["img/accueil/grille/g0s0.png", "img/accueil/grille/g0s1.png", "img/accueil/grille/g0s2.png", "img/accueil/grille/g0s3.png", "img/accueil/grille/g0s4.png", "img/accueil/grille/g0s5.png", "img/accueil/grille/g0s6.png"], ["img/accueil/grille/g1s0.png", "img/accueil/grille/g1s1.png", "img/accueil/grille/g1s2.png", "img/accueil/grille/g1s3.png", "img/accueil/grille/g1s4.png", "img/accueil/grille/g1s5.png", "img/accueil/grille/g1s6.png"], ["img/accueil/grille/g2s0.png", "img/accueil/grille/g2s1.png", "img/accueil/grille/g2s2.png", "img/accueil/grille/g2s3.png", "img/accueil/grille/g2s4.png", "img/accueil/grille/g2s5.png", "img/accueil/grille/g2s6.png"], ["img/accueil/grille/g3s0.png", "img/accueil/grille/g3s1.png", "img/accueil/grille/g3s2.png", "img/accueil/grille/g3s3.png", "img/accueil/grille/g3s4.png", "img/accueil/grille/g3s5.png", "img/accueil/grille/g3s6.png"]], N = ["img/accueil/grille/n0.png", "img/accueil/grille/n1.png", "img/accueil/grille/n2.png", "img/accueil/grille/n3.png"];
-    const IF = [0.5, 1, 2, 4], SIG = [0.15, 0.25, 0.4, 0.6, 0.9, 1.4, 2.0];
-    const s = S, e = s.level === 'explain';
-    const ifov = IF[s.g], gsd = ifov * 0.62;
-    const Q = 0.55 / (s.D * ifov), x = Q / 2;
-    const mDiff = x >= 1 ? 0 : (2 / Math.PI) * (Math.acos(x) - x * Math.sqrt(1 - x * x));
-    const mW = Math.exp(-0.5 * Math.pow(2 * Math.PI * s.W / 550, 2));
-    const mtf = mDiff * 0.637 * mW;
-    const Ne = 1909 * s.D * s.D * ifov * ifov * s.tdi;
-    const snr = Ne / Math.sqrt(Ne + s.tdi * 144);
-    const sig = 0.143 / s.D * Math.sqrt(1 + Math.pow(s.W / 60, 2));
-    let si = 0, best = 1e9;
-    SIG.forEach((v, i) => { const d = Math.abs(Math.log(v / sig)); if (d < best) { best = d; si = i; } });
-    const f = (v, n) => v.toFixed(n).replace('.', ',');
-    let ex, xp;
-    if (snr < 25) { ex = 'Le bruit domine : l\u2019image grésille. Ajoutez des étages TDI ou agrandissez le miroir.'; xp = 'SNR = ' + f(snr, 0) + ' : bruit de photons et de lecture dominants. Le SNR croît comme \u221aN.'; }
-    else if (Q > 1.6) { ex = 'Le miroir est trop petit pour ce pixel : la lumière s\u2019étale sur plusieurs pixels.'; xp = 'Q = ' + f(Q, 2) + ' : coupure optique proche ou sous Nyquist, l\u2019optique limite.'; }
-    else if (s.W >= 80) { ex = 'Les défauts de polissage du miroir brouillent l\u2019image, même avec un grand miroir.'; xp = 'WFE = ' + s.W + ' nm RMS : facteur de MTF \u2248 ' + f(mW, 2) + ' (approximation).'; }
-    else if (Q < 0.8) { ex = 'C\u2019est maintenant le pixel qui limite : réduisez la taille de pixel au sol.'; xp = 'Q = ' + f(Q, 2) + ' < 1 : le pixel limite, repliement de spectre possible.'; }
-    else { ex = 'Bel équilibre entre le miroir, le pixel et le bruit : l\u2019avion est net et lisible.'; xp = 'Q = ' + f(Q, 2) + ', MTF = ' + f(mtf, 2) + ', SNR = ' + f(snr, 0) + ' : compromis équilibré.'; }
-    const navOn = 'background:#14213D;color:#FFFFFF', navOff = 'background:none;color:#14213D';
-    return {
-      isExplain: e, isExpert: !e,
-      navExplain: e ? navOn : navOff, navExpert: e ? navOff : navOn,
-      setExplain: () => set({ level: 'explain' }),
-      setExpert: () => set({ level: 'expert' }),
-      hl: e ? 'background:linear-gradient(transparent 58%,#FFE16A 58%)' : 'background:none',
-      wipe: s.wipe, onWipe: (ev) => set({ wipe: +ev.target.value }),
-      D: s.D, g: s.g, W: s.W, tdi: s.tdi,
-      onD: (ev) => set({ D: +ev.target.value }),
-      onG: (ev) => set({ g: +ev.target.value }),
-      onW: (ev) => set({ W: +ev.target.value }),
-      onT: (ev) => set({ tdi: +ev.target.value }),
-      lD: e ? 'Taille du miroir' : 'Diamètre de pupille D', vD: f(s.D, 2) + ' m',
-      lG: e ? 'Taille d\u2019un pixel au sol' : 'iFoV (GSD à 620 km)', vG: e ? f(gsd, 2) + ' m' : f(ifov, 1) + ' µrad',
-      lW: e ? 'Défauts de l\u2019optique' : 'WFE RMS', vW: s.W + ' nm',
-      lT: e ? 'Temps de pose' : 'Étages TDI', vT: e ? '× ' + s.tdi : String(s.tdi),
-      gsd: f(gsd, 2) + ' m', mtf: f(mtf, 2), q: f(Q, 2), snr: f(snr, 0),
-      simSrc: G[s.g][si], noiseSrc: N[s.g], nop: String(Math.min(1, 3.2 / snr)),
-      readout: e ? ex : xp, mtfDash: (Math.min(1, mtf / 0.4) * 138.2).toFixed(1) + ' 138.2', snrDash: (Math.min(1, snr / 150) * 138.2).toFixed(1) + ' 138.2'
-    };
-  
+  var e = S.level === 'explain';
+  var ifov = IF[S.g], gsd = ifov * 0.62;
+  var Q = 0.55 / (S.D * ifov), x = Q / 2;
+  var mDiff = x >= 1 ? 0 : (2 / Math.PI) * (Math.acos(x) - x * Math.sqrt(1 - x * x));
+  var mW = Math.exp(-0.5 * Math.pow(2 * Math.PI * S.W / 550, 2));
+  var mtf = mDiff * 0.637 * mW;
+  var Ne = 1909 * S.D * S.D * ifov * ifov * S.tdi;
+  var snr = Ne / Math.sqrt(Ne + S.tdi * 144);
+  var sig = 0.143 / S.D * Math.sqrt(1 + Math.pow(S.W / 60, 2));
+  var si = 0, best = 1e9;
+  SIG.forEach(function(v, i){ var d = Math.abs(Math.log(v / sig)); if (d < best) { best = d; si = i; } });
+  var ex, xp;
+  if (snr < 25) { ex = tx("Le bruit domine : l'image grésille. Ajoutez des étages TDI ou agrandissez le miroir."); xp = tx("SNR = {snr} : bruits de photons et de lecture dominants. Le SNR croît comme √N.", { snr: f(snr, 0) }); }
+  else if (Q > 1.6) { ex = tx("Le miroir est trop petit pour ce pixel : la lumière s'étale sur plusieurs pixels."); xp = tx("Q = {q} : coupure optique proche de Nyquist ou en dessous, l'optique limite.", { q: f(Q, 2) }); }
+  else if (S.W >= 80) { ex = tx("Les défauts de polissage du miroir brouillent l'image, même avec un grand miroir."); xp = tx("WFE = {w} nm RMS : facteur de MTF ≈ {m} (approximation).", { w: S.W, m: f(mW, 2) }); }
+  else if (Q < 0.8) { ex = tx("C'est maintenant le pixel qui limite : réduisez la taille du pixel au sol."); xp = tx("Q = {q} < 1 : le pixel limite, repliement de spectre possible.", { q: f(Q, 2) }); }
+  else { ex = tx("Bel équilibre entre le miroir, le pixel et le bruit : l'avion est net et lisible."); xp = tx("Q = {q}, MTF = {mtf}, SNR = {snr} : compromis équilibré.", { q: f(Q, 2), mtf: f(mtf, 2), snr: f(snr, 0) }); }
+  var navOn = 'background:#14213D;color:#FFFFFF', navOff = 'background:none;color:#14213D';
+  return {
+    navExplain: e ? navOn : navOff, navExpert: e ? navOff : navOn,
+    setExplain: function(){ set({ level: 'explain' }); },
+    setExpert: function(){ set({ level: 'expert' }); },
+    wipe: S.wipe, onWipe: function(ev){ set({ wipe: +ev.target.value }); },
+    D: S.D, g: S.g, W: S.W, tdi: S.tdi,
+    onD: function(ev){ set({ D: +ev.target.value }); },
+    onG: function(ev){ set({ g: +ev.target.value }); },
+    onW: function(ev){ set({ W: +ev.target.value }); },
+    onT: function(ev){ set({ tdi: +ev.target.value }); },
+    lD: e ? tx("Taille du miroir") : tx("Diamètre de pupille D"), vD: f(S.D, 2) + ' m',
+    lG: e ? tx("Taille d'un pixel au sol") : tx("iFoV (GSD à 620 km)"), vG: e ? f(gsd, 2) + ' m' : f(ifov, 1) + ' µrad',
+    lW: e ? tx("Défauts de l'optique") : 'WFE RMS', vW: S.W + ' nm',
+    lT: e ? tx("Temps de pose") : tx("Étages TDI"), vT: e ? '× ' + S.tdi : String(S.tdi),
+    gsd: f(gsd, 2) + ' m', mtf: f(mtf, 2), q: f(Q, 2), snr: f(snr, 0),
+    simSrc: G[S.g][si], noiseSrc: N[S.g], nop: String(Math.min(1, 3.2 / snr)),
+    readout: e ? ex : xp
+  };
 }
-var BIND=[], EV=[];
+var BIND = [], EV = [];
 function scan(){
-  var walker=document.createTreeWalker(document.querySelector('.page'),NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
-  var n; while((n=walker.nextNode())){
-    if(n.nodeType===3){ if(n.nodeValue.indexOf('{{')>=0) BIND.push({node:n,tpl:n.nodeValue}); continue; }
-    for(var i=0;i<n.attributes.length;i++){ var a=n.attributes[i];
-      if(a.value.indexOf('{{')>=0) BIND.push({el:n,attr:a.name,tpl:a.value});
-      if(a.name==='data-on-input') EV.push([n,'input',a.value]);
-      if(a.name==='data-on-click') EV.push([n,'click',a.value]); }
+  var walker = document.createTreeWalker(document.querySelector('.page'), NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  var n; while ((n = walker.nextNode())) {
+    if (n.nodeType === 3) { if (n.nodeValue.indexOf('{{') >= 0) BIND.push({ node: n, tpl: n.nodeValue }); continue; }
+    for (var i = 0; i < n.attributes.length; i++) { var a = n.attributes[i];
+      if (a.value.indexOf('{{') >= 0 && a.name.indexOf('data-tx') !== 0) BIND.push({ el: n, attr: a.name, tpl: a.value });
+      if (a.name === 'data-on-input') EV.push([n, 'input', a.value]);
+      if (a.name === 'data-on-click') EV.push([n, 'click', a.value]); }
   }
 }
-function fill(tpl,v){ return tpl.replace(/\{\{ *(\w+) *\}\}/g,function(_,k){ return v[k]==null?'':String(v[k]); }); }
+function fill(tpl, v){ return tpl.replace(/\{\{ *(\w+) *\}\}/g, function(_, k){ return v[k] == null ? '' : String(v[k]); }); }
 var V;
 function render(){
-  V=vals();
+  V = vals();
   BIND.forEach(function(b){
-    var t=fill(b.tpl,V);
-    if(b.node){ if(b.node.nodeValue!==t) b.node.nodeValue=t; return; }
-    if(b.attr==='value'){ if(String(b.el.value)!==t) b.el.value=t; }
-    else if(b.el.getAttribute(b.attr)!==t) b.el.setAttribute(b.attr,t);
+    var t = fill(b.tpl, V);
+    if (b.node) { if (b.node.nodeValue !== t) b.node.nodeValue = t; return; }
+    if (b.attr === 'value') { if (String(b.el.value) !== t) b.el.value = t; }
+    else if (b.el.getAttribute(b.attr) !== t) b.el.setAttribute(b.attr, t);
   });
 }
-function set(p){ for(var k in p) S[k]=p[k]; render(); }
+function set(p){ for (var k in p) S[k] = p[k]; render(); }
 scan();
-EV.forEach(function(e){ e[0].addEventListener(e[1],function(ev){ V[e[2]](ev); }); });
+EV.forEach(function(e){ e[0].addEventListener(e[1], function(ev){ V[e[2]](ev); }); });
 render();
 })();
 </script>

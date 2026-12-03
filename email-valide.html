@@ -72,7 +72,7 @@ h1{font-family:var(--display);font-weight:500;font-size:21px;margin:0;letter-spa
 
 <script src="supabase-client.js"></script>
 <script>
-// Textes de cette page (courts, propres à elle) : français et anglais.
+// Textes de cette page (courts, propres à elle) : une entrée par langue du site.
 var TXT = {
   fr: {
     doc: "E-mail validé | Nysa",
@@ -89,12 +89,36 @@ var TXT = {
     badTitle: "Invalid link",
     badText: "This link has expired or has already been used. If you have already opened it, your address is probably verified: just try signing in.",
     btn: "Sign in"
+  },
+  de: {
+    doc: "E-Mail bestätigt | Nysa",
+    okTitle: "E-Mail bestätigt",
+    okText: "Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt bei Nysa anmelden, auf diesem Gerät oder an Ihrem Computer.",
+    badTitle: "Ungültiger Link",
+    badText: "Dieser Link ist abgelaufen oder wurde bereits verwendet. Wenn Sie ihn schon geöffnet haben, ist Ihre Adresse wahrscheinlich bestätigt: Versuchen Sie einfach, sich anzumelden.",
+    btn: "Anmelden"
+  },
+  es: {
+    doc: "Correo confirmado | Nysa",
+    okTitle: "Correo confirmado",
+    okText: "Su dirección de correo está confirmada. Ya puede iniciar sesión en Nysa, desde este dispositivo o desde su ordenador.",
+    badTitle: "Enlace no válido",
+    badText: "Este enlace ha caducado o ya se ha usado. Si ya lo abrió, su dirección probablemente esté confirmada: simplemente intente iniciar sesión.",
+    btn: "Iniciar sesión"
+  },
+  it: {
+    doc: "E-mail confermata | Nysa",
+    okTitle: "E-mail confermata",
+    okText: "Il Suo indirizzo e-mail è confermato. Ora può accedere a Nysa, da questo dispositivo o dal Suo computer.",
+    badTitle: "Link non valido",
+    badText: "Questo link è scaduto o è già stato usato. Se l'ha già aperto, il Suo indirizzo è probabilmente confermato: provi semplicemente ad accedere.",
+    btn: "Accedi"
   }
 };
 
-function pickLang(l){ return l === "en" ? "en" : (l === "fr" ? "fr" : null); }
+function pickLang(l){ return TXT[l] ? l : null; }
 function render(lang, ok){
-  var tx = TXT[lang] || TXT.fr;
+  var tx = TXT[lang] || TXT.en;
   document.documentElement.lang = lang;
   document.title = tx.doc;
   document.getElementById("title").textContent = ok ? tx.okTitle : tx.badTitle;
@@ -106,7 +130,7 @@ function render(lang, ok){
 
 // Lien en erreur (expiré, déjà utilisé) : Supabase l'indique dans l'adresse.
 var linkFailed = /error=|error_code=/.test(window.location.hash + window.location.search);
-var lang = pickLang(typeof nysaLang === "function" ? nysaLang() : null) || "fr";
+var lang = pickLang(typeof nysaLang === "function" ? nysaLang() : null) || "en";
 render(lang, !linkFailed);
 
 // Le lien de confirmation ouvre une session sur cet appareil. On lit la langue du compte (pour afficher la page dans

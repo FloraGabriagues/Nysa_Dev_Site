@@ -1884,7 +1884,7 @@ async function deleteResult(r){
   // calcul (« Band : Rouge » puis « Pipeline A » ou « Pipeline B ») : il explique pourquoi la PSF « rebinnée » du
   // graphique est identique à la PSF oversamplée en pipeline A (la PSF y est calculée à la GSD source), et
   // différente en pipeline B (rebinnée à la GSD cible).
-  var enLang = (typeof nysaLang === "function" && nysaLang() === "en");
+  var enLang = (typeof nysaLang === "function" && nysaLang() !== "fr");   // toute langue autre que le français : textes anglais
   var mtfCfg = (result && result.instrument_snapshot && result.instrument_snapshot.config) || {}, mtfCond = (result && result.conditions) || {};
   var mtfGsd = (mtfCfg.I != null && mtfCfg.I !== "" && mtfCond.H != null && mtfCond.H !== "" && !isNaN(Number(mtfCfg.I)) && !isNaN(Number(mtfCond.H)))
     ? Number((Number(mtfCfg.I) * 1e-6 * Number(mtfCond.H) * 1000).toPrecision(4)) : null;

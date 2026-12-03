@@ -580,6 +580,9 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
               <select id="settingsLang" class="langselect" data-i18n-aria="settings.lang.label">
                 <option value="en">English</option>
                 <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
               </select></span></div>
             <div class="minfo-row" id="settingsCreatedRow"><span class="label" data-i18n="settings.account.since">Membre depuis</span><span class="value" id="settingsCreated">-</span></div>
             <!-- 09/10/2026 : relancer le tutoriel d'accueil -->
@@ -1222,7 +1225,7 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
   // Compte créé avant l'ajout de cette préférence : on y enregistre la langue
   // affichée, pour que ses e-mails aient une langue définie.
   var accountLang = session.user.user_metadata ? session.user.user_metadata.lang : null;
-  if(!guest && accountLang !== "en" && accountLang !== "fr" && supabaseClient.auth.updateUser){
+  if(!guest && I18N_LANGS.indexOf(accountLang) < 0 && supabaseClient.auth.updateUser){
     supabaseClient.auth.updateUser({ data: { lang: nysaLang() } }).catch(function(e){ console.warn("Préférence de langue non enregistrée :", e); });
   }
   var langNote = document.getElementById("settingsLangNote");

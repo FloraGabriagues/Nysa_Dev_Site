@@ -149,6 +149,9 @@ h1{font-family:var(--display);font-weight:500;font-size:21px;
         <select id="signupLang">
           <option value="en">English</option>
           <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
         </select>
       </div>
       <button class="submitbtn" type="submit" data-i18n="login.btn.signup">Créer mon compte</button>
@@ -395,7 +398,8 @@ document.getElementById("signupForm").addEventListener("submit", async function(
     return;
   }
 
-  var signupLang = document.getElementById("signupLang").value === "fr" ? "fr" : "en";
+  var signupLang = document.getElementById("signupLang").value;
+  if(I18N_LANGS.indexOf(signupLang) < 0) signupLang = "en";
 
   // 04/10/2026 — adresse de retour du lien de confirmation envoyé par e-mail.
   // Sans elle, Supabase utilise son « Site URL », qui vaut localhost:3000
