@@ -1,0 +1,136 @@
+/* ============================================================================
+   Nysa : thème « papier et encre bleue » (03/12/2026)
+   ----------------------------------------------------------------------------
+   Chargé en dernier dans chaque page (après ses propres styles) : il redéfinit
+   les couleurs et la police des titres, puis corrige les éléments dont la
+   couleur était écrite en dur pour le fond sombre.
+   Pour revenir à l'ancien thème : retirer la ligne
+     <link rel="stylesheet" href="nysa-theme.css">
+   des pages. Rien d'autre n'a été changé dans leurs styles.
+   Police des titres : Source Serif 4 (licence SIL OFL), hébergée avec le site
+   (dossier fonts/), comme les autres polices : aucun appel à un service tiers.
+   ============================================================================ */
+
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-600-italic.woff2) format("woff2")}
+
+/* ---------- 1. Couleurs et polices (mêmes noms de variables qu'avant) ---------- */
+:root{
+  --void:#F5F2EB;      /* fond : papier */
+  --panel:#FFFFFF;     /* cartes et panneaux : feuille */
+  --panel-2:#EFEBE2;   /* fonds secondaires */
+  --line:#C9C2B3;
+  --line-soft:#DDD7CB;
+  --paper:#14213D;     /* texte principal : encre */
+  --muted:#4A4F55;
+  --muted-2:#61666E;
+  --photon:#1D3C8F;    /* accent principal : encre bleue (actions, optique) */
+  --pixel:#0E6B63;     /* accent secondaire : vert d'eau profond (détecteur, données) */
+  --alert:#B42318;
+  --ok:#1F7A3A;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --ink-dark:#162F70;  /* survol des boutons bleus */
+  --pixel-dark:#0A554E;
+  color-scheme:light;
+}
+body{background-color:var(--void)}
+
+/* Titres : serif, plus légers que l'ancien Montserrat */
+h1,h2,.brand .name,.nysabrand .name{font-family:var(--display)}
+h1{font-weight:400;letter-spacing:-.01em}
+.brand .tag,.nysabrand .tag{font-family:var(--mono)}
+
+/* Filigrane discret : graticule et orbite derrière le contenu de l'espace connecté et des pages publiques */
+.main,body > .wrap{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cg fill='none' stroke='%231D3C8F' stroke-opacity='.08'%3E%3Cpath d='M60 0Q130 260 60 520M220 0Q290 260 220 520M380 0Q450 260 380 520M540 0Q610 260 540 520M700 0Q770 260 700 520M860 0Q930 260 860 520'/%3E%3Cpath d='M0 90Q450 40 900 90M0 210Q450 160 900 210M0 330Q450 280 900 330M0 450Q450 400 900 450'/%3E%3C/g%3E%3Cellipse cx='520' cy='250' rx='430' ry='130' transform='rotate(-12 520 250)' fill='none' stroke='%231D3C8F' stroke-opacity='.12'/%3E%3Ccircle cx='842' cy='162' r='3.5' fill='%231D3C8F' fill-opacity='.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right -120px top -40px}
+
+/* ---------- 2. Boutons pleins : texte blanc sur l'accent ---------- */
+.simbtn,.mbtn.primary,.mbtn.action,.offer-cta,#fullSimLink,.g-btn.primary,.nextbtn,.launchbtn,
+.downloadbtn,.filebtn,.paybanner button,.paywall .cta,.planbadge.team{
+  background:var(--photon)!important;border-color:var(--photon)!important;color:#FFFFFF!important;box-shadow:none!important}
+.simbtn:hover,.mbtn.primary:hover,.mbtn.action:hover,.offer-cta:hover,#fullSimLink:hover,.g-btn.primary:hover,
+.nextbtn:hover,.launchbtn:hover,.downloadbtn:hover,.filebtn:hover,.paybanner button:hover,.paywall .cta:hover{
+  background:var(--ink-dark)!important;border-color:var(--ink-dark)!important;color:#FFFFFF!important}
+#fullSimLink{animation:none!important}
+.submitbtn,a.btn.main,.btn.primary,.leavebtn.main,.rptbtn.primary,.createbtn{
+  background:var(--photon)!important;border-color:var(--photon)!important;color:#FFFFFF!important;box-shadow:none!important;transform:none!important}
+.submitbtn:hover,a.btn.main:hover,.btn.primary:hover,.leavebtn.main:hover,.rptbtn.primary:hover,.createbtn:hover{
+  background:var(--ink-dark)!important;border-color:var(--ink-dark)!important;color:#FFFFFF!important}
+.step-num.active,.planbadge,.mbtn.action:disabled{color:#FFFFFF!important;box-shadow:none!important}
+.planbadge.free{color:var(--muted)!important;background:var(--panel-2)!important}
+.mbtn.primary:disabled,.simbtn[disabled]{opacity:.5}
+
+/* ---------- 3. États actifs : bleu encre ---------- */
+.navlist a.active,.railbtn.active{background:rgba(29,60,143,.08);color:var(--photon);box-shadow:inset 2px 0 0 var(--photon)}
+.navlist a:hover,.railbtn:hover{background:var(--panel-2);color:var(--paper)}
+.tab[aria-selected="true"]{color:var(--photon);border-color:var(--photon)}
+.userchip .avatar{border-color:var(--photon);color:var(--photon);background:var(--panel)}
+.sidebar{background:#FBFAF6}
+
+/* ---------- 4. Menu de gauche réorganisé (Nouvelle simulation, Travail, Apprendre) ---------- */
+.navnew{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:4px;text-decoration:none;
+  background:var(--photon);color:#FFFFFF;font-size:14.5px;font-weight:600;transition:background .14s}
+.navnew svg{flex:none;width:16px;height:16px}
+.navnew:hover{background:var(--ink-dark)}
+.navnew.active{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.navgroup{margin:12px 12px 4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+.navgroup:first-of-type{margin-top:2px}
+
+/* Démo publique (index.html) : filet d'encre au lieu du dégradé orange-turquoise */
+.rail-bar{background:var(--paper)!important;height:1.5px!important;opacity:.85}
+.dot.source{background:var(--muted-2)!important}
+h1 .cool{color:var(--photon)}
+.sidebar .brand .tag{font-size:11px;letter-spacing:.06em}
+
+/* ---------- 5. Étiquettes et boutons posés sur les images : fond clair ---------- */
+.chip,.cornerlabel,.fsbtn,.padbtn,.plab,.pscale,.chip.cmp-editable:hover{
+  background:rgba(255,255,255,.92)!important;color:var(--paper)!important;border-color:transparent!important;text-shadow:none!important}
+.chip.left{color:var(--photon)!important}
+.chip.right{color:var(--pixel)!important}
+.padbtn:hover,.fsbtn:hover{background:#FFFFFF!important;border-color:var(--paper)!important}
+.divider{background:#FFFFFF}
+.divider .handle{background:#FFFFFF;border-color:var(--paper);color:var(--paper)}
+.scalebar .lab{color:#FFFFFF}
+.scene:hover{background:var(--panel-2)}
+.scene[aria-pressed="true"],.mode[aria-pressed="true"]{background:rgba(29,60,143,.07)}
+.metric.primary{background:var(--panel-2)}
+.panel.offer{background:var(--panel);border-color:var(--line)}
+
+/* ---------- 6. Fenêtres et voiles : plus légers sur fond clair ---------- */
+.modal-overlay,.rptov,.leaveov,.g-overlay,.menuscrim,#helpOverlay,.onb-scrim{background:rgba(20,33,61,.38)!important;backdrop-filter:none!important}
+.lightbox-overlay{background:rgba(20,33,61,.86)!important}
+.modal,.instcard .dropdown,#helpBox,.onb-bubble,.onb-modal,.guesttip,.onb-toast{box-shadow:0 14px 40px rgba(20,33,61,.16)!important}
+.sidebar{box-shadow:none}
+@media (max-width:900px){.sidebar{box-shadow:8px 0 30px rgba(20,33,61,.18)!important}}
+
+/* Encadré « Documentation » de l'espace personnel : la Terre devient un tracé d'orbite */
+.hero .earth{background:none!important;box-shadow:none!important;border:1px solid rgba(29,60,143,.28)}
+.hero .earth::before{inset:auto;left:-40%;top:38%;width:180%;height:26%;border-radius:50%;border:1px solid rgba(29,60,143,.22);filter:none;transform:rotate(-14deg)}
+.hero .earth::after{display:none}
+
+/* ---------- 7. Bandeau bêta (beta.js) ---------- */
+#betaBar{background:var(--paper)!important;border-bottom:none!important;color:#F5F2EB!important}
+#betaBar .betachip{background:#F5F2EB!important;color:var(--paper)!important}
+#betaBar a{color:#F5F2EB!important;text-decoration:underline}
+
+/* ---------- 8. Tutoriel (onboarding.js) ---------- */
+.onb-ring{border-color:var(--photon)!important;box-shadow:0 0 0 4px rgba(29,60,143,.16),0 0 22px rgba(29,60,143,.22)!important}
+.onb-dim > rect{fill:rgba(20,33,61,.45)}
+.onb-bubble{border-color:var(--photon)!important}
+.onb-bubble .onb-count{color:var(--photon)!important}
+.onb-btn.primary,.onb-modal.rich .onb-btn.primary{background:var(--photon)!important;border-color:var(--photon)!important;color:#FFFFFF!important;filter:none!important}
+.onb-modal.rich{background:var(--panel)!important;border-color:var(--line)!important}
+.onb-modal.rich:before{display:none!important}
+.onb-brand,.onb-modal.rich h2,.onb-card .tt{color:var(--paper)!important}
+.onb-modal.rich p,.onb-card .dd,.onb-x{color:var(--muted)!important}
+.onb-card{background:var(--void)!important;border-color:var(--line-soft)!important}
+.onb-shot{border-color:var(--line-soft)!important}
+.onb-card .num{background:var(--photon)!important;color:#FFFFFF!important}
+.onb-flow .onb-arrow{color:var(--photon)!important}
+.onb-modal.rich .onb-btn{color:var(--paper)!important;border-color:var(--line)!important}
+.onb-modal.rich .onb-actions{border-top-color:var(--line-soft)!important}
+
+/* ---------- 9. Aide (aide.js) ---------- */
+#helpBox .helpmail{border-bottom-color:rgba(14,107,99,.4)}
