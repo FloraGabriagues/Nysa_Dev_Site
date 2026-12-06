@@ -1401,7 +1401,33 @@ var I18N_TEXT = {
   "Pupille libre non valide : ouvrez l'éditeur pour la corriger.": "Free pupil not valid: open the editor to fix it.",
   "Le diamètre, l'obscuration et les supports se déduisent de la forme dessinée. Le flux collecté est proportionnel à la surface de la pupille.": "The diameter, obscuration and spider vanes are derived from the drawn shape. The collected flux is proportional to the pupil area.",
   "Les valeurs circulaires sont conservées : vous pouvez revenir au mode circulaire.": "The circular values are kept: you can switch back to the circular mode.",
-  "Pupille libre du fichier non valide : elle est ignorée.": "The free pupil in the file is not valid: it is ignored."
+  "Pupille libre du fichier non valide : elle est ignorée.": "The free pupil in the file is not valid: it is ignored.",
+  // ---- page d'accueil, démonstration avec le moteur du navigateur (03/12/2026) ----
+  "Tous les paramètres": "All parameters",
+  "Scènes BD ORTHO IGN.": "IGN BD ORTHO scenes.",
+  "WFE = {w} nm RMS : le front d'onde dégradé fait chuter la MTF.": "WFE = {w} nm RMS: the degraded wavefront lowers the MTF.",
+  // ---- accueil refait (04/12/2026) ----
+  "Simulateur": "Simulator",
+  "Défiler": "Scroll",
+  "Et si c'était votre instrument ?": "What if it were your instrument?",
+  "Diamètre, focale, obstruction, araignée, détecteur : vous décrivez votre télescope, Nysa en tire l'image qu'il donnerait.": "Diameter, focal length, obstruction, spider, detector: describe your telescope and Nysa produces the image it would give.",
+  "Prototyper mon instrument": "Prototype my instrument",
+  "lumière": "light",
+  "M2 sur son araignée": "M2 on its spider",
+  "M1 percé": "M1 with a hole",
+  "plan focal": "focal plane",
+  "ENSUITE, LE SIGNAL TRAVERSE LA CHAÎNE": "THEN THE SIGNAL GOES THROUGH THE CHAIN",
+  "CHAQUE ÉTAPE EST CALCULÉE": "EVERY STAGE IS COMPUTED",
+  "Scène": "Scene",
+  "luminance réelle": "real radiance",
+  "voile, transmission": "haze, transmission",
+  "MTF, aberrations": "MTF, aberrations",
+  "bruit de photons": "photon noise",
+  "lecture, quantification": "readout, quantization",
+  "Image": "Image",
+  "pixels en sortie": "output pixels",
+  "Sections": "Sections",
+  "Schéma d'un télescope Cassegrain : la lumière entre, se réfléchit sur deux miroirs et atteint le détecteur.": "Diagram of a Cassegrain telescope: light enters, reflects off two mirrors and reaches the detector."
 };
 
 // Noms de champs enregistrés en français avec un brouillon d'instrument
