@@ -100,7 +100,8 @@ em{font-style:italic}
   box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
 .hero:hover .whandle{transform:scale(1.08)}
 #wipe{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}
-.chip{position:absolute;top:104px;z-index:3;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;background:rgba(10,10,10,.6);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.chip{position:absolute;top:100px;z-index:3;pointer-events:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.5);transition:opacity .8s var(--ease)}
+.hero.touched .chip{opacity:0}
 .chip.l{left:var(--gut)} .chip.r{right:var(--gut)}
 .hero-in{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:1296px;width:100%;margin:0 auto;padding:150px var(--gut) 26px;pointer-events:none}
 .hero-main{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
@@ -313,7 +314,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   .readings{grid-template-columns:1fr;gap:36px}
   .ctaband{padding:32px 24px}
   .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
-  .chip{top:84px;font-size:10px;padding:4px 8px}
+  .chip{top:84px;font-size:9.5px}
   .cue{display:none}
   .card{padding:14px}
   .brand b{font-size:26px}
@@ -433,7 +434,6 @@ html:not(.js) .rv{opacity:1;transform:none}
 <div class="ctl" id="c_W"><div class="ctl-t"><label for="W" id="lW"></label><span id="vW"></span></div><input id="W" type="range" min="0" max="150" step="10"></div>
 <div class="ctl" id="c_tdi"><div class="ctl-t"><label for="tdi" id="lT"></label><span id="vT"></span></div><input id="tdi" type="range" min="1" max="20" step="1"></div>
 <div class="metrics"><div><small>GSD · 620 km</small><b id="mGsd"></b></div><div><small>MTF Nyq.</small><b id="mMtf"></b></div><div class="hasq" tabindex="0"><small>Q <span class="qi" aria-hidden="true">?</span></small><b id="mQ"></b><div class="tip" role="tooltip" data-tx>Q compare la finesse de l'optique à celle du pixel. Autour de 1 à 2 : les deux sont accordés.</div></div><div><small>SNR</small><b id="mSnr"></b></div></div>
-<p class="readout" id="readout" aria-live="polite"></p>
 </div>
 </div>
 </div>
@@ -580,7 +580,7 @@ function vals(){
 function fill(sl, v){ sl.value = v; sl.style.setProperty("--p", ((v - sl.min) / (sl.max - sl.min) * 100) + "%"); }
 function render(){
   var v = vals();
-  ["lD","lG","lW","lT","vD","vG","vW","vT","readout"].forEach(function(k){ $(k).textContent = v[k]; });
+  ["lD","lG","lW","lT","vD","vG","vW","vT"].forEach(function(k){ $(k).textContent = v[k]; });
   $("mGsd").textContent = v.gsd; $("mMtf").textContent = v.mtf; $("mQ").textContent = v.q; $("mSnr").textContent = v.snr;
   fill($("D"), S.D); fill($("g"), S.g); fill($("W"), S.W); fill($("tdi"), S.tdi);
   var si = $("simImg"); if(si.getAttribute("src") !== v.simSrc) si.setAttribute("src", v.simSrc);
@@ -606,7 +606,7 @@ $("bExpert").addEventListener("click", function(){ set({ level: "expert" }); });
 render();
 /* Le curseur de comparaison se promène tout seul ; au premier clic ou toucher, l'utilisateur reprend la main pour de bon */
 var auto = !reduce, t0 = 0;
-function stopAuto(){ auto = false; }
+function stopAuto(){ auto = false; $("hero").classList.add("touched"); }
 ["pointerdown","keydown","touchstart","wheel"].forEach(function(ev){ if(ev !== "wheel") $("hero").addEventListener(ev, stopAuto, { passive: true }); });
 function drift(ts){
   if(!auto) return;
