@@ -216,6 +216,57 @@ em{font-style:italic}
   .csmall .pc .meta{grid-area:m}.csmall .pc h3{grid-area:t}.csmall .pc .pf{grid-area:f}
 }
 
+
+/* ---------- haut de page : phrase, bouton, aides du panneau ---------- */
+.hero .sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);max-width:34ch;margin:16px 0 0}
+.hero-cta{margin-top:22px;pointer-events:auto}
+.hero-cta .btn{background:#fff;color:#111}
+.ph-head .rst{margin-right:auto;margin-left:12px;background:none;border:0;color:#C9C5BA;font-size:15px;cursor:pointer;padding:2px 6px;border-radius:50%;transition:color .25s,transform .4s var(--ease)}
+.ph-head .rst:hover{color:#fff;transform:rotate(-120deg)}
+.ctl.on .ctl-t label{color:#fff;font-weight:500}
+.ctl.on .ctl-t label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#93ABFF;margin-right:7px;vertical-align:middle}
+.metrics>div{position:relative}
+.qi{display:inline-flex;width:13px;height:13px;border-radius:50%;border:1px solid #C9C5BA;font-size:9px;align-items:center;justify-content:center;margin-left:3px;vertical-align:1px}
+.hasq{cursor:help;outline:none}
+.tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);width:230px;background:#fff;color:#111;font-size:12px;line-height:1.45;padding:9px 11px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);z-index:5}
+.tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
+.hasq:hover .tip,.hasq:focus .tip{opacity:1;transform:translateX(-50%)}
+/* ---------- bloc 2 : mosaïque de comparaison ---------- */
+.cmp{flex:0 1 440px}
+.cbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.cseg{display:inline-flex;border:1px solid var(--fg);border-radius:999px;padding:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.cseg span{padding:3px 10px;border-radius:999px}.cseg .on{background:var(--fg);color:var(--bg)}
+.cnote{font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--fg);border:1px solid var(--fg)}
+.mt{position:relative;aspect-ratio:4/3;overflow:hidden;background:#111}
+.mt img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block;transition:transform .9s var(--ease)}
+.mt:hover img{transform:scale(1.06)}
+.ml{position:absolute;left:6px;top:6px;background:rgba(10,10,10,.68);color:#fff;font-family:var(--mono);font-size:10px;padding:3px 7px;display:flex;gap:6px}
+.ml b{font-weight:500}
+/* ---------- méthode ---------- */
+.trust{padding:110px var(--gut) 90px;border-top:1px solid var(--line);background:var(--bg);scroll-snap-align:start}
+.trust-in{max-width:1120px;margin:0 auto}
+.trust h2{font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.025em;max-width:22ch}
+.trust .lead2{color:var(--mut);font-size:15.5px;line-height:1.6;max-width:60ch;margin:14px 0 40px}
+.tcols{display:grid;grid-template-columns:1.15fr 1fr;gap:56px}
+.tcol h3{font-size:22px;margin-bottom:14px}
+.phen{border-top:1px solid var(--fg)}
+.phen div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.phen b{font-family:var(--serif);font-weight:400;font-size:17px}
+.phen span{color:var(--mut)}
+.outs{display:flex;flex-direction:column;gap:12px}
+.out{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);padding:12px;transition:border-color .3s,transform .4s var(--ease)}
+.out:hover{border-color:var(--fg);transform:translateX(3px)}
+.out .vis{flex:0 0 96px;height:64px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);overflow:hidden}
+.out .vis img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.out .vis.two{gap:3px;padding:4px}.out .vis.two img{width:50%}
+.out b{display:block;font-weight:500;font-size:15px}
+.out span{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.who{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;font-size:14px;color:var(--mut)}
+.who a{color:var(--fg)}
+.ctaband p{margin:10px 0 0;opacity:.75;font-size:15px;max-width:46ch}
+@media(max-width:900px){.tcols{grid-template-columns:1fr;gap:40px}.phen div{grid-template-columns:100px 1fr}}
+
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -349,12 +400,12 @@ html:not(.js) .rv{opacity:1;transform:none}
 </svg></div>
 
 <div id="prog" aria-hidden="true"></div>
-<nav class="dots" aria-label="Sections" data-tx-aria><a href="#hero" data-s="hero" aria-label="Simulateur"><span data-tx>Simulateur</span></a><a href="#instrument" data-s="instrument" aria-label="Instrument"><span data-tx>Instrument</span></a><a href="#carnet" data-s="carnet" aria-label="Carnet"><span data-tx>Carnet</span></a></nav>
+<nav class="dots" aria-label="Sections" data-tx-aria><a href="#hero" data-s="hero" aria-label="Simulateur"><span data-tx>Simulateur</span></a><a href="#instrument" data-s="instrument" aria-label="Instrument"><span data-tx>Instrument</span></a><a href="#carnet" data-s="carnet" aria-label="Carnet"><span data-tx>Carnet</span></a><a href="#methode" data-s="methode" aria-label="Méthode"><span data-tx>Méthode</span></a></nav>
 
 <header class="nav" id="nav"><div class="nav-in">
 <a class="brand" href="index.html" aria-label="Nysa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="13.7" r="9.7"/><circle cx="32.92" cy="18.85" r="9.7"/><circle cx="32.92" cy="29.15" r="9.7"/><circle cx="24" cy="34.3" r="9.7"/><circle cx="15.08" cy="29.15" r="9.7"/><circle cx="15.08" cy="18.85" r="9.7"/></g><circle cx="24" cy="24" r="5.3" fill="currentColor"/></svg><b>Nysa</b></a>
 <div class="nav-links">
-<a class="lnk opt" data-tx href="#carnet">Carnet</a><a class="lnk opt" data-tx href="#instrument">Pour les équipes</a><a class="lnk opt" data-tx href="hypotheses.html">Méthode</a><a class="lnk opt" data-tx href="#instrument">Tarifs</a>
+<a class="lnk opt" data-tx href="#carnet">Carnet</a><a class="lnk opt" data-tx href="#instrument">Pour les équipes</a><a class="lnk opt" data-tx href="#methode">Méthode</a><a class="lnk opt" data-tx href="#instrument">Tarifs</a>
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
@@ -369,22 +420,22 @@ html:not(.js) .rv{opacity:1;transform:none}
 <div class="shade t"></div><div class="shade b"></div>
 <div class="wline" id="wline"></div><div class="whandle" id="whandle" aria-hidden="true">⇆</div>
 <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Comparer la scène réelle et l'image simulée" data-tx-aria>
-<span class="chip l" data-tx>Scène réelle</span><span class="chip r" data-tx>Vue par votre satellite</span>
+<span class="chip l"><span data-tx>Scène réelle</span> · <span data-tx>Port, IGN</span></span><span class="chip r" data-tx>Vue par votre satellite</span>
 <div class="hero-in" id="heroIn">
 <div class="hero-main">
-<div class="hero-l"><h1 class="rv" style="--d:.1s" data-tx>Changez un réglage, l'image change.</h1></div>
+<div class="hero-l"><h1 class="rv" style="--d:.1s" data-tx>Changez un réglage, l'image change.</h1>
+<p class="sub rv" style="--d:.18s" data-tx>Simulez l'image que donnerait votre satellite, à partir de son instrument.</p>
+<div class="hero-cta rv" style="--d:.26s"><a class="btn" href="espace-personnel.html?invite=1"><span data-tx>Essai gratuit</span><span class="arr" aria-hidden="true">→</span></a></div></div>
 <div class="panel rv" style="--d:.25s">
-<div class="ph-head"><span data-tx>Lecture</span><span class="seg"><button type="button" id="bExplain" aria-pressed="true" data-tx>Découverte</button><button type="button" id="bExpert" aria-pressed="false" data-tx>Expert</button></span></div>
-<div class="ctl"><div class="ctl-t"><label for="D" id="lD"></label><span id="vD"></span></div><input id="D" type="range" min="0.2" max="1" step="0.05"></div>
-<div class="ctl"><div class="ctl-t"><label for="g" id="lG"></label><span id="vG"></span></div><input id="g" type="range" min="0" max="3" step="1"></div>
-<div class="ctl"><div class="ctl-t"><label for="W" id="lW"></label><span id="vW"></span></div><input id="W" type="range" min="0" max="150" step="10"></div>
-<div class="ctl"><div class="ctl-t"><label for="tdi" id="lT"></label><span id="vT"></span></div><input id="tdi" type="range" min="1" max="20" step="1"></div>
-<div class="metrics"><div><small>GSD · 620 km</small><b id="mGsd"></b></div><div><small>MTF Nyq.</small><b id="mMtf"></b></div><div><small>Q</small><b id="mQ"></b></div><div><small>SNR</small><b id="mSnr"></b></div></div>
+<div class="ph-head"><span data-tx>Lecture</span><button type="button" class="rst" id="bReset" title="Réinitialiser" aria-label="Réinitialiser" data-tx-title data-tx-aria>↺</button><span class="seg" title="Découverte : mots simples. Expert : grandeurs d'ingénierie." data-tx-title><button type="button" id="bExplain" aria-pressed="true" data-tx>Découverte</button><button type="button" id="bExpert" aria-pressed="false" data-tx>Expert</button></span></div>
+<div class="ctl" id="c_D"><div class="ctl-t"><label for="D" id="lD"></label><span id="vD"></span></div><input id="D" type="range" min="0.2" max="1" step="0.05"></div>
+<div class="ctl" id="c_g"><div class="ctl-t"><label for="g" id="lG"></label><span id="vG"></span></div><input id="g" type="range" min="0" max="3" step="1"></div>
+<div class="ctl" id="c_W"><div class="ctl-t"><label for="W" id="lW"></label><span id="vW"></span></div><input id="W" type="range" min="0" max="150" step="10"></div>
+<div class="ctl" id="c_tdi"><div class="ctl-t"><label for="tdi" id="lT"></label><span id="vT"></span></div><input id="tdi" type="range" min="1" max="20" step="1"></div>
+<div class="metrics"><div><small>GSD · 620 km</small><b id="mGsd"></b></div><div><small>MTF Nyq.</small><b id="mMtf"></b></div><div class="hasq" tabindex="0"><small>Q <span class="qi" aria-hidden="true">?</span></small><b id="mQ"></b><div class="tip" role="tooltip" data-tx>Q compare la finesse de l'optique à celle du pixel. Autour de 1 à 2 : les deux sont accordés.</div></div><div><small>SNR</small><b id="mSnr"></b></div></div>
 <p class="readout" id="readout" aria-live="polite"></p>
-<a class="own-link ulink" data-tx href="#instrument">Ou simulez votre propre instrument →</a>
 </div>
 </div>
-<div class="hero-foot"><span><b data-tx>Fig. 1.</b> <span data-tx>Port, BD ORTHO IGN. Glissez sur l'image.</span></span></div>
 </div>
 <a class="cue" href="#instrument" aria-label="Défiler" data-tx-aria><span data-tx>Défiler</span><i></i></a>
 </section>
@@ -428,7 +479,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <path class="sig" pathLength="1" stroke-dasharray="1" stroke="var(--acc)" stroke-width="1.5" d="M5 44h9V28h9V44h9V12h9v32h8"/></svg></span><span class="vlab" data-tx>Électronique</span></div></div>
 <div class="vrow"><div class="cell" style="animation-delay:5s"><span class="vic"><div class="vimg"><img class="reveal" src="img/accueil/avion-simule.png" alt=""></div></span><span class="vlab" data-tx>Image</span></div></div>
 </div></div>
-<div class="s2-img rv" style="--d:.22s"><img src="img/accueil/avion-simule.png" alt=""></div>
+<div class="s2-img cmp rv" style="--d:.22s"><div class="cbar"><span class="cseg" aria-hidden="true"><span data-tx>Curseur</span><span class="on" data-tx>Mosaïque</span></span><span class="cnote" data-tx>Comparaison de 4 résultats</span></div><div class="mgrid"><div class="mt"><img src="img/accueil/comparaison/config1.png" alt=""><span class="ml"><b data-tx>Config 1</b><span>D 0,50 m</span></span></div><div class="mt"><img src="img/accueil/avion-simule.png" alt=""><span class="ml"><b data-tx>Config 2</b><span>D 0,35 m</span></span></div><div class="mt"><img src="img/accueil/comparaison/config3.png" alt=""><span class="ml"><b data-tx>Config 3</b><span>WFE 100 nm</span></span></div><div class="mt"><img src="img/accueil/comparaison/config4.png" alt=""><span class="ml"><b data-tx>Config 4</b><span>pixel 1,24 m</span></span></div></div></div>
 </div>
 <div class="phases rv" style="--d:.1s">
 <div class="ph"><div class="k" data-tx>PHASE 0</div><div class="t" data-tx>Trancher un compromis</div><p data-tx>Diamètre, pixel, TDI : comparez les variantes sur l'image plutôt que sur un tableau de chiffres.</p></div>
@@ -439,17 +490,32 @@ html:not(.js) .rv{opacity:1;transform:none}
 
 <section class="carnet sec" id="carnet"><div class="carnet-in">
 <div class="carnet-head"><div class="eyebrow rv" data-tx>Carnet d'expériences</div>
-<h2 class="rv" style="--d:.08s" data-tx>Cinq planches pour comprendre une image satellite.</h2>
-<p class="rv" style="--d:.16s" data-tx>Lisez une planche, puis refaites la simulation dans votre espace.</p></div>
-<div class="cgrid"><article class="pc big rv"><div class="ph-img"><img src="img/accueil/carnet-003.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 03</span> · <span data-tx>Détecteur</span></div><h3 data-tx>Voyez-vous le bruit ?</h3><p class="ex" data-tx>Moins de lumière, moins de signal : à partir de quand le bruit se voit-il ?</p><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Importer dans mon espace</span></a></div><span class="du">2 min</span></div></article><div class="csmall"><article class="pc rv"><div class="ph-img"><img src="img/accueil/carnet-001.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 01</span> · <span data-tx>Optique</span></div><h3 data-tx>Même GSD, netteté différente ?</h3><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Importer</span></a></div></div></article><article class="pc rv"><div class="ph-img"><img src="img/accueil/carnet-002.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 02</span> · <span data-tx>Optique et pixel</span></div><h3 data-tx>Où sont passés les détails ?</h3><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Importer</span></a></div></div></article><article class="pc rv"><div class="ph-img"><img src="img/accueil/carnet-004.png" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 04</span> · <span data-tx>Optique</span></div><h3 data-tx>Un miroir hexagonal laisse-t-il une signature ?</h3><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Importer</span></a></div></div></article><article class="pc soon rv"><div class="ph-img"><img src="img/accueil/carnet-005.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 05</span> · <span data-tx>Atmosphère</span></div><h3 data-tx>Que cache l’atmosphère ?</h3><div class="pf"><div class="acts"><span class="soonl" data-tx>à venir</span></div></div></article></div></div>
+<h2 class="rv" style="--d:.08s" data-tx>Comprendre une image satellite, une expérience à la fois.</h2>
+<p class="rv" style="--d:.16s" data-tx>Lisez une planche, puis refaites la simulation dans votre espace, avec les mêmes réglages.</p></div>
+<div class="cgrid"><article class="pc big rv"><div class="ph-img"><img src="img/accueil/carnet-001.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 01</span> · <span data-tx>Optique</span></div><h3 data-tx>Même GSD, netteté différente ?</h3><p class="ex" data-tx>Deux instruments, le même pixel au sol. Pourquoi l'un lit les marquages et pas l'autre ?</p><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Refaire dans mon espace</span></a></div><span class="du">2 min</span></div></article><div class="csmall"><article class="pc rv"><div class="ph-img"><img src="img/accueil/carnet-002.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 02</span> · <span data-tx>Optique et pixel</span></div><h3 data-tx>Où sont passés les détails ?</h3><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Refaire</span></a></div></div></article><article class="pc rv"><div class="ph-img"><img src="img/accueil/carnet-003.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 03</span> · <span data-tx>Détecteur</span></div><h3 data-tx>Voyez-vous le bruit ?</h3><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Refaire</span></a></div></div></article><article class="pc rv"><div class="ph-img"><img src="img/accueil/carnet-004.png" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 04</span> · <span data-tx>Optique</span></div><h3 data-tx>Un miroir hexagonal laisse-t-il une signature ?</h3><div class="pf"><div class="acts"><a class="read" href="#carnet" data-tx>Lire →</a><a class="imp" href="espace-personnel.html?invite=1"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v7M3 5l3 3 3-3M1.5 10.5h9"/></svg><span data-tx>Refaire</span></a></div></div></article><article class="pc soon rv"><div class="ph-img"><img src="img/accueil/carnet-005.jpg" alt="" loading="lazy"></div><div class="meta"><span data-tx>PLANCHE 05</span> · <span data-tx>Atmosphère</span></div><h3 data-tx>Que cache l’atmosphère ?</h3><div class="pf"><div class="acts"><span class="soonl" data-tx>bientôt</span></div></div></article></div></div>
 </div></section>
 
-<section class="fin sec"><div class="fin-in">
-<div class="readings">
-<div class="rv"><div class="eyebrow" data-tx>Lecture Expert</div><h3 data-tx>Pour concevoir</h3><p data-tx>Bureaux d'études, équipes instrument, startups spatiales : comparez des choix de conception sur l'image elle-même, avec des hypothèses écrites et des sources.</p></div>
-<div class="rv" style="--d:.12s"><div class="eyebrow" data-tx>Lecture Découverte</div><h3 data-tx>Pour comprendre</h3><p data-tx>Étudiants, enseignants, curieux : voyez pourquoi une image satellite est nette, floue ou bruitée, en bougeant un seul curseur.</p></div>
-</div>
-<div class="ctaband rv"><h3 data-txh="Que verrait &lt;em&gt;votre&lt;/em&gt; instrument ?">Que verrait <em>votre</em> instrument ?</h3>
+<section class="trust" id="methode"><div class="trust-in">
+<div class="eyebrow rv" data-tx>Méthode</div><h2 class="rv" style="--d:.08s" data-tx>Une simulation fondée sur la physique, pas sur des filtres.</h2>
+<p class="lead2 rv" style="--d:.14s" data-tx>Chaque étape de la chaîne est calculée à partir de grandeurs physiques. Les hypothèses et leurs sources sont écrites et consultables.</p>
+<div class="tcols">
+<div class="tcol rv"><h3 data-tx>Ce qui est modélisé</h3><div class="phen">
+<div><b data-tx>Radiométrie</b><span data-tx>luminance de la scène, éclairement solaire, transmission optique</span></div>
+<div><b data-tx>Atmosphère</b><span data-tx>profil atmosphérique, aérosols, vapeur d'eau, ozone</span></div>
+<div><b data-tx>Optique</b><span data-tx>diffraction de la pupille réelle, obstruction, araignée, front d'onde (Zernike)</span></div>
+<div><b data-tx>Détecteur</b><span data-tx>rendement quantique, bruit de photons, PRNU, courant d'obscurité, full well</span></div>
+<div><b data-tx>Électronique</b><span data-tx>bruit de lecture, gain, ADC, niveau noir, TDI</span></div>
+</div><a class="ulink" href="hypotheses.html" style="display:inline-block;margin-top:18px;font-size:14px" data-tx>Hypothèses et sources →</a></div>
+<div class="tcol rv" style="--d:.12s"><h3 data-tx>Ce que vous récupérez</h3><div class="outs">
+<div class="out"><div class="vis"><img src="img/accueil/avion-simule.png" alt=""></div><div><b data-tx>L'image simulée, bande par bande</b><span data-tx>valeurs brutes (DN), TIFF jusqu'à 32 bits</span></div></div>
+<div class="out"><div class="vis"><svg width="80" height="50" viewBox="0 0 80 50" fill="none" aria-hidden="true"><path d="M4 46H76M4 46V4" stroke="var(--line)"/><path d="M4 6C24 7 38 16 50 30S68 44 76 45" stroke="var(--acc)" stroke-width="1.5"/></svg></div><div><b data-tx>MTF, PSF, SNR et budget de bruit</b><span data-tx>par bande, MTF dans toutes les directions</span></div></div>
+<div class="out"><div class="vis two"><img src="img/accueil/comparaison/config1.png" alt=""><img src="img/accueil/comparaison/config3.png" alt=""></div><div><b data-tx>Comparaison de 2 à 4 résultats</b><span data-tx>curseur, mosaïque, export vidéo mp4</span></div></div>
+</div></div></div>
+<div class="who rv"><span data-tx>Conçu par une ingénieure en qualité image spatiale : conception de télescopes, spécification d'instruments, calibration en vol.</span><a class="ulink" href="mailto:contact@nysa-imaging.com?subject=Ma%20mission" data-tx>Parler de ma mission</a></div>
+</div></section>
+
+<section class="fin"><div class="fin-in">
+<div class="ctaband rv"><div><h3 data-txh="Que verrait &lt;em&gt;votre&lt;/em&gt; instrument ?">Que verrait <em>votre</em> instrument ?</h3><p data-tx>Gratuit pendant la bêta. Un instrument d'exemple est prêt : première image en moins de 5 minutes.</p></div>
 <div class="cta-row"><a class="btn" href="espace-personnel.html?invite=1"><span data-tx>Essai gratuit</span><span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" data-tx href="#carnet">Ouvrir le carnet</a></div></div>
 <div class="foot rv">
 <div><div class="n">Nysa</div><div data-tx style="color:var(--mut)">Simulation d'images d'observation de la Terre. Du photon au pixel.</div></div>
@@ -526,12 +592,15 @@ function render(){
   $("simwrap").style.clipPath = "inset(0 0 0 " + w + ")";
   $("wline").style.left = w; $("whandle").style.left = w;
 }
+var S0 = { D: 0.35, g: 1, W: 60, tdi: 4 };
+function mark(id){ ["D","g","W","tdi"].forEach(function(k){ $("c_" + k).classList.toggle("on", k === id); }); }
 function set(p){ for(var k in p) S[k] = p[k]; render(); }
-$("D").addEventListener("input", function(){ set({ D: +this.value }); });
-$("g").addEventListener("input", function(){ set({ g: +this.value }); });
-$("W").addEventListener("input", function(){ set({ W: +this.value }); });
-$("tdi").addEventListener("input", function(){ set({ tdi: +this.value }); });
+$("D").addEventListener("input", function(){ mark("D"); set({ D: +this.value }); });
+$("g").addEventListener("input", function(){ mark("g"); set({ g: +this.value }); });
+$("W").addEventListener("input", function(){ mark("W"); set({ W: +this.value }); });
+$("tdi").addEventListener("input", function(){ mark("tdi"); set({ tdi: +this.value }); });
 $("wipe").addEventListener("input", function(){ stopAuto(); set({ wipe: +this.value }); });
+$("bReset").addEventListener("click", function(){ mark(null); set({ D: S0.D, g: S0.g, W: S0.W, tdi: S0.tdi }); });
 $("bExplain").addEventListener("click", function(){ set({ level: "explain" }); });
 $("bExpert").addEventListener("click", function(){ set({ level: "expert" }); });
 render();
@@ -614,7 +683,7 @@ if("IntersectionObserver" in window){
   var act = new IntersectionObserver(function(es){
     es.forEach(function(en){ if(en.isIntersecting){ dots.forEach(function(d){ d.classList.toggle("on", d.getAttribute("data-s") === en.target.id); }); } });
   }, { threshold: 0.55 });
-  ["hero","instrument","carnet"].forEach(function(id){ act.observe($(id)); });
+  ["hero","instrument","carnet","methode"].forEach(function(id){ act.observe($(id)); });
 } else setRun(true);
 })();
 </script>
