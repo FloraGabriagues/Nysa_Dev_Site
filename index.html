@@ -615,7 +615,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <p class="sub rv" style="--d:.18s" data-tx>Simulez l'image que donnerait votre satellite, à partir de son instrument.</p>
 <div class="hero-cta rv" style="--d:.26s"><a class="btn" href="espace-personnel.html?invite=1"><span data-tx>Essai gratuit</span><span class="arr" aria-hidden="true">→</span></a></div></div>
 <div class="panel rv" style="--d:.25s">
-<div class="ctl" id="c_D"><div class="ctl-t"><label for="D" id="lD"></label><span id="vD"></span></div><input id="D" type="range" min="0.2" max="1" step="0.05"></div>
+<div class="ctl" id="c_D"><div class="ctl-t"><label for="D" id="lD"></label><span id="vD"></span></div><input id="D" type="range" min="0.2" max="1" step="0.01"></div>
 <div class="ctl" id="c_g"><div class="ctl-t"><label for="g" id="lG"></label><span id="vG"></span></div><input id="g" type="range" min="0" max="3" step="1"></div>
 <div class="ctl" id="c_W"><div class="ctl-t"><label for="W" id="lW"></label><span id="vW"></span></div><input id="W" type="range" min="0" max="150" step="10"></div>
 <div class="ctl" id="c_tdi"><div class="ctl-t"><label for="tdi" id="lT"></label><span id="vT"></span></div><input id="tdi" type="range" min="1" max="20" step="1"></div>
@@ -730,10 +730,10 @@ try {
 Array.prototype.forEach.call(document.querySelectorAll("[data-txh]"), function(el){ el.innerHTML = tx(el.getAttribute("data-txh")); });
 
 /* ================= Démo du haut : images précalculées ================= */
-var S = { D: 0.35, g: 2, W: 60, tdi: 4, wipe: 50, level: "explain" };
+var S = { D: 0.32, g: 3, W: 60, tdi: 3, wipe: 50, level: "explain" };
 var G = [], N = [];
 for(var i = 0; i < 4; i++){ G[i] = []; for(var j = 0; j < 7; j++) G[i][j] = "img/accueil/grille/g" + i + "s" + j + ".png"; N[i] = "img/accueil/grille/n" + i + ".png"; }
-var IF = [0.5, 1, 2, 4], SIG = [0.15, 0.25, 0.4, 0.6, 0.9, 1.4, 2.0];
+var IF = [0.5, 1, 2, 2 / 0.62], SIG = [0.15, 0.25, 0.4, 0.6, 0.9, 1.4, 2.0];
 var DEC = (typeof nysaLang === "function" && nysaLang() === "en") ? "." : ",";
 function f(v, n){ return v.toFixed(n).replace(".", DEC); }
 function vals(){
@@ -777,7 +777,7 @@ function render(){
   $("simwrap").style.clipPath = "inset(0 0 0 " + w + ")";
   $("wline").style.left = w; $("whandle").style.left = w;
 }
-var S0 = { D: 0.35, g: 2, W: 60, tdi: 4 };
+var S0 = { D: 0.32, g: 3, W: 60, tdi: 3 };
 function mark(id){ ["D","g","W","tdi"].forEach(function(k){ $("c_" + k).classList.toggle("on", k === id); }); }
 function set(p){ for(var k in p) S[k] = p[k]; render(); }
 $("D").addEventListener("input", function(){ mark("D"); set({ D: +this.value }); });
