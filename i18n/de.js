@@ -1199,5 +1199,8 @@ nysaAddLang("de", {
   "Lire →": "Lesen →",
   "Importer dans mon espace": "In meinen Bereich importieren",
   "Importer": "Importieren",
-  "à venir": "demnächst"
+  "à venir": "demnächst",
+  // ---- accueil : scène du port dans le haut de page (07/12/2026) ----
+  "Bel équilibre entre le miroir, le pixel et le bruit : les conteneurs sont nets et lisibles.": "Gutes Gleichgewicht zwischen Spiegel, Pixel und Rauschen: Die Container sind scharf und gut erkennbar.",
+  "Port, BD ORTHO IGN. Glissez sur l'image.": "Hafen, IGN BD ORTHO. Ziehen Sie über das Bild."
 });

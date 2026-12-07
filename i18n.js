@@ -1451,7 +1451,10 @@ var I18N_TEXT = {
   "Lire →": "Read →",
   "Importer dans mon espace": "Import into my workspace",
   "Importer": "Import",
-  "à venir": "coming soon"
+  "à venir": "coming soon",
+  // ---- accueil : scène du port dans le haut de page (07/12/2026) ----
+  "Bel équilibre entre le miroir, le pixel et le bruit : les conteneurs sont nets et lisibles.": "A good balance between mirror, pixel and noise: the containers are sharp and readable.",
+  "Port, BD ORTHO IGN. Glissez sur l'image.": "Port, IGN BD ORTHO. Drag across the image."
 };
 
 // Noms de champs enregistrés en français avec un brouillon d'instrument

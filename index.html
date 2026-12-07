@@ -384,7 +384,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <a class="own-link ulink" data-tx href="#instrument">Ou simulez votre propre instrument →</a>
 </div>
 </div>
-<div class="hero-foot"><span><b data-tx>Fig. 1.</b> <span data-tx>Aéroport, BD ORTHO IGN. Glissez sur l'image.</span></span></div>
+<div class="hero-foot"><span><b data-tx>Fig. 1.</b> <span data-tx>Port, BD ORTHO IGN. Glissez sur l'image.</span></span></div>
 </div>
 <a class="cue" href="#instrument" aria-label="Défiler" data-tx-aria><span data-tx>Défiler</span><i></i></a>
 </section>
@@ -426,9 +426,9 @@ html:not(.js) .rv{opacity:1;transform:none}
 <div class="vrow"><div class="cell" style="animation-delay:4s"><span class="vic"><svg style="background:var(--bg)" width="30" height="30" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <path d="M5 12h46M5 28h46M5 44h46" stroke="var(--line)" stroke-dasharray="1 3"/>
 <path class="sig" pathLength="1" stroke-dasharray="1" stroke="var(--acc)" stroke-width="1.5" d="M5 44h9V28h9V44h9V12h9v32h8"/></svg></span><span class="vlab" data-tx>Électronique</span></div></div>
-<div class="vrow"><div class="cell" style="animation-delay:5s"><span class="vic"><div class="vimg"><img class="reveal" src="img/accueil/grille/g1s2.png" alt=""></div></span><span class="vlab" data-tx>Image</span></div></div>
+<div class="vrow"><div class="cell" style="animation-delay:5s"><span class="vic"><div class="vimg"><img class="reveal" src="img/accueil/avion-simule.png" alt=""></div></span><span class="vlab" data-tx>Image</span></div></div>
 </div></div>
-<div class="s2-img rv" style="--d:.22s"><img src="img/accueil/grille/g1s2.png" alt=""></div>
+<div class="s2-img rv" style="--d:.22s"><img src="img/accueil/avion-simule.png" alt=""></div>
 </div>
 <div class="phases rv" style="--d:.1s">
 <div class="ph"><div class="k" data-tx>PHASE 0</div><div class="t" data-tx>Trancher un compromis</div><p data-tx>Diamètre, pixel, TDI : comparez les variantes sur l'image plutôt que sur un tableau de chiffres.</p></div>
@@ -500,7 +500,7 @@ function vals(){
   else if(Q > 1.6){ ex = tx("Le miroir est trop petit pour ce pixel : la lumière s'étale sur plusieurs pixels."); xp = tx("Q = {q} : coupure optique proche de Nyquist ou en dessous, l'optique limite.", { q: f(Q, 2) }); }
   else if(S.W >= 80){ ex = tx("Les défauts de polissage du miroir brouillent l'image, même avec un grand miroir."); xp = tx("WFE = {w} nm RMS : facteur de MTF ≈ {m} (approximation).", { w: S.W, m: f(mW, 2) }); }
   else if(Q < 0.8){ ex = tx("C'est maintenant le pixel qui limite : réduisez la taille du pixel au sol."); xp = tx("Q = {q} < 1 : le pixel limite, repliement de spectre possible.", { q: f(Q, 2) }); }
-  else { ex = tx("Bel équilibre entre le miroir, le pixel et le bruit : l'avion est net et lisible."); xp = tx("Q = {q}, MTF = {mtf}, SNR = {snr} : compromis équilibré.", { q: f(Q, 2), mtf: f(mtf, 2), snr: f(snr, 0) }); }
+  else { ex = tx("Bel équilibre entre le miroir, le pixel et le bruit : les conteneurs sont nets et lisibles."); xp = tx("Q = {q}, MTF = {mtf}, SNR = {snr} : compromis équilibré.", { q: f(Q, 2), mtf: f(mtf, 2), snr: f(snr, 0) }); }
   return {
     lD: e ? tx("Taille du miroir") : tx("Diamètre de pupille D"), vD: f(S.D, 2) + " m",
     lG: e ? tx("Taille d'un pixel au sol") : tx("iFoV (GSD à 620 km)"), vG: e ? f(gsd, 2) + " m" : f(ifov, 1) + " µrad",
