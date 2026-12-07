@@ -59,6 +59,8 @@ em{font-style:italic}
 .lnk{position:relative}
 .lnk::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .lnk:hover::after{transform:scaleX(1)}
+.nav-links .lnk.on{font-weight:600}
+.nav-links .lnk.on::after{transform:scaleX(1);height:2px;bottom:-6px}
 
 /* ---------- barre du haut : transparente sur l'image, flottante dès qu'on descend ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:16px var(--gut);transition:padding .45s var(--ease);pointer-events:none}
@@ -130,7 +132,7 @@ em{font-style:italic}
 .faq dt{font-family:var(--serif);font-size:19px;padding:14px 0 4px}
 .faq dd{margin:0;padding:0 0 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14.5px;line-height:1.55}
 .pfoot{max-width:1120px;margin:60px auto 0;padding:0 var(--gut) 40px}
-@media(max-width:1260px){.nav-links .opt{display:none}}
+@media(max-width:1000px){.nav-links .opt{display:none}}
 @media(max-width:900px){.plans,.custom,.faq{grid-template-columns:1fr}.custom{padding:28px 22px;gap:20px}.faq{gap:16px}.tp{padding-top:110px}}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 @media(max-width:560px){.nav-links{gap:14px}.nav-links .lnk.login{display:none}.pill{padding:9px 16px}}
@@ -140,7 +142,7 @@ em{font-style:italic}
 <header class="nav floating" id="nav"><div class="nav-in">
 <a class="brand" href="index.html" aria-label="Nysa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="13.7" r="9.7"/><circle cx="32.92" cy="18.85" r="9.7"/><circle cx="32.92" cy="29.15" r="9.7"/><circle cx="24" cy="34.3" r="9.7"/><circle cx="15.08" cy="29.15" r="9.7"/><circle cx="15.08" cy="18.85" r="9.7"/></g><circle cx="24" cy="24" r="5.3" fill="currentColor"/></svg><b>Nysa</b></a>
 <div class="nav-links">
-<a class="lnk opt" data-tx href="index.html#instrument">Pour votre instrument</a><a class="lnk opt" data-tx href="index.html#carnet">Carnet d'expériences</a><a class="lnk opt" data-tx href="index.html#methode">Méthode et sources</a><a class="lnk opt on" data-tx href="tarifs.html" aria-current="page">Tarifs</a>
+<a class="lnk opt" data-tx href="index.html#instrument">Simulateur</a><a class="lnk opt" data-tx href="index.html#carnet">Carnet</a><a class="lnk opt" data-tx href="index.html#methode">Méthode</a><a class="lnk opt on" data-tx href="tarifs.html" aria-current="page">Tarifs</a>
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
