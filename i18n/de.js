@@ -1041,6 +1041,7 @@ nysaAddLang("de", {
   "Apprendre": "Lernen",
   "Carnet": "Laborbuch",
   "Cas d'usage": "Anwendungsfälle",
+  "référence": "Referenz",
   "Hypothèses": "Annahmen",
   "Éditeur de pupille libre": "Editor für freie Pupille",
   "Appliquer à l'instrument": "Auf das Instrument anwenden",
