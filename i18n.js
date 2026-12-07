@@ -1286,6 +1286,7 @@ var I18N_TEXT = {
   "Travail": "Work",
   "Apprendre": "Learn",
   "Carnet": "Notebook",
+  "Cas d'usage": "Use cases",
   "Hypothèses": "Assumptions",
   // ---- éditeur de pupille libre et choix de la forme de pupille (27/11/2026) ----
   "Éditeur de pupille libre": "Free pupil editor",

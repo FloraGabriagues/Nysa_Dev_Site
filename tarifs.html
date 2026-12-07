@@ -111,6 +111,17 @@ em{font-style:italic}
 @media(min-width:1001px){.mnav{display:none}}
 @media(max-width:560px){.foot-lang{display:none}}
 
+/* ---------- barre du haut et étiquettes lisibles sur l'image ---------- */
+.nav:not(.floating) .nav-in{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.55)}
+.nav:not(.floating) .brand svg,.nav:not(.floating) .burger{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)) drop-shadow(0 2px 10px rgba(0,0,0,.45))}
+.nav:not(.floating) .langswitch select{box-shadow:0 2px 12px rgba(0,0,0,.35);background:rgba(10,10,10,.18)}
+.nav:not(.floating) .pill{text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.menu-open .nav .nav-in{text-shadow:none}.menu-open .nav .brand svg,.menu-open .nav .burger{filter:none}
+.chip{text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.6),0 0 28px rgba(0,0,0,.45)}
+/* voile dégradé derrière la barre du haut, sur l'image */
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,16,.62) 0%,rgba(8,10,16,.38) 45%,rgba(8,10,16,0) 100%);transition:opacity .45s var(--ease)}
+.nav.floating::before,.menu-open .nav::before{opacity:0}
+@media (max-width:760px){.nav::before{height:110px}}
 .nav-links .on{font-weight:600}
 .tp{padding:130px var(--gut) 40px;max-width:1120px;margin:0 auto}
 .tp-head{text-align:center;max-width:640px;margin:0 auto 44px}
@@ -164,14 +175,14 @@ em{font-style:italic}
 <header class="nav floating" id="nav"><div class="nav-in">
 <a class="brand" href="index.html" aria-label="Nysa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="13.7" r="9.7"/><circle cx="32.92" cy="18.85" r="9.7"/><circle cx="32.92" cy="29.15" r="9.7"/><circle cx="24" cy="34.3" r="9.7"/><circle cx="15.08" cy="29.15" r="9.7"/><circle cx="15.08" cy="18.85" r="9.7"/></g><circle cx="24" cy="24" r="5.3" fill="currentColor"/></svg><b>Nysa</b></a>
 <div class="nav-links">
-<a class="lnk opt" data-tx href="index.html#instrument">Simulateur</a><a class="lnk opt" data-tx href="index.html#carnet">Carnet</a><a class="lnk opt" data-tx href="index.html#methode">Méthode</a><a class="lnk opt on" data-tx href="tarifs.html" aria-current="page">Tarifs</a>
+<a class="lnk opt" data-tx href="index.html#instrument">Simulateur</a><a class="lnk opt" data-tx href="index.html#carnet">Cas d'usage</a><a class="lnk opt" data-tx href="index.html#methode">Méthode</a><a class="lnk opt on" data-tx href="tarifs.html" aria-current="page">Tarifs</a>
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu" data-tx-aria><span></span><span></span></button>
 </div></div></header>
 <div class="mnav" id="mnav" aria-hidden="true">
-<a data-tx href="index.html#instrument">Simulateur</a><a data-tx href="index.html#carnet">Carnet</a><a data-tx href="index.html#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
+<a data-tx href="index.html#instrument">Simulateur</a><a data-tx href="index.html#carnet">Cas d'usage</a><a data-tx href="index.html#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
 <div class="mnav-foot"><a class="mlogin" data-tx href="login.html">Se connecter</a><span data-lang-switch></span></div>
 </div>
 <main class="tp">

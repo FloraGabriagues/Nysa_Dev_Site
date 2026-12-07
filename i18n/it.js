@@ -1040,6 +1040,7 @@ nysaAddLang("it", {
   "Travail": "Lavoro",
   "Apprendre": "Imparare",
   "Carnet": "Quaderno",
+  "Cas d'usage": "Casi d'uso",
   "Hypothèses": "Ipotesi",
   "Éditeur de pupille libre": "Editor della pupilla libera",
   "Appliquer à l'instrument": "Applica allo strumento",

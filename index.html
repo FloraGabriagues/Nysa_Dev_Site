@@ -238,7 +238,7 @@ em{font-style:italic}
 .hasq:hover .tip,.hasq:focus .tip{opacity:1;transform:translateX(-50%)}
 /* ---------- bloc 2 : mosaïque de comparaison ---------- */
 .cmp{flex:0 1 600px}
-.cbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.cbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px;gap:10px}
 .cseg{display:inline-flex;border:1px solid var(--fg);border-radius:999px;padding:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
 .cseg span{padding:3px 10px;border-radius:999px}.cseg .on{background:var(--fg);color:var(--bg)}
 .cnote{font-family:var(--mono);font-size:10.5px;color:var(--mut)}
@@ -450,6 +450,28 @@ em{font-style:italic}
 .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,16,.62) 0%,rgba(8,10,16,.38) 45%,rgba(8,10,16,0) 100%);transition:opacity .45s var(--ease)}
 .nav.floating::before,.menu-open .nav::before{opacity:0}
 @media (max-width:760px){.nav::before{height:110px}}
+/* ---------- carnet : cartes alignées ---------- */
+.carnet-in{max-width:1120px}
+.pc,.pc.big{padding:12px 12px 14px}
+.pc .pf{min-height:30px}
+@media(min-width:1001px){
+  .cgrid{gap:20px;align-items:stretch}
+  .csmall{gap:20px;grid-auto-rows:1fr}
+  .csmall .pc h3{min-height:2.3em}
+  .csmall .pc .ph-img{aspect-ratio:2/1}
+  .pc.big{flex:0 0 calc(50% - 10px)}
+  .pc.big .ph-img{flex:1 1 0;aspect-ratio:auto;min-height:180px;position:relative}
+  .pc.big .ph-img img{position:absolute;inset:0}
+  .pc.big h3{font-size:28px}
+}
+@media(min-width:1001px) and (max-height:820px){
+  .carnet{padding-top:92px;padding-bottom:20px}
+  .cgrid,.csmall{gap:14px}
+  .csmall .pc .ph-img{aspect-ratio:3/1}
+  .pc.big .ph-img{min-height:140px}
+  .pc.big h3{font-size:24px}.pc.big .ex{font-size:14px}
+  .pc,.pc.big{padding:10px 10px 12px;gap:7px}
+}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -583,19 +605,19 @@ html:not(.js) .rv{opacity:1;transform:none}
 </svg></div>
 
 <div id="prog" aria-hidden="true"></div>
-<nav class="dots" aria-label="Sections" data-tx-aria><a href="#hero" data-s="hero" aria-label="Simulateur"><span data-tx>Simulateur</span></a><a href="#instrument" data-s="instrument" aria-label="Instrument"><span data-tx>Instrument</span></a><a href="#carnet" data-s="carnet" aria-label="Carnet"><span data-tx>Carnet</span></a><a href="#methode" data-s="methode" aria-label="Méthode"><span data-tx>Méthode</span></a></nav>
+<nav class="dots" aria-label="Sections" data-tx-aria><a href="#hero" data-s="hero" aria-label="Simulateur"><span data-tx>Simulateur</span></a><a href="#instrument" data-s="instrument" aria-label="Instrument"><span data-tx>Instrument</span></a><a href="#carnet" data-s="carnet" aria-label="Cas d'usage"><span data-tx>Cas d'usage</span></a><a href="#methode" data-s="methode" aria-label="Méthode"><span data-tx>Méthode</span></a></nav>
 
 <header class="nav" id="nav"><div class="nav-in">
 <a class="brand" href="index.html" aria-label="Nysa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="13.7" r="9.7"/><circle cx="32.92" cy="18.85" r="9.7"/><circle cx="32.92" cy="29.15" r="9.7"/><circle cx="24" cy="34.3" r="9.7"/><circle cx="15.08" cy="29.15" r="9.7"/><circle cx="15.08" cy="18.85" r="9.7"/></g><circle cx="24" cy="24" r="5.3" fill="currentColor"/></svg><b>Nysa</b></a>
 <div class="nav-links">
-<a class="lnk opt" data-tx href="#instrument">Simulateur</a><a class="lnk opt" data-tx href="#carnet">Carnet</a><a class="lnk opt" data-tx href="#methode">Méthode</a><a class="lnk opt" data-tx href="tarifs.html">Tarifs</a>
+<a class="lnk opt" data-tx href="#instrument">Simulateur</a><a class="lnk opt" data-tx href="#carnet">Cas d'usage</a><a class="lnk opt" data-tx href="#methode">Méthode</a><a class="lnk opt" data-tx href="tarifs.html">Tarifs</a>
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu" data-tx-aria><span></span><span></span></button>
 </div></div></header>
 <div class="mnav" id="mnav" aria-hidden="true">
-<a data-tx href="#instrument">Simulateur</a><a data-tx href="#carnet">Carnet</a><a data-tx href="#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
+<a data-tx href="#instrument">Simulateur</a><a data-tx href="#carnet">Cas d'usage</a><a data-tx href="#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
 <div class="mnav-foot"><a class="mlogin" data-tx href="login.html">Se connecter</a><span data-lang-switch></span></div>
 </div>
 
@@ -636,7 +658,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <div class="sp"><span data-tx>Orbite</span><i></i><span class="m" data-tx>altitude, soleil</span></div>
 </div>
 <div class="rv" style="--d:.24s"><a class="btn" href="espace-personnel.html?invite=1"><span data-tx>Tester mon instrument</span><span class="arr" aria-hidden="true">→</span></a></div></div>
-<div class="s2-img cmp rv" style="--d:.22s"><div class="cbar"><span class="cseg" aria-hidden="true"><span data-tx>Curseur</span><span class="on" data-tx>Mosaïque</span></span><span class="cnote" data-tx>Comparaison de 4 résultats</span></div><div class="mgrid"><div class="mt"><img src="img/accueil/comparaison/config1.png" alt=""><span class="ml"><b data-tx>Config 1</b><span>D 0,50 m</span></span></div><div class="mt"><img src="img/accueil/avion-simule.png" alt=""><span class="ml"><b data-tx>Config 2</b><span>D 0,35 m</span></span></div><div class="mt"><img src="img/accueil/comparaison/config3.png" alt=""><span class="ml"><b data-tx>Config 3</b><span>WFE 100 nm</span></span></div><div class="mt"><img src="img/accueil/comparaison/config4.png" alt=""><span class="ml"><b data-tx>Config 4</b><span>pixel 1,24 m</span></span></div></div></div>
+<div class="s2-img cmp rv" style="--d:.22s"><div class="cbar"><span class="cnote" data-tx>Comparaison de 4 résultats</span></div><div class="mgrid"><div class="mt"><img src="img/accueil/comparaison/config1.png" alt=""><span class="ml"><b data-tx>Config 1</b><span>D 0,50 m</span></span></div><div class="mt"><img src="img/accueil/avion-simule.png" alt=""><span class="ml"><b data-tx>Config 2</b><span>D 0,35 m</span></span></div><div class="mt"><img src="img/accueil/comparaison/config3.png" alt=""><span class="ml"><b data-tx>Config 3</b><span>WFE 100 nm</span></span></div><div class="mt"><img src="img/accueil/comparaison/config4.png" alt=""><span class="ml"><b data-tx>Config 4</b><span>pixel 1,24 m</span></span></div></div></div>
 </div>
 <div class="phases rv" style="--d:.1s">
 <div class="ph"><div class="k" data-tx>PHASE 0</div><div class="t" data-tx>Trancher un compromis</div><p data-tx>Diamètre, pixel, TDI : comparez les variantes sur l'image plutôt que sur un tableau de chiffres.</p></div>
