@@ -1546,7 +1546,32 @@ var I18N_TEXT = {
   "Où sont mes données ?": "Where is my data?",
   "Calculées et stockées en France. Elles ne sont visibles que par vous, et Nysa ne les consulte pas sans votre autorisation préalable.": "Computed and stored in France. Only you can see them, and Nysa does not look at them without your prior authorization.",
   "Combien de temps prend une simulation ?": "How long does a simulation take?",
-  "En général une à deux minutes pour une image de 200 m × 200 m.": "Usually one to two minutes for a 200 m × 200 m image."
+  "En général une à deux minutes pour une image de 200 m × 200 m.": "Usually one to two minutes for a 200 m × 200 m image.",
+  // ---- accueil : chaîne dans le bloc Méthode (07/12/2026) ----
+  "luminance de la scène réelle": "radiance of the real scene",
+  "éclairement solaire": "solar irradiance",
+  "élévation du soleil": "sun elevation",
+  "profil atmosphérique": "atmospheric profile",
+  "aérosols": "aerosols",
+  "vapeur d'eau, ozone": "water vapor, ozone",
+  "diffraction de la pupille réelle": "diffraction of the actual pupil",
+  "obstruction, araignée": "obstruction, spider",
+  "front d'onde (Zernike)": "wavefront (Zernike)",
+  "transmission optique": "optical transmission",
+  "rendement quantique": "quantum efficiency",
+  "PRNU, courant d'obscurité": "PRNU, dark current",
+  "full well": "full well",
+  "bruit de lecture": "read noise",
+  "gain, ADC": "gain, ADC",
+  "niveau noir": "black level",
+  "TDI": "TDI",
+  "image par bande en DN": "image per band in DN",
+  "MTF, PSF, SNR": "MTF, PSF, SNR",
+  "L'image simulée": "The simulated image",
+  "bande par bande, en valeurs brutes, TIFF jusqu'à 32 bits": "band by band, in raw values, TIFF up to 32 bits",
+  "et budget de bruit, par bande et dans toutes les directions": "and noise budget, per band and in every direction",
+  "La comparaison en vidéo": "The comparison as a video",
+  "2 à 4 configurations, curseur animé, prête pour une revue client": "2 to 4 configurations, animated slider, ready for a customer review"
 };
 
 // Noms de champs enregistrés en français avec un brouillon d'instrument
