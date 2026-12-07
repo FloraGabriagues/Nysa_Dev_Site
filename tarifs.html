@@ -30,7 +30,7 @@
 @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-:root{--bg:#F7F4EC;--fg:#111111;--mut:#5D5C56;--line:#DDD8CB;--card:#FFFFFF;--acc:#1F3FBF;--navbg:rgba(247,244,236,.84);
+:root{--z:1;--bg:#F7F4EC;--fg:#111111;--mut:#5D5C56;--line:#DDD8CB;--card:#FFFFFF;--acc:#1F3FBF;--navbg:rgba(247,244,236,.84);
   --serif:"Newsreader Variable","Newsreader",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
   --gut:clamp(20px,4vw,48px);--ease:cubic-bezier(.2,.7,.2,1)}
 [data-theme="dark"]{--bg:#141412;--fg:#F3F0E8;--mut:#A9A59C;--line:#2E2D29;--card:#1C1B18;--acc:#93ABFF;--navbg:rgba(20,20,18,.82)}
@@ -133,6 +133,11 @@ em{font-style:italic}
 .faq dd{margin:0;padding:0 0 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14.5px;line-height:1.55}
 .pfoot{max-width:1120px;margin:60px auto 0;padding:0 var(--gut) 40px}
 @media(max-width:1000px){.nav-links .opt{display:none}}
+@media(min-width:1680px){body{zoom:1.15}}
+@media(min-width:1900px){body{zoom:1.3}}
+@media(min-width:2400px){body{zoom:1.6}}
+.foot-lang{display:none}
+@media(max-width:560px){.nav .langswitch{display:none}.foot-lang{display:block;margin-top:12px}.foot-lang .langswitch select{color:var(--fg);border:1px solid var(--fg);border-radius:999px;padding:4px 10px;background:transparent;font-size:12px;margin-left:0}.foot-lang .langswitch img{display:none}.brand b{font-size:24px}.brand svg{width:28px;height:28px}.nav-in{gap:10px}}
 @media(max-width:900px){.plans,.custom,.faq{grid-template-columns:1fr}.custom{padding:28px 22px;gap:20px}.faq{gap:16px}.tp{padding-top:110px}}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 @media(max-width:560px){.nav-links{gap:14px}.nav-links .lnk.login{display:none}.pill{padding:9px 16px}}
@@ -174,7 +179,7 @@ em{font-style:italic}
 <div><div class="n">Nysa</div><div data-tx style="color:var(--mut)">Simulation d'images d'observation de la Terre. Du photon au pixel.</div></div>
 <div><div class="k" data-tx>MÉTHODE</div><a data-tx href="hypotheses.html">Hypothèses et sources</a></div>
 <div><div class="k" data-tx>SCÈNES</div>BD ORTHO® IGN 2023, Etalab 2.0</div>
-<div><div class="k" data-tx>CONTACT</div><a href="mailto:contact@nysa-imaging.com">contact@nysa-imaging.com</a><br><a data-tx href="conditions.html">Mentions légales</a> · <a data-tx href="confidentialite.html">Confidentialité</a></div>
+<div><div class="foot-lang"><span data-lang-switch></span></div><div class="k" data-tx>CONTACT</div><a href="mailto:contact@nysa-imaging.com">contact@nysa-imaging.com</a><br><a data-tx href="conditions.html">Mentions légales</a> · <a data-tx href="confidentialite.html">Confidentialité</a></div>
 </div>
 </div>
 <script>
