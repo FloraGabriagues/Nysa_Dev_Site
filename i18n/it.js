@@ -1319,5 +1319,7 @@ nysaAddLang("it", {
   "bande par bande, en valeurs brutes, TIFF jusqu'à 32 bits": "banda per banda, in valori grezzi, TIFF fino a 32 bit",
   "et budget de bruit, par bande et dans toutes les directions": "e budget di rumore, per banda e in tutte le direzioni",
   "La comparaison en vidéo": "Il confronto in video",
-  "2 à 4 configurations, curseur animé, prête pour une revue client": "da 2 a 4 configurazioni, cursore animato, pronto per una revisione cliente"
+  "2 à 4 configurations, curseur animé, prête pour une revue client": "da 2 a 4 configurazioni, cursore animato, pronto per una revisione cliente",
+  "Menu": "Menu",
+  "Fermer le menu": "Chiudi il menu"
 });

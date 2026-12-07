@@ -1571,7 +1571,9 @@ var I18N_TEXT = {
   "bande par bande, en valeurs brutes, TIFF jusqu'à 32 bits": "band by band, in raw values, TIFF up to 32 bits",
   "et budget de bruit, par bande et dans toutes les directions": "and noise budget, per band and in every direction",
   "La comparaison en vidéo": "The comparison as a video",
-  "2 à 4 configurations, curseur animé, prête pour une revue client": "2 to 4 configurations, animated slider, ready for a customer review"
+  "2 à 4 configurations, curseur animé, prête pour une revue client": "2 to 4 configurations, animated slider, ready for a customer review",
+  "Menu": "Menu",
+  "Fermer le menu": "Close menu"
 };
 
 // Noms de champs enregistrés en français avec un brouillon d'instrument

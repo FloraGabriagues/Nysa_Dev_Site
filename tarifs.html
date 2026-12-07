@@ -93,7 +93,24 @@ em{font-style:italic}
 .foot .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mut);margin-bottom:6px}
 .foot .n{font-family:var(--serif);font-size:24px}
 .foot a{border-bottom:1px solid var(--line);transition:border-color .3s}
-.foot a:hover{border-color:var(--fg)}
+.foot a:hover{border-color:var(--fg)}/* ---------- menu sur téléphone et tablette ---------- */
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;flex:0 0 auto}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.menu-open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:58;background:var(--bg);color:var(--fg);padding:110px var(--gut) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .45s var(--ease),visibility .35s}
+.menu-open .mnav{opacity:1;visibility:visible;transform:none}
+.mnav>a{font-family:var(--serif);font-size:34px;line-height:1.2;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line)}
+.mnav-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px}
+.mnav-foot .langswitch select{color:var(--fg);border:1px solid var(--fg);border-radius:999px;padding:6px 12px;background:transparent;font-size:13px;margin-left:0}
+.mnav-foot .langswitch img{display:none}
+.menu-open{overflow:hidden}
+.menu-open .nav .nav-in{background:var(--navbg);color:var(--fg);border-color:rgba(127,127,127,.2)}
+.menu-open .nav .pill{background:var(--fg);color:var(--bg)}
+@media(max-width:1000px){.burger{display:flex}.nav-links .lnk.login{display:none}.nav .langswitch{display:none}}
+@media(min-width:1001px){.mnav{display:none}}
+@media(max-width:560px){.foot-lang{display:none}}
+
 .nav-links .on{font-weight:600}
 .tp{padding:130px var(--gut) 40px;max-width:1120px;margin:0 auto}
 .tp-head{text-align:center;max-width:640px;margin:0 auto 44px}
@@ -151,7 +168,12 @@ em{font-style:italic}
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu" data-tx-aria><span></span><span></span></button>
 </div></div></header>
+<div class="mnav" id="mnav" aria-hidden="true">
+<a data-tx href="index.html#instrument">Simulateur</a><a data-tx href="index.html#carnet">Carnet</a><a data-tx href="index.html#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
+<div class="mnav-foot"><a class="mlogin" data-tx href="login.html">Se connecter</a><span data-lang-switch></span></div>
+</div>
 <main class="tp">
 <div class="tp-head"><div class="eyebrow" data-tx>Tarifs</div><h1 data-tx>Simple, sans engagement.</h1><p data-tx>Essayez gratuitement, abonnez-vous quand votre instrument est prêt, ou confiez-nous l'étude.</p></div>
 <div class="plans">
@@ -183,6 +205,15 @@ em{font-style:italic}
 </div>
 </div>
 <script>
+/* menu sur téléphone et tablette */
+(function(){
+  var b = document.getElementById("burger"), m = document.getElementById("mnav");
+  if(!b || !m) return;
+  function open(on){ document.body.classList.toggle("menu-open", on); b.setAttribute("aria-expanded", on ? "true" : "false"); m.setAttribute("aria-hidden", on ? "false" : "true"); b.setAttribute("aria-label", on ? tx("Fermer le menu") : tx("Menu")); }
+  b.addEventListener("click", function(){ open(!document.body.classList.contains("menu-open")); });
+  Array.prototype.forEach.call(m.querySelectorAll("a"), function(a){ a.addEventListener("click", function(){ open(false); }); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") open(false); });
+})();
 try { var th = localStorage.getItem("nysa_theme"); if(th === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch(e){}
 </script>
 </body>

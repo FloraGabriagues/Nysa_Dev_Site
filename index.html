@@ -224,7 +224,7 @@ em{font-style:italic}
 .hero .sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);max-width:34ch;margin:16px 0 0}
 .hero-cta{margin-top:22px;pointer-events:auto}
 .hero-cta .btn{background:#fff;color:#111}
-.panel{position:relative;padding-top:32px!important}
+.panel{position:relative}
 .panel .rst{position:absolute;top:10px;right:10px;background:none;border:0;color:#C9C5BA;font-size:15px;cursor:pointer;padding:2px 6px;border-radius:50%;transition:color .25s,transform .4s var(--ease)}
 .panel .rst:hover{color:#fff;transform:rotate(-120deg)}
 .ctl.on .ctl-t label{color:#fff;font-weight:500}
@@ -418,6 +418,25 @@ em{font-style:italic}
   .pc.big .ex{font-size:14px}
   .carnet-head p{display:none}
 }
+
+/* ---------- menu sur téléphone et tablette ---------- */
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;flex:0 0 auto}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.menu-open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:58;background:var(--bg);color:var(--fg);padding:110px var(--gut) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .45s var(--ease),visibility .35s}
+.menu-open .mnav{opacity:1;visibility:visible;transform:none}
+.mnav>a{font-family:var(--serif);font-size:34px;line-height:1.2;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line)}
+.mnav-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px}
+.mnav-foot .langswitch select{color:var(--fg);border:1px solid var(--fg);border-radius:999px;padding:6px 12px;background:transparent;font-size:13px;margin-left:0}
+.mnav-foot .langswitch img{display:none}
+.menu-open{overflow:hidden}
+.menu-open .nav .nav-in{background:var(--navbg);color:var(--fg);border-color:rgba(127,127,127,.2)}
+.menu-open .nav .pill{background:var(--fg);color:var(--bg)}
+@media(max-width:1000px){.burger{display:flex}.nav-links .lnk.login{display:none}.nav .langswitch{display:none}}
+@media(min-width:1001px){.mnav{display:none}}
+@media(max-width:560px){.foot-lang{display:none}}
+
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -560,7 +579,12 @@ html:not(.js) .rv{opacity:1;transform:none}
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu" data-tx-aria><span></span><span></span></button>
 </div></div></header>
+<div class="mnav" id="mnav" aria-hidden="true">
+<a data-tx href="#instrument">Simulateur</a><a data-tx href="#carnet">Carnet</a><a data-tx href="#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
+<div class="mnav-foot"><a class="mlogin" data-tx href="login.html">Se connecter</a><span data-lang-switch></span></div>
+</div>
 
 <main>
 <section class="hero sec" id="hero">
@@ -578,7 +602,6 @@ html:not(.js) .rv{opacity:1;transform:none}
 <p class="sub rv" style="--d:.18s" data-tx>Simulez l'image que donnerait votre satellite, à partir de son instrument.</p>
 <div class="hero-cta rv" style="--d:.26s"><a class="btn" href="espace-personnel.html?invite=1"><span data-tx>Essai gratuit</span><span class="arr" aria-hidden="true">→</span></a></div></div>
 <div class="panel rv" style="--d:.25s">
-<button type="button" class="rst" id="bReset" title="Réinitialiser" aria-label="Réinitialiser" data-tx-title data-tx-aria>↺</button>
 <div class="ctl" id="c_D"><div class="ctl-t"><label for="D" id="lD"></label><span id="vD"></span></div><input id="D" type="range" min="0.2" max="1" step="0.05"></div>
 <div class="ctl" id="c_g"><div class="ctl-t"><label for="g" id="lG"></label><span id="vG"></span></div><input id="g" type="range" min="0" max="3" step="1"></div>
 <div class="ctl" id="c_W"><div class="ctl-t"><label for="W" id="lW"></label><span id="vW"></span></div><input id="W" type="range" min="0" max="150" step="10"></div>
@@ -668,6 +691,16 @@ html:not(.js) .rv{opacity:1;transform:none}
 </main>
 
 <script>
+
+/* menu sur téléphone et tablette */
+(function(){
+  var b = document.getElementById("burger"), m = document.getElementById("mnav");
+  if(!b || !m) return;
+  function open(on){ document.body.classList.toggle("menu-open", on); b.setAttribute("aria-expanded", on ? "true" : "false"); m.setAttribute("aria-hidden", on ? "false" : "true"); b.setAttribute("aria-label", on ? tx("Fermer le menu") : tx("Menu")); }
+  b.addEventListener("click", function(){ open(!document.body.classList.contains("menu-open")); });
+  Array.prototype.forEach.call(m.querySelectorAll("a"), function(a){ a.addEventListener("click", function(){ open(false); }); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") open(false); });
+})();
 (function(){
 "use strict";
 var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -739,7 +772,6 @@ $("g").addEventListener("input", function(){ mark("g"); set({ g: +this.value });
 $("W").addEventListener("input", function(){ mark("W"); set({ W: +this.value }); });
 $("tdi").addEventListener("input", function(){ mark("tdi"); set({ tdi: +this.value }); });
 $("wipe").addEventListener("input", function(){ stopAuto(); set({ wipe: +this.value }); });
-$("bReset").addEventListener("click", function(){ mark(null); set({ D: S0.D, g: S0.g, W: S0.W, tdi: S0.tdi }); });
 render();
 /* Le curseur de comparaison se promène tout seul ; au premier clic ou toucher, l'utilisateur reprend la main pour de bon */
 var auto = !reduce, t0 = 0;
