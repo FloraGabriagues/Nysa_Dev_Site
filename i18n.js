@@ -1427,7 +1427,8 @@ var I18N_TEXT = {
   "Image": "Image",
   "pixels en sortie": "output pixels",
   "Sections": "Sections",
-  "Schéma d'un télescope Cassegrain : la lumière entre, se réfléchit sur deux miroirs et atteint le détecteur.": "Diagram of a Cassegrain telescope: light enters, reflects off two mirrors and reaches the detector."
+  "Schéma d'un télescope Cassegrain : la lumière entre, se réfléchit sur deux miroirs et atteint le détecteur.": "Diagram of a Cassegrain telescope: light enters, reflects off two mirrors and reaches the detector.",
+  "Changez un réglage, l'image change.": "Change one setting, the image changes.",
 };
 
 // Noms de champs enregistrés en français avec un brouillon d'instrument

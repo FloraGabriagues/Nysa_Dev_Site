@@ -1175,5 +1175,6 @@ nysaAddLang("it", {
   "Image": "Immagine",
   "pixels en sortie": "pixel in uscita",
   "Sections": "Sezioni",
-  "Schéma d'un télescope Cassegrain : la lumière entre, se réfléchit sur deux miroirs et atteint le détecteur.": "Schema di un telescopio Cassegrain: la luce entra, si riflette su due specchi e raggiunge il rivelatore."
+  "Schéma d'un télescope Cassegrain : la lumière entre, se réfléchit sur deux miroirs et atteint le détecteur.": "Schema di un telescopio Cassegrain: la luce entra, si riflette su due specchi e raggiunge il rivelatore.",
+  "Changez un réglage, l'image change.": "Cambi un'impostazione, l'immagine cambia."
 });
