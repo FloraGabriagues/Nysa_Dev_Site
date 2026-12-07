@@ -561,6 +561,32 @@ html:not(.js) .rv{opacity:1;transform:none}
 @keyframes draw{0%{stroke-dashoffset:1}18%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
 @keyframes reveal{0%{clip-path:inset(0 0 100% 0)}16%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0)}}
 
+
+
+/* ---------- méthode : harmonisation ---------- */
+.trust h2{font-size:clamp(26px,2.6vw,36px)}
+.hchain .pulse{top:25px}
+.hc .cell>svg,.hc .himg{width:62px;height:62px;padding:5px;border:1px solid var(--line);border-radius:50%;background:var(--bg);box-sizing:border-box;transition:border-color .3s}
+.hc .cell>svg{overflow:hidden}
+.hc .himg{padding:13px;overflow:visible}
+.hc .himg img{border:1px solid var(--fg);box-sizing:border-box}
+.hc:hover .cell>svg,.hc:hover .himg,.hc.sel .cell>svg,.hc.sel .himg{border-color:var(--fg)}
+.cell{animation-name:cellq}
+@keyframes cellq{0%{opacity:.5}4%{opacity:1}18%{opacity:1}26%{opacity:.5}100%{opacity:.5}}
+.hchain.pinned .cell{opacity:.5}
+.nmx{font-size:19px;margin-top:10px;line-height:1.1}
+.hc ul{width:84%;margin-top:10px;padding-top:9px}
+.hc li{font-size:12px;line-height:1.35;color:var(--mut);padding:2px 0}
+.rhead{margin:30px 0 14px;padding-top:22px;border-top:1px solid var(--line);align-items:center}
+.rhead h3{font-size:22px}
+.gal{gap:16px}
+.gal figure{gap:16px;padding:10px;align-items:center}
+.gal .gv,.gal .gv.chart{flex:0 0 44%;aspect-ratio:4/3;height:auto;border:1px solid var(--line);background:#111}
+.gal .gv.chart{background:var(--card);padding:6px}
+.gal figcaption b{font-size:17px;line-height:1.15;margin-bottom:5px}
+.gal figcaption span{font-family:var(--sans,inherit);font-size:12.5px;line-height:1.45;color:var(--mut)}
+@media(max-height:820px){.trust .lead2{display:none}.gal .gv,.gal .gv.chart{flex-basis:36%}.rhead{margin:18px 0 10px;padding-top:14px}}
+@media(max-width:1000px){.gal .gv,.gal .gv.chart{flex-basis:36%}}
 </style>
 </head>
 <body>
@@ -677,7 +703,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <section class="trust idle" id="methode"><div class="trust-in">
 <div class="eyebrow rv" data-tx>Méthode</div><h2 class="rv" style="--d:.08s" data-tx>Une simulation fondée sur la physique, pas sur des filtres.</h2>
 <p class="lead2 rv" style="--d:.14s" data-tx>Chaque étape de la chaîne est calculée à partir de grandeurs physiques. Les hypothèses et leurs sources sont écrites et consultables.</p>
-<div class="rv" style="--d:.1s"><div class="hchain" id="hchain"><svg style="position:absolute;left:0;top:27px;width:100%;height:3px;overflow:visible" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1" stroke="var(--line)" stroke-width="1"/><line class="flow" x1="0" y1="1" x2="100%" y2="1" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 6"/></svg>
+<div class="rv" style="--d:.1s"><div class="hchain" id="hchain"><svg style="position:absolute;left:0;top:30px;width:100%;height:3px;overflow:visible" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1" stroke="var(--line)" stroke-width="1"/><line class="flow" x1="0" y1="1" x2="100%" y2="1" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 6"/></svg>
 <div class="pulse" aria-hidden="true"><div style="position:absolute;right:6px;top:5px;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--acc))"></div><svg width="12" height="12" viewBox="0 0 12 12" style="position:absolute;left:0;top:0" fill="var(--bg)" stroke="var(--acc)"><rect x=".5" y=".5" width="11" height="11"/><rect x="4" y="4" width="4" height="4" fill="var(--acc)" stroke="none"/></svg></div>
 <button type="button" class="hc" data-i="0"><span class="cell" style="animation-delay:0s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <g class="sunmove tb"><g class="sunspin tb"><circle cx="28" cy="12" r="4.5"/><path d="M28 2v3M28 19v3M18 12h3M35 12h3M21 5l2 2M33 17l2 2M21 19l2-2M33 7l2-2" stroke-width=".9"/></g></g>
@@ -687,7 +713,6 @@ html:not(.js) .rv{opacity:1;transform:none}
 <path class="w2" d="M-32 28q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
 <path class="w3" d="M-32 40q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/></svg><span class="nmx" data-tx>Atmosphère</span><ul><li data-tx>profil atmosphérique</li><li data-tx>aérosols</li><li data-tx>vapeur d'eau, ozone</li></ul></span></button>
 <button type="button" class="hc" data-i="2"><span class="cell" style="animation-delay:2s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" stroke-width="1" aria-hidden="true">
-<circle cx="28" cy="28" r="26" stroke-width=".8"/><circle cx="28" cy="28" r="24"/>
 <path d="M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z" fill="var(--acc)" fill-opacity=".18" stroke="var(--acc)"><animate attributeName="d" values="M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z;M42.0 28.0L35.0 40.1L21.0 40.1L14.0 28.0L21.0 15.9L35.0 15.9Z;M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z;M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
 <path d="M33.0 28.0L43.6 46.3"><animate attributeName="d" values="M33.0 28.0L43.6 46.3;M42.0 28.0L48.9 39.9;M33.0 28.0L43.6 46.3;M33.0 28.0L43.6 46.3" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
 <path d="M30.5 32.3L19.9 50.6"><animate attributeName="d" values="M30.5 32.3L19.9 50.6;M35.0 40.1L28.1 52.0;M30.5 32.3L19.9 50.6;M30.5 32.3L19.9 50.6" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
