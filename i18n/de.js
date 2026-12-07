@@ -1041,6 +1041,7 @@ nysaAddLang("de", {
   "Apprendre": "Lernen",
   "Carnet": "Laborbuch",
   "Cas d'usage": "Anwendungsfälle",
+  "Diamètre 0,35 m": "Durchmesser 0,35 m",
   "référence": "Referenz",
   "Hypothèses": "Annahmen",
   "Éditeur de pupille libre": "Editor für freie Pupille",

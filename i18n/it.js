@@ -1041,6 +1041,7 @@ nysaAddLang("it", {
   "Apprendre": "Imparare",
   "Carnet": "Quaderno",
   "Cas d'usage": "Casi d'uso",
+  "Diamètre 0,35 m": "Diametro 0,35 m",
   "référence": "riferimento",
   "Hypothèses": "Ipotesi",
   "Éditeur de pupille libre": "Editor della pupilla libera",
