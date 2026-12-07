@@ -1429,6 +1429,29 @@ var I18N_TEXT = {
   "Sections": "Sections",
   "Schéma d'un télescope Cassegrain : la lumière entre, se réfléchit sur deux miroirs et atteint le détecteur.": "Diagram of a Cassegrain telescope: light enters, reflects off two mirrors and reaches the detector.",
   "Changez un réglage, l'image change.": "Change one setting, the image changes.",
+  // ---- accueil, blocs 2 et 3 refaits (07/12/2026) ----
+  "Pour les équipes instrument": "For instrument teams",
+  "Vos données d'ingénierie, vues comme une image": "Your engineering data, seen as an image",
+  "Front d'onde": "Wavefront",
+  "Zernike": "Zernike",
+  "datasheet": "datasheet",
+  "altitude, soleil": "altitude, sun",
+  "Tester mon instrument": "Test my instrument",
+  "PHASE 0": "PHASE 0",
+  "Trancher un compromis": "Settle a trade-off",
+  "Diamètre, pixel, TDI : comparez les variantes sur l'image plutôt que sur un tableau de chiffres.": "Diameter, pixel, TDI: compare the options on the image rather than in a table of numbers.",
+  "SPÉCIFICATION": "SPECIFICATION",
+  "Justifier une exigence": "Justify a requirement",
+  "Montrez ce qu'un WFE ou un SNR insuffisant fait à l'image avant de l'écrire dans le contrat fournisseur.": "Show what an insufficient WFE or SNR does to the image before writing it into the supplier contract.",
+  "REVUE CLIENT": "CUSTOMER REVIEW",
+  "Montrer le produit final": "Show the end product",
+  "Une image parle à un décideur mieux qu'une courbe de MTF.": "An image speaks to a decision-maker better than an MTF curve.",
+  "Lisez une planche, puis refaites la simulation dans votre espace.": "Read a plate, then rerun the simulation in your workspace.",
+  "Moins de lumière, moins de signal : à partir de quand le bruit se voit-il ?": "Less light, less signal: when does the noise become visible?",
+  "Lire →": "Read →",
+  "Importer dans mon espace": "Import into my workspace",
+  "Importer": "Import",
+  "à venir": "coming soon"
 };
 
 // Noms de champs enregistrés en français avec un brouillon d'instrument
