@@ -446,6 +446,10 @@ em{font-style:italic}
 .nav:not(.floating) .pill{text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .menu-open .nav .nav-in{text-shadow:none}.menu-open .nav .brand svg,.menu-open .nav .burger{filter:none}
 .chip{text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.6),0 0 28px rgba(0,0,0,.45)}
+/* voile dégradé derrière la barre du haut, sur l'image */
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,16,.62) 0%,rgba(8,10,16,.38) 45%,rgba(8,10,16,0) 100%);transition:opacity .45s var(--ease)}
+.nav.floating::before,.menu-open .nav::before{opacity:0}
+@media (max-width:760px){.nav::before{height:110px}}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
