@@ -333,6 +333,18 @@ em{font-style:italic}
   .rhead{margin:16px 0 10px}
 }
 @media(max-width:760px){.trust{min-height:0}.gv{height:200px}.gal figcaption span{display:block}}
+/* ---------- méthode : vignettes en cartes horizontales ---------- */
+.trust h2{font-size:clamp(24px,2.3vw,32px)}
+.gal{gap:16px}
+.gal figure{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);padding:10px;transition:border-color .3s,transform .4s var(--ease)}
+.gal figure:hover{border-color:var(--fg);transform:translateY(-3px)}
+.gal .gv{flex:0 0 48%;height:auto;aspect-ratio:4/3;border:0}
+.gal .gv.chart{padding:4px;border:1px solid var(--line)}
+.gal figcaption{margin:0}
+.gal figcaption b{font-size:17px}
+.gal figcaption span{display:block!important;font-size:12px;line-height:1.45}
+@media(max-height:820px){.gal .gv{flex-basis:40%}}
+@media(max-width:1000px){.gal{grid-template-columns:1fr}.gal .gv{flex-basis:38%}}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
