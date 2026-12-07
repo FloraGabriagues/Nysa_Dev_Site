@@ -439,6 +439,13 @@ em{font-style:italic}
 @media(min-width:1001px){.mnav{display:none}}
 @media(max-width:560px){.foot-lang{display:none}}
 
+/* ---------- barre du haut et étiquettes lisibles sur l'image ---------- */
+.nav:not(.floating) .nav-in{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 14px rgba(0,0,0,.55)}
+.nav:not(.floating) .brand svg,.nav:not(.floating) .burger{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)) drop-shadow(0 2px 10px rgba(0,0,0,.45))}
+.nav:not(.floating) .langswitch select{box-shadow:0 2px 12px rgba(0,0,0,.35);background:rgba(10,10,10,.18)}
+.nav:not(.floating) .pill{text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.menu-open .nav .nav-in{text-shadow:none}.menu-open .nav .brand svg,.menu-open .nav .burger{filter:none}
+.chip{text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.6),0 0 28px rgba(0,0,0,.45)}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
