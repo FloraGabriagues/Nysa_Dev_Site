@@ -298,7 +298,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 #intro.play{animation:intro-out .3s ease-in 1s forwards}
 @keyframes intro-out{to{opacity:0;visibility:hidden}}
 .i-reveal{stroke-dasharray:1;stroke-dashoffset:1}
-.i-sat{offset-path:path("M 10 66 Q 200 20 392 104");offset-rotate:auto;offset-distance:0%}
+.i-sat{offset-path:path("M 10 76.0 A 520 520 0 0 1 392 76.7");offset-rotate:auto;offset-distance:0%}
 .play .i-reveal{animation:i-reveal 1s linear 1 forwards}
 .play .i-sat{animation:i-sat 1s linear 1 forwards}
 @keyframes i-reveal{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
@@ -372,7 +372,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   <mask id="fadeB" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="200"><rect width="400" height="200" fill="url(#fhB)"/></mask>
   <mask id="fadevB" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="200"><rect width="400" height="200" fill="url(#fvB)"/></mask>
   <clipPath id="earthB"><circle cx="200" cy="560" r="420"/></clipPath>
-  <mask id="swathB"><path class="i-reveal" d="M 40 181 Q 200 129 368 185" pathLength="1" fill="none" stroke="#fff" stroke-width="18"/></mask>
+  <mask id="swathB"><path class="i-reveal" d="M 40 189.0 A 404 404 0 0 1 368 192.6" pathLength="1" fill="none" stroke="#fff" stroke-width="18"/></mask>
 </defs>
 <g mask="url(#fadeB)"><g mask="url(#fadevB)">
 <circle cx="200" cy="560" r="420" fill="none" stroke="#14213D" stroke-width="1.2"/>
@@ -380,12 +380,12 @@ html:not(.js) .rv{opacity:1;transform:none}
   <ellipse cx="200" cy="560" rx="300" ry="420"/><ellipse cx="200" cy="560" rx="160" ry="420"/><ellipse cx="200" cy="560" rx="420" ry="392"/>
 </g>
 </g></g>
-<path d="M 10 66 Q 200 20 392 104" fill="none" stroke="#1D3C8F" stroke-opacity=".28" stroke-dasharray="4 4"/>
+<path d="M 10 76.0 A 520 520 0 0 1 392 76.7" fill="none" stroke="#1D3C8F" stroke-opacity=".28" stroke-dasharray="4 4"/>
 <g mask="url(#swathB)">
-  <path d="M 40 181 Q 200 129 368 185" fill="none" stroke="#1D3C8F" stroke-opacity=".10" stroke-width="14"/>
-  <path d="M 40 181 Q 200 129 368 185" fill="none" stroke="#1D3C8F" stroke-opacity=".55" stroke-width="14" stroke-dasharray="1 4"/>
-  <path d="M 40 174 Q 200 122 368 178" fill="none" stroke="#1D3C8F" stroke-width="1"/>
-  <path d="M 40 188 Q 200 136 368 192" fill="none" stroke="#1D3C8F" stroke-width="1"/>
+  <path d="M 40 189.0 A 404 404 0 0 1 368 192.6" fill="none" stroke="#1D3C8F" stroke-opacity=".10" stroke-width="14"/>
+  <path d="M 40 189.0 A 404 404 0 0 1 368 192.6" fill="none" stroke="#1D3C8F" stroke-opacity=".55" stroke-width="14" stroke-dasharray="1 4"/>
+  <path d="M 40 181.4 A 411 411 0 0 1 368 184.9" fill="none" stroke="#1D3C8F" stroke-width="1"/>
+  <path d="M 40 196.7 A 397 397 0 0 1 368 200.3" fill="none" stroke="#1D3C8F" stroke-width="1"/>
 </g>
 <g class="i-sat"><g>
   <line x1="0" y1="17" x2="0" y2="104" stroke="url(#losB)" stroke-width="1" stroke-dasharray="2 3"/>
@@ -511,7 +511,6 @@ html:not(.js) .rv{opacity:1;transform:none}
 <div class="out"><div class="vis"><svg width="80" height="50" viewBox="0 0 80 50" fill="none" aria-hidden="true"><path d="M4 46H76M4 46V4" stroke="var(--line)"/><path d="M4 6C24 7 38 16 50 30S68 44 76 45" stroke="var(--acc)" stroke-width="1.5"/></svg></div><div><b data-tx>MTF, PSF, SNR et budget de bruit</b><span data-tx>par bande, MTF dans toutes les directions</span></div></div>
 <div class="out"><div class="vis two"><img src="img/accueil/comparaison/config1.png" alt=""><img src="img/accueil/comparaison/config3.png" alt=""></div><div><b data-tx>Comparaison de 2 à 4 résultats</b><span data-tx>curseur, mosaïque, export vidéo mp4</span></div></div>
 </div></div></div>
-<div class="who rv"><span data-tx>Conçu par une ingénieure en qualité image spatiale : conception de télescopes, spécification d'instruments, calibration en vol.</span><a class="ulink" href="mailto:contact@nysa-imaging.com?subject=Ma%20mission" data-tx>Parler de ma mission</a></div>
 </div></section>
 
 <section class="fin"><div class="fin-in">
