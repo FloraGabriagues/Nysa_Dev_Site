@@ -1287,6 +1287,8 @@ var I18N_TEXT = {
   "Apprendre": "Learn",
   "Carnet": "Notebook",
   "Cas d'usage": "Use cases",
+  "Partez de ce que vous avez déjà :<br>vos données de conception.": "Start from what you already have:<br>your design data.",
+  "Partez de ce que vous avez déjà : vos données de conception.": "Start from what you already have: your design data.",
   "Simulez l'image de votre satellite.": "Simulate your satellite's image.",
   "Déplacez un curseur pour voir l'effet de chaque paramètre.": "Move a slider to see the effect of each parameter.",
   "réel": "real",

@@ -1041,6 +1041,8 @@ nysaAddLang("es", {
   "Apprendre": "Aprender",
   "Carnet": "Cuaderno",
   "Cas d'usage": "Casos de uso",
+  "Partez de ce que vous avez déjà :<br>vos données de conception.": "Parta de lo que ya tiene:<br>sus datos de diseño.",
+  "Partez de ce que vous avez déjà : vos données de conception.": "Parta de lo que ya tiene: sus datos de diseño.",
   "Simulez l'image de votre satellite.": "Simule la imagen de su satélite.",
   "Déplacez un curseur pour voir l'effet de chaque paramètre.": "Mueva un control para ver el efecto de cada parámetro.",
   "réel": "real",
