@@ -23,7 +23,6 @@
 <script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Ccircle%20cx%3D%2224.00%22%20cy%3D%2213.70%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2232.92%22%20cy%3D%2218.85%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2232.92%22%20cy%3D%2229.15%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2224.00%22%20cy%3D%2234.30%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2215.08%22%20cy%3D%2229.15%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2215.08%22%20cy%3D%2218.85%22%20r%3D%229.7%22%20fill%3D%22none%22%20stroke%3D%22%2314213D%22%20stroke-width%3D%223.6%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225.3%22%20fill%3D%22%231D3C8F%22/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/accueil/source.jpg" as="image">
 <style>
 @font-face{font-family:"Newsreader Variable";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
@@ -93,6 +92,7 @@ em{font-style:italic}
 .hero{position:relative;min-height:calc(100vh / var(--z));min-height:calc(100svh / var(--z));overflow:hidden;background:#111;color:#fff;display:flex;flex-direction:column}
 .hero-img{position:absolute;inset:-4% 0;will-change:transform}
 .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.hero-img img.src{image-rendering:auto}
 .simwrap{position:absolute;inset:0;isolation:isolate;clip-path:inset(0 0 0 50%)}
 .shade{position:absolute;left:0;right:0;pointer-events:none}
 .shade.t{top:0;height:170px;background:linear-gradient(rgba(10,10,10,.38),transparent)}
@@ -649,14 +649,22 @@ html:not(.js) .rv{opacity:1;transform:none}
 
 <main>
 <section class="hero sec" id="hero">
+<script>
+/* une scène différente à chaque visite, en roulement */
+var SCENES=[{id:"cargo",lb:"Port, IGN"},{id:"piste",lb:"Aéroport, IGN"},{id:"voitures",lb:"Port, IGN"},{id:"rotonde",lb:"Aix-en-Provence, IGN"}];
+var SCN=SCENES[0];
+(function(){var k=0;try{var v=localStorage.getItem("nysaScene");k=(v===null||isNaN(+v))?0:(+v+1)%SCENES.length;localStorage.setItem("nysaScene",k)}catch(e){}SCN=SCENES[k];})();
+var SDIR="img/accueil/scenes/"+SCN.id+"/";
+</script>
 <div class="hero-img" id="heroImg">
-<img src="img/accueil/source.jpg" alt="">
-<div class="simwrap" id="simwrap"><img id="simImg" src="img/accueil/grille/g1s2.png" alt=""><img id="noiseImg" src="img/accueil/grille/n1.png" alt="" style="mix-blend-mode:overlay;opacity:.1"></div>
+<img id="srcImg" class="src" alt="">
+<div class="simwrap" id="simwrap"><img id="simImg" alt=""><img id="noiseImg" alt="" style="mix-blend-mode:overlay;opacity:.1"></div>
+<script>document.getElementById("srcImg").src=SDIR+"source.jpg";</script>
 </div>
 <div class="shade t"></div><div class="shade b"></div>
 <div class="wline" id="wline"></div><div class="whandle" id="whandle" aria-hidden="true">⇆</div>
 <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Comparer la scène réelle et l'image simulée" data-tx-aria>
-<span class="chip l"><span data-tx>Scène réelle</span><span class="csrc"> · <span data-tx>Port, IGN</span></span></span><span class="chip r" data-tx>Vue par votre satellite</span>
+<span class="chip l"><span data-tx>Scène réelle</span><span class="csrc"> · <span data-tx id="srcLbl">Port, IGN</span></span></span><script>document.getElementById("srcLbl").textContent=SCN.lb;</script><span class="chip r" data-tx>Vue par votre satellite</span>
 <div class="hero-in" id="heroIn">
 <div class="hero-main">
 <div class="hero-l"><h1 class="rv" style="--d:.1s" data-tx>Changez un réglage, l'image change.</h1>
@@ -779,7 +787,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-txh]"), function(e
 /* ================= Démo du haut : images précalculées ================= */
 var S = { D: 0.32, g: 3, W: 60, tdi: 3, wipe: 50, level: "explain" };
 var G = [], N = [];
-for(var i = 0; i < 4; i++){ G[i] = []; for(var j = 0; j < 7; j++) G[i][j] = "img/accueil/grille/g" + i + "s" + j + ".png"; N[i] = "img/accueil/grille/n" + i + ".png"; }
+for(var i = 0; i < 4; i++){ G[i] = []; for(var j = 0; j < 7; j++) G[i][j] = SDIR + "g" + i + "s" + j + ".png"; N[i] = SDIR + "n" + i + ".png"; }
 var IF = [0.5, 1, 2, 2 / 0.62], SIG = [0.15, 0.25, 0.4, 0.6, 0.9, 1.4, 2.0];
 var DEC = (typeof nysaLang === "function" && nysaLang() === "en") ? "." : ",";
 function f(v, n){ return v.toFixed(n).replace(".", DEC); }
@@ -890,7 +898,7 @@ function onScroll(){
   nav.classList.toggle("floating", y > 40);
   prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
   if(!reduce && y < window.innerHeight * 1.2){
-    heroImg.style.transform = "translate3d(0," + (y * 0.12) + "px,0) scale(1.04)";
+    heroImg.style.transform = "translate3d(0," + (y * 0.12) + "px,0)";
     if(window.innerWidth > 1000) heroIn.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.75)));
   }
   ticking = false;
