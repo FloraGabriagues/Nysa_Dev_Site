@@ -1287,6 +1287,8 @@ var I18N_TEXT = {
   "Apprendre": "Learn",
   "Carnet": "Notebook",
   "Cas d'usage": "Use cases",
+  "réel": "real",
+  "simulé": "simulated",
   "Aéroport, IGN": "Airport, IGN",
   "Aix-en-Provence, IGN": "Aix-en-Provence, IGN",
   "Diamètre 0,35 m": "Diameter 0.35 m",

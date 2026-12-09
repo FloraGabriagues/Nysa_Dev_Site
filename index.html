@@ -476,6 +476,11 @@ em{font-style:italic}
 .chip{font-size:11px;letter-spacing:.1em;color:#fff;text-shadow:none;padding:7px 12px;border-radius:999px;background:rgba(10,12,18,.58);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .chip .csrc{color:rgba(255,255,255,.72)}
 @media(max-width:760px){.chip{font-size:10px;padding:6px 10px}}
+/* repère réel / simulé sur la poignée, crédit IGN sous les curseurs */
+.whandle .hl{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap;padding:5px 9px;border-radius:999px;background:rgba(10,12,18,.55);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.whandle .hl.l{right:calc(100% + 10px)}.whandle .hl.r{left:calc(100% + 10px)}
+.panel .credit{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:rgba(255,255,255,.45);text-align:right}
+@media(max-width:760px){.whandle .hl{font-size:9px;padding:4px 7px}.whandle .hl.l{right:calc(100% + 6px)}.whandle .hl.r{left:calc(100% + 6px)}}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -666,9 +671,9 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 <script>document.getElementById("srcImg").src=SDIR+"source.jpg";</script>
 </div>
 <div class="shade t"></div><div class="shade b"></div>
-<div class="wline" id="wline"></div><div class="whandle" id="whandle" aria-hidden="true">⇆</div>
+<div class="wline" id="wline"></div><div class="whandle" id="whandle" aria-hidden="true">⇆<span class="hl l" data-tx>réel</span><span class="hl r" data-tx>simulé</span></div>
 <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Comparer la scène réelle et l'image simulée" data-tx-aria>
-<span class="chip l"><span data-tx>Scène réelle</span><span class="csrc"> · <span data-tx id="srcLbl">Port, IGN</span></span></span><script>document.getElementById("srcLbl").textContent=SCN.lb;</script><span class="chip r" data-tx>Vue par votre satellite</span>
+
 <div class="hero-in" id="heroIn">
 <div class="hero-main">
 <div class="hero-l"><h1 class="rv" style="--d:.1s" data-tx>Changez un réglage, l'image change.</h1>
@@ -680,6 +685,7 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 <div class="ctl" id="c_W"><div class="ctl-t"><label for="W" id="lW"></label><span id="vW"></span></div><input id="W" type="range" min="0" max="150" step="10"></div>
 <div class="ctl" id="c_tdi"><div class="ctl-t"><label for="tdi" id="lT"></label><span id="vT"></span></div><input id="tdi" type="range" min="1" max="20" step="1"></div>
 <div class="metrics"><div><small>GSD · 620 km</small><b id="mGsd"></b></div><div><small>MTF Nyq.</small><b id="mMtf"></b></div><div class="hasq" tabindex="0"><small>Q <span class="qi" aria-hidden="true">?</span></small><b id="mQ"></b><div class="tip" role="tooltip" data-tx>Q compare la finesse de l'optique à celle du pixel. Autour de 1 à 2 : les deux sont accordés.</div></div><div><small>SNR</small><b id="mSnr"></b></div></div>
+<div class="credit">IGN, BD ORTHO®</div>
 </div>
 </div>
 </div>

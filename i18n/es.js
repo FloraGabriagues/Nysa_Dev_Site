@@ -1041,6 +1041,8 @@ nysaAddLang("es", {
   "Apprendre": "Aprender",
   "Carnet": "Cuaderno",
   "Cas d'usage": "Casos de uso",
+  "réel": "real",
+  "simulé": "simulado",
   "Aéroport, IGN": "Aeropuerto, IGN",
   "Aix-en-Provence, IGN": "Aix-en-Provence, IGN",
   "Diamètre 0,35 m": "Diámetro 0,35 m",
