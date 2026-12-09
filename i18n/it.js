@@ -1041,6 +1041,8 @@ nysaAddLang("it", {
   "Apprendre": "Imparare",
   "Carnet": "Quaderno",
   "Cas d'usage": "Casi d'uso",
+  "Simulez l'image de votre satellite.": "Simulate l'immagine del vostro satellite.",
+  "Déplacez un curseur pour voir l'effet de chaque paramètre.": "Spostate un cursore per vedere l'effetto di ogni parametro.",
   "réel": "reale",
   "simulé": "simulato",
   "Aéroport, IGN": "Aeroporto, IGN",

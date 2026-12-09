@@ -1041,6 +1041,8 @@ nysaAddLang("de", {
   "Apprendre": "Lernen",
   "Carnet": "Laborbuch",
   "Cas d'usage": "Anwendungsfälle",
+  "Simulez l'image de votre satellite.": "Simulieren Sie das Bild Ihres Satelliten.",
+  "Déplacez un curseur pour voir l'effet de chaque paramètre.": "Bewegen Sie einen Regler, um die Wirkung jedes Parameters zu sehen.",
   "réel": "real",
   "simulé": "simuliert",
   "Aéroport, IGN": "Flughafen, IGN",

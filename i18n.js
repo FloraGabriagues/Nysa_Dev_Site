@@ -1287,6 +1287,8 @@ var I18N_TEXT = {
   "Apprendre": "Learn",
   "Carnet": "Notebook",
   "Cas d'usage": "Use cases",
+  "Simulez l'image de votre satellite.": "Simulate your satellite's image.",
+  "Déplacez un curseur pour voir l'effet de chaque paramètre.": "Move a slider to see the effect of each parameter.",
   "réel": "real",
   "simulé": "simulated",
   "Aéroport, IGN": "Airport, IGN",
