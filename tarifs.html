@@ -161,6 +161,38 @@ em{font-style:italic}
 .ml{white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden}
 @media(max-width:1300px){.ml{font-size:9px;padding:2px 5px;gap:4px}}
 @media(max-width:560px){.sp{font-size:14px;gap:6px}.sp .m{font-size:9.5px}}
+/* méthode : une ligne par phénomène */
+.hc li{white-space:nowrap}
+.gal .gt{white-space:nowrap}
+@media(max-width:1000px){.hc li{white-space:normal}}
+/* méthode : la chaîne dans un panneau blanc, résultats sans cadre */
+.trust .hpanel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 30px 26px;margin-top:34px}
+.trust .hchain{margin-top:0}
+.trust .hc .cell>svg,.trust .hc .himg{background:#fff!important}
+.trust .rhead{border-top:0;margin:40px 0 14px;padding-top:0}
+.trust .gal figure{all:unset;display:flex;align-items:center;gap:16px}
+.trust .gal .gv,.trust .gal .gv.chart{flex:0 0 42%;border-radius:10px;border:1px solid var(--line)}
+@media(max-height:820px){.trust .hpanel{padding:24px 22px 18px;margin-top:22px}.trust .rhead{margin:24px 0 10px}}
+@media(max-width:760px){.trust .hpanel{padding:24px 10px 18px;border-radius:14px}.trust .hc li{font-size:10.5px;white-space:nowrap}.trust .gal figure{gap:12px}}
+/* méthode : plus percutante */
+.trust h2{font-size:clamp(30px,3.1vw,44px)}
+.trust .hpanel{box-shadow:0 18px 50px rgba(20,22,28,.07)}
+@keyframes cellq{0%{opacity:.38}4%{opacity:1}18%{opacity:1}26%{opacity:.38}100%{opacity:.38}}
+.hchain.pinned .cell{opacity:.38}
+.hc .num{display:block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mut);animation:numq 6s linear infinite}
+.hc .nmx{margin-top:2px}
+@keyframes numq{0%,26%,100%{color:var(--mut)}4%,18%{color:var(--acc)}}
+.hc .cell>svg,.hc .himg{animation:ringq 6s linear infinite}
+@keyframes ringq{0%,26%,100%{border-color:var(--line);box-shadow:none}4%,18%{border-color:var(--acc);box-shadow:0 0 0 5px rgba(31,63,191,.08)}}
+.hc ul{animation:ulq 6s linear infinite}
+@keyframes ulq{0%,26%,100%{border-top-color:var(--line)}4%,18%{border-top-color:var(--acc)}}
+.hc:nth-of-type(1) .cell>svg,.hc:nth-of-type(1) .himg,.hc:nth-of-type(1) ul,.hc:nth-of-type(1) .num{animation-delay:0s}.hc:nth-of-type(2) .cell>svg,.hc:nth-of-type(2) .himg,.hc:nth-of-type(2) ul,.hc:nth-of-type(2) .num{animation-delay:1s}.hc:nth-of-type(3) .cell>svg,.hc:nth-of-type(3) .himg,.hc:nth-of-type(3) ul,.hc:nth-of-type(3) .num{animation-delay:2s}.hc:nth-of-type(4) .cell>svg,.hc:nth-of-type(4) .himg,.hc:nth-of-type(4) ul,.hc:nth-of-type(4) .num{animation-delay:3s}.hc:nth-of-type(5) .cell>svg,.hc:nth-of-type(5) .himg,.hc:nth-of-type(5) ul,.hc:nth-of-type(5) .num{animation-delay:4s}.hc:nth-of-type(6) .cell>svg,.hc:nth-of-type(6) .himg,.hc:nth-of-type(6) ul,.hc:nth-of-type(6) .num{animation-delay:5s}
+.trust.idle .hc .cell>svg,.trust.idle .hc .himg,.trust.idle .hc ul,.trust.idle .hc .num{animation-play-state:paused}
+.trust .gal .gv,.trust .gal .gv.chart{flex:0 0 42%;aspect-ratio:4/3;height:auto}
+.trust .gal figcaption b{font-size:19px;white-space:nowrap}
+@media(max-height:820px){.trust h2{font-size:clamp(26px,2.6vw,34px)}.hc .num{margin-top:8px}}
+/* bloc 2 : mosaïque un peu plus petite */
+.s2 .cmp{flex:0 1 540px}
 .nav-links .on{font-weight:600}
 .tp{padding:130px var(--gut) 40px;max-width:1120px;margin:0 auto}
 .tp-head{text-align:center;max-width:640px;margin:0 auto 44px}
