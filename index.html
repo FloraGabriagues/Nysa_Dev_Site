@@ -35,7 +35,7 @@
   --gut:clamp(20px,4vw,48px);--ease:cubic-bezier(.2,.7,.2,1)}
 [data-theme="dark"]{--bg:#141412;--fg:#F3F0E8;--mut:#A9A59C;--line:#2E2D29;--card:#1C1B18;--acc:#93ABFF;--navbg:rgba(20,20,18,.82)}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-snap-type:y proximity}
+html{background:var(--bg);scroll-snap-type:y mandatory}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
@@ -489,15 +489,10 @@ em{font-style:italic}
 .ml{white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden}
 @media(max-width:1300px){.ml{font-size:9px;padding:2px 5px;gap:4px}}
 @media(max-width:560px){.sp{font-size:14px;gap:6px}.sp .m{font-size:9.5px}}
-/* méthode : mêmes éléments, plus d'air entre eux */
-.trust{min-height:auto!important;padding:120px var(--gut) 120px!important;display:block!important}
-.trust .lead2{display:block!important;margin:14px 0 0!important}
-.trust .hchain{margin-top:64px}
-.hc ul{margin-top:12px;padding-top:10px}
+/* méthode : une ligne par phénomène */
 .hc li{white-space:nowrap}
 .gal .gt{white-space:nowrap}
-.rhead{margin:80px 0 22px!important;padding-top:28px!important}
-@media(max-width:1000px){.trust{padding:90px var(--gut) 80px!important}.trust .hchain{margin-top:40px}.rhead{margin:50px 0 18px!important}.hc li{white-space:normal}}
+@media(max-width:1000px){.hc li{white-space:normal}}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -731,7 +726,6 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 
 <section class="trust idle" id="methode"><div class="trust-in">
 <div class="eyebrow rv" data-tx>Méthode</div><h2 class="rv" style="--d:.08s" data-tx>Suivez le signal, de la scène au pixel.</h2>
-<p class="lead2 rv" style="--d:.14s" data-tx>Chaque étape de la chaîne est calculée à partir de grandeurs physiques. Les hypothèses et leurs sources sont écrites et consultables.</p>
 <div class="rv" style="--d:.1s"><div class="hchain" id="hchain"><svg style="position:absolute;left:0;top:30px;width:100%;height:3px;overflow:visible" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1" stroke="var(--line)" stroke-width="1"/><line class="flow" x1="0" y1="1" x2="100%" y2="1" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 6"/></svg>
 <div class="pulse" aria-hidden="true"><div style="position:absolute;right:6px;top:5px;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--acc))"></div><svg width="12" height="12" viewBox="0 0 12 12" style="position:absolute;left:0;top:0" fill="var(--bg)" stroke="var(--acc)"><rect x=".5" y=".5" width="11" height="11"/><rect x="4" y="4" width="4" height="4" fill="var(--acc)" stroke="none"/></svg></div>
 <button type="button" class="hc" data-i="0"><span class="cell" style="animation-delay:0s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
