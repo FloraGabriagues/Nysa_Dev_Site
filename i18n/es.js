@@ -1041,6 +1041,8 @@ nysaAddLang("es", {
   "Apprendre": "Aprender",
   "Carnet": "Cuaderno",
   "Cas d'usage": "Casos de uso",
+  "Montrez l'effet d'une WFE importante ou d'un SNR insuffisant sur l'image pour appuyer la discussion avec le fournisseur.": "Muestre el efecto de un WFE elevado o de un SNR insuficiente en la imagen para apoyar la discusión con el proveedor.",
+  "Préparez vos revues avec des images et des vidéos comparatives, prêtes à projeter.": "Prepare sus revisiones con imágenes y vídeos comparativos, listos para proyectar.",
   "altitude, angle zénithal solaire": "altitud, ángulo cenital solar",
   "Repérer un risque tôt": "Detectar un riesgo a tiempo",
   "Diamètre, pixel, TDI : voyez tôt l'effet de chaque variante sur l'image, avant d'engager l'étude détaillée.": "Diámetro, píxel, TDI: vea pronto el efecto de cada variante en la imagen, antes de iniciar el estudio detallado.",

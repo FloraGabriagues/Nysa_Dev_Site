@@ -1287,6 +1287,8 @@ var I18N_TEXT = {
   "Apprendre": "Learn",
   "Carnet": "Notebook",
   "Cas d'usage": "Use cases",
+  "Montrez l'effet d'une WFE importante ou d'un SNR insuffisant sur l'image pour appuyer la discussion avec le fournisseur.": "Show how a large WFE or an insufficient SNR affects the image to support the discussion with your supplier.",
+  "Préparez vos revues avec des images et des vidéos comparatives, prêtes à projeter.": "Prepare your reviews with comparison images and videos, ready to present.",
   "altitude, angle zénithal solaire": "altitude, solar zenith angle",
   "Repérer un risque tôt": "Spot a risk early",
   "Diamètre, pixel, TDI : voyez tôt l'effet de chaque variante sur l'image, avant d'engager l'étude détaillée.": "Diameter, pixel, TDI: see early how each variant affects the image, before committing to the detailed study.",
