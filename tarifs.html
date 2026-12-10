@@ -155,6 +155,12 @@ em{font-style:italic}
 @media(max-width:760px){.whandle .hl{font-size:9px;padding:4px 7px}.whandle .hl.l{right:calc(100% + 6px)}.whandle .hl.r{left:calc(100% + 6px)}}
 /* logo centré sur la hauteur des capitales de « Nysa » */
 .brand svg{transform:translateY(-10%)}
+/* bloc 2 : libellés sur une ligne */
+.sp>span:first-child{white-space:nowrap}
+.sp .m{text-align:right}
+.ml{white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden}
+@media(max-width:1300px){.ml{font-size:9px;padding:2px 5px;gap:4px}}
+@media(max-width:560px){.sp{font-size:14px;gap:6px}.sp .m{font-size:9.5px}}
 .nav-links .on{font-weight:600}
 .tp{padding:130px var(--gut) 40px;max-width:1120px;margin:0 auto}
 .tp-head{text-align:center;max-width:640px;margin:0 auto 44px}
@@ -208,14 +214,14 @@ em{font-style:italic}
 <header class="nav floating" id="nav"><div class="nav-in">
 <a class="brand" href="index.html" aria-label="Nysa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48"><g fill="currentColor"><path d="M24 4A20 20 0 0 0 24 44V32.5A8.5 8.5 0 0 1 24 15.5Z"/><rect x="24.4" y="4.4" width="3.2" height="3.2"/><rect x="24.4" y="8.4" width="3.2" height="3.2"/><rect x="24.4" y="12.4" width="3.2" height="3.2"/><rect x="24.4" y="32.4" width="3.2" height="3.2"/><rect x="24.4" y="36.4" width="3.2" height="3.2"/><rect x="24.4" y="40.4" width="3.2" height="3.2"/><rect x="28.4" y="4.4" width="3.2" height="3.2"/><rect x="28.4" y="8.4" width="3.2" height="3.2"/><rect x="28.4" y="12.4" width="3.2" height="3.2"/><rect x="28.4" y="32.4" width="3.2" height="3.2"/><rect x="28.4" y="36.4" width="3.2" height="3.2"/><rect x="28.4" y="40.4" width="3.2" height="3.2"/><rect x="32.4" y="8.4" width="3.2" height="3.2"/><rect x="32.4" y="12.4" width="3.2" height="3.2"/><rect x="32.4" y="16.4" width="3.2" height="3.2"/><rect x="32.4" y="20.4" width="3.2" height="3.2"/><rect x="32.4" y="24.4" width="3.2" height="3.2"/><rect x="32.4" y="28.4" width="3.2" height="3.2"/><rect x="32.4" y="32.4" width="3.2" height="3.2"/><rect x="32.4" y="36.4" width="3.2" height="3.2"/><rect x="36.4" y="8.4" width="3.2" height="3.2"/><rect x="36.4" y="12.4" width="3.2" height="3.2"/><rect x="36.4" y="16.4" width="3.2" height="3.2"/><rect x="36.4" y="20.4" width="3.2" height="3.2"/><rect x="36.4" y="24.4" width="3.2" height="3.2"/><rect x="36.4" y="28.4" width="3.2" height="3.2"/><rect x="36.4" y="32.4" width="3.2" height="3.2"/><rect x="36.4" y="36.4" width="3.2" height="3.2"/><rect x="40.4" y="16.4" width="3.2" height="3.2"/><rect x="40.4" y="20.4" width="3.2" height="3.2"/><rect x="40.4" y="24.4" width="3.2" height="3.2"/><rect x="40.4" y="28.4" width="3.2" height="3.2"/></g></svg><b>Nysa</b></a>
 <div class="nav-links">
-<a class="lnk opt" data-tx href="index.html#instrument">Simulateur</a><a class="lnk opt" data-tx href="index.html#carnet">Cas d'usage</a><a class="lnk opt" data-tx href="index.html#methode">Méthode</a><a class="lnk opt on" data-tx href="tarifs.html" aria-current="page">Tarifs</a>
+<a class="lnk opt" data-tx href="index.html#instrument">Simulateur</a><a class="lnk opt" data-tx href="index.html#methode">Méthode</a><a class="lnk opt" data-tx href="index.html#carnet">Cas d'usage</a><a class="lnk opt on" data-tx href="tarifs.html" aria-current="page">Tarifs</a>
 <span data-lang-switch></span>
 <a class="lnk login" data-tx href="login.html">Se connecter</a>
 <a class="pill" data-tx href="espace-personnel.html?invite=1">Essai gratuit</a>
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu" data-tx-aria><span></span><span></span></button>
 </div></div></header>
 <div class="mnav" id="mnav" aria-hidden="true">
-<a data-tx href="index.html#instrument">Simulateur</a><a data-tx href="index.html#carnet">Cas d'usage</a><a data-tx href="index.html#methode">Méthode</a><a data-tx href="tarifs.html">Tarifs</a>
+<a data-tx href="index.html#instrument">Simulateur</a><a data-tx href="index.html#methode">Méthode</a><a data-tx href="index.html#carnet">Cas d'usage</a><a data-tx href="tarifs.html">Tarifs</a>
 <div class="mnav-foot"><a class="mlogin" data-tx href="login.html">Se connecter</a><span data-lang-switch></span></div>
 </div>
 <main class="tp">
