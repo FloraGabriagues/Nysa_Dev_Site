@@ -502,6 +502,23 @@ em{font-style:italic}
 .trust .gal .gv,.trust .gal .gv.chart{flex:0 0 42%;border-radius:10px;border:1px solid var(--line)}
 @media(max-height:820px){.trust .hpanel{padding:24px 22px 18px;margin-top:22px}.trust .rhead{margin:24px 0 10px}}
 @media(max-width:760px){.trust .hpanel{padding:24px 10px 18px;border-radius:14px}.trust .hc li{font-size:10.5px;white-space:nowrap}.trust .gal figure{gap:12px}}
+/* méthode : plus percutante */
+.trust h2{font-size:clamp(30px,3.1vw,44px)}
+.trust .hpanel{box-shadow:0 18px 50px rgba(20,22,28,.07)}
+@keyframes cellq{0%{opacity:.38}4%{opacity:1}18%{opacity:1}26%{opacity:.38}100%{opacity:.38}}
+.hchain.pinned .cell{opacity:.38}
+.hc .num{display:block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mut);animation:numq 6s linear infinite}
+.hc .nmx{margin-top:2px}
+@keyframes numq{0%,26%,100%{color:var(--mut)}4%,18%{color:var(--acc)}}
+.hc .cell>svg,.hc .himg{animation:ringq 6s linear infinite}
+@keyframes ringq{0%,26%,100%{border-color:var(--line);box-shadow:none}4%,18%{border-color:var(--acc);box-shadow:0 0 0 5px rgba(31,63,191,.08)}}
+.hc ul{animation:ulq 6s linear infinite}
+@keyframes ulq{0%,26%,100%{border-top-color:var(--line)}4%,18%{border-top-color:var(--acc)}}
+.hc:nth-of-type(1) .cell>svg,.hc:nth-of-type(1) .himg,.hc:nth-of-type(1) ul,.hc:nth-of-type(1) .num{animation-delay:0s}.hc:nth-of-type(2) .cell>svg,.hc:nth-of-type(2) .himg,.hc:nth-of-type(2) ul,.hc:nth-of-type(2) .num{animation-delay:1s}.hc:nth-of-type(3) .cell>svg,.hc:nth-of-type(3) .himg,.hc:nth-of-type(3) ul,.hc:nth-of-type(3) .num{animation-delay:2s}.hc:nth-of-type(4) .cell>svg,.hc:nth-of-type(4) .himg,.hc:nth-of-type(4) ul,.hc:nth-of-type(4) .num{animation-delay:3s}.hc:nth-of-type(5) .cell>svg,.hc:nth-of-type(5) .himg,.hc:nth-of-type(5) ul,.hc:nth-of-type(5) .num{animation-delay:4s}.hc:nth-of-type(6) .cell>svg,.hc:nth-of-type(6) .himg,.hc:nth-of-type(6) ul,.hc:nth-of-type(6) .num{animation-delay:5s}
+.trust.idle .hc .cell>svg,.trust.idle .hc .himg,.trust.idle .hc ul,.trust.idle .hc .num{animation-play-state:paused}
+.trust .gal .gv,.trust .gal .gv.chart{flex:0 0 42%;aspect-ratio:4/3;height:auto}
+.trust .gal figcaption b{font-size:20px}
+@media(max-height:820px){.trust h2{font-size:clamp(26px,2.6vw,34px)}.hc .num{margin-top:8px}}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -739,11 +756,11 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 <div class="pulse" aria-hidden="true"><div style="position:absolute;right:6px;top:5px;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--acc))"></div><svg width="12" height="12" viewBox="0 0 12 12" style="position:absolute;left:0;top:0" fill="var(--bg)" stroke="var(--acc)"><rect x=".5" y=".5" width="11" height="11"/><rect x="4" y="4" width="4" height="4" fill="var(--acc)" stroke="none"/></svg></div>
 <button type="button" class="hc" data-i="0"><span class="cell" style="animation-delay:0s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <g class="sunmove tb"><g class="sunspin tb"><circle cx="28" cy="12" r="4.5"/><path d="M28 2v3M28 19v3M18 12h3M35 12h3M21 5l2 2M33 17l2 2M21 19l2-2M33 7l2-2" stroke-width=".9"/></g></g>
-<path d="M6 46L22 24l10 14 8-10 10 18z" fill="var(--bg)"/></svg><span class="nmx" data-tx>Scène</span><ul><li data-tx>luminance réelle</li><li data-tx>éclairement solaire</li><li data-tx>angle zénithal solaire</li></ul></span></button>
+<path d="M6 46L22 24l10 14 8-10 10 18z" fill="var(--bg)"/></svg><span class="num">01</span><span class="nmx" data-tx>Scène</span><ul><li data-tx>luminance réelle</li><li data-tx>éclairement solaire</li><li data-tx>angle zénithal solaire</li></ul></span></button>
 <button type="button" class="hc" data-i="1"><span class="cell" style="animation-delay:1s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <path class="w1" d="M-32 16q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
 <path class="w2" d="M-32 28q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
-<path class="w3" d="M-32 40q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/></svg><span class="nmx" data-tx>Atmosphère</span><ul><li data-tx>profil atmosphérique</li><li data-tx>aérosols</li><li data-tx>vapeur d'eau, ozone</li></ul></span></button>
+<path class="w3" d="M-32 40q8-8 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/></svg><span class="num">02</span><span class="nmx" data-tx>Atmosphère</span><ul><li data-tx>profil atmosphérique</li><li data-tx>aérosols</li><li data-tx>vapeur d'eau, ozone</li></ul></span></button>
 <button type="button" class="hc" data-i="2"><span class="cell" style="animation-delay:2s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" stroke-width="1" aria-hidden="true">
 <path d="M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z" fill="var(--acc)" fill-opacity=".18" stroke="var(--acc)"><animate attributeName="d" values="M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z;M42.0 28.0L35.0 40.1L21.0 40.1L14.0 28.0L21.0 15.9L35.0 15.9Z;M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z;M33.0 28.0L30.5 32.3L25.5 32.3L23.0 28.0L25.5 23.7L30.5 23.7Z" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
 <path d="M33.0 28.0L43.6 46.3"><animate attributeName="d" values="M33.0 28.0L43.6 46.3;M42.0 28.0L48.9 39.9;M33.0 28.0L43.6 46.3;M33.0 28.0L43.6 46.3" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
@@ -752,15 +769,15 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 <path d="M23.0 28.0L12.4 9.7"><animate attributeName="d" values="M23.0 28.0L12.4 9.7;M14.0 28.0L7.1 16.1;M23.0 28.0L12.4 9.7;M23.0 28.0L12.4 9.7" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
 <path d="M25.5 23.7L36.1 5.4"><animate attributeName="d" values="M25.5 23.7L36.1 5.4;M21.0 15.9L27.9 4.0;M25.5 23.7L36.1 5.4;M25.5 23.7L36.1 5.4" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
 <path d="M30.5 23.7L51.6 23.7"><animate attributeName="d" values="M30.5 23.7L51.6 23.7;M35.0 15.9L48.7 15.9;M30.5 23.7L51.6 23.7;M30.5 23.7L51.6 23.7" keyTimes="0;.16;.4;1" dur="6s" begin="2s" repeatCount="indefinite"/></path>
-</svg><span class="nmx" data-tx>Optique</span><ul><li data-tx>pupille réelle</li><li data-tx>obstruction, araignée</li><li data-tx>front d'onde (Zernike)</li></ul></span></button>
+</svg><span class="num">03</span><span class="nmx" data-tx>Optique</span><ul><li data-tx>pupille réelle</li><li data-tx>obstruction, araignée</li><li data-tx>front d'onde (Zernike)</li></ul></span></button>
 <button type="button" class="hc" data-i="3"><span class="cell" style="animation-delay:3s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <rect class="px" style="animation-delay:3.0s" x="8" y="8" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:3.15s" x="22" y="8" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:3.3s" x="36" y="8" width="12" height="12" fill="var(--fg)"/>
 <rect class="px" style="animation-delay:3.45s" x="8" y="22" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:3.6s" x="22" y="22" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:3.75s" x="36" y="22" width="12" height="12" fill="var(--fg)"/>
-<rect class="px" style="animation-delay:3.9s" x="8" y="36" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:4.05s" x="22" y="36" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:4.2s" x="36" y="36" width="12" height="12" fill="var(--fg)"/></svg><span class="nmx" data-tx>Détecteur</span><ul><li data-tx>rendement quantique</li><li data-tx>bruit de photons, PRNU</li><li data-tx>courant d'obscurité</li></ul></span></button>
+<rect class="px" style="animation-delay:3.9s" x="8" y="36" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:4.05s" x="22" y="36" width="12" height="12" fill="var(--fg)"/><rect class="px" style="animation-delay:4.2s" x="36" y="36" width="12" height="12" fill="var(--fg)"/></svg><span class="num">04</span><span class="nmx" data-tx>Détecteur</span><ul><li data-tx>rendement quantique</li><li data-tx>bruit de photons, PRNU</li><li data-tx>courant d'obscurité</li></ul></span></button>
 <button type="button" class="hc" data-i="4"><span class="cell" style="animation-delay:4s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <path d="M5 12h46M5 28h46M5 44h46" stroke="var(--line)" stroke-dasharray="1 3"/>
-<path class="sig" pathLength="1" stroke-dasharray="1" stroke="var(--acc)" stroke-width="1.5" d="M5 44h9V28h9V44h9V12h9v32h8"/></svg><span class="nmx" data-tx>Électronique</span><ul><li data-tx>bruit de lecture</li><li data-tx>gain, ADC, niveau noir</li><li data-tx>TDI</li></ul></span></button>
-<button type="button" class="hc" data-i="5"><span class="cell" style="animation-delay:5s"><div class="himg"><img class="reveal" src="img/accueil/avion-simule.png" alt=""></div><span class="nmx" data-tx>Image</span><ul><li data-tx>image par bande (DN)</li><li data-tx>MTF, PSF, SNR</li></ul></span></button>
+<path class="sig" pathLength="1" stroke-dasharray="1" stroke="var(--acc)" stroke-width="1.5" d="M5 44h9V28h9V44h9V12h9v32h8"/></svg><span class="num">05</span><span class="nmx" data-tx>Électronique</span><ul><li data-tx>bruit de lecture</li><li data-tx>gain, ADC, niveau noir</li><li data-tx>TDI</li></ul></span></button>
+<button type="button" class="hc" data-i="5"><span class="cell" style="animation-delay:5s"><div class="himg"><img class="reveal" src="img/accueil/avion-simule.png" alt=""></div><span class="num">06</span><span class="nmx" data-tx>Image</span><ul><li data-tx>image par bande (DN)</li><li data-tx>MTF, PSF, SNR</li></ul></span></button>
 </div></div>
 <div class="rhead rv"><h3 data-tx>Ce que vous récupérez</h3><a class="ulink" href="hypotheses.html" data-tx>Hypothèses et sources →</a></div>
 <div class="gal">
