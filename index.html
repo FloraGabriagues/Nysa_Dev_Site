@@ -493,9 +493,15 @@ em{font-style:italic}
 .hc li{white-space:nowrap}
 .gal .gt{white-space:nowrap}
 @media(max-width:1000px){.hc li{white-space:normal}}
-/* méthode : plus d'air autour du trait de séparation */
-.trust .rhead{margin:48px 0 18px;padding-top:34px}
-@media(max-height:820px){.trust .rhead{margin:30px 0 12px;padding-top:24px}}
+/* méthode : la chaîne dans un panneau blanc, résultats sans cadre */
+.trust .hpanel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 30px 26px;margin-top:34px}
+.trust .hchain{margin-top:0}
+.trust .hc .cell>svg,.trust .hc .himg{background:#fff!important}
+.trust .rhead{border-top:0;margin:40px 0 14px;padding-top:0}
+.trust .gal figure{all:unset;display:flex;align-items:center;gap:16px}
+.trust .gal .gv,.trust .gal .gv.chart{flex:0 0 42%;border-radius:10px;border:1px solid var(--line)}
+@media(max-height:820px){.trust .hpanel{padding:24px 22px 18px;margin-top:22px}.trust .rhead{margin:24px 0 10px}}
+@media(max-width:760px){.trust .hpanel{padding:24px 10px 18px;border-radius:14px}.trust .hc li{font-size:10.5px;white-space:nowrap}.trust .gal figure{gap:12px}}
 /* ---------- fin de page ---------- */
 .fin{padding:96px var(--gut) 40px;background:var(--bg);border-top:1px solid var(--line)}
 .fin-in{max-width:1296px;margin:0 auto}
@@ -729,7 +735,7 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 
 <section class="trust idle" id="methode"><div class="trust-in">
 <div class="eyebrow rv" data-tx>Méthode</div><h2 class="rv" style="--d:.08s" data-tx>Suivez le signal, de la scène au pixel.</h2>
-<div class="rv" style="--d:.1s"><div class="hchain" id="hchain"><svg style="position:absolute;left:0;top:30px;width:100%;height:3px;overflow:visible" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1" stroke="var(--line)" stroke-width="1"/><line class="flow" x1="0" y1="1" x2="100%" y2="1" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 6"/></svg>
+<div class="rv hpanel" style="--d:.1s"><div class="hchain" id="hchain"><svg style="position:absolute;left:0;top:30px;width:100%;height:3px;overflow:visible" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1" stroke="var(--line)" stroke-width="1"/><line class="flow" x1="0" y1="1" x2="100%" y2="1" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 6"/></svg>
 <div class="pulse" aria-hidden="true"><div style="position:absolute;right:6px;top:5px;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--acc))"></div><svg width="12" height="12" viewBox="0 0 12 12" style="position:absolute;left:0;top:0" fill="var(--bg)" stroke="var(--acc)"><rect x=".5" y=".5" width="11" height="11"/><rect x="4" y="4" width="4" height="4" fill="var(--acc)" stroke="none"/></svg></div>
 <button type="button" class="hc" data-i="0"><span class="cell" style="animation-delay:0s"><svg style="background:var(--bg)" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="var(--fg)" aria-hidden="true">
 <g class="sunmove tb"><g class="sunspin tb"><circle cx="28" cy="12" r="4.5"/><path d="M28 2v3M28 19v3M18 12h3M35 12h3M21 5l2 2M33 17l2 2M21 19l2-2M33 7l2-2" stroke-width=".9"/></g></g>
