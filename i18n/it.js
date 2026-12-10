@@ -1041,6 +1041,7 @@ nysaAddLang("it", {
   "Apprendre": "Imparare",
   "Carnet": "Quaderno",
   "Cas d'usage": "Casi d'uso",
+  "Partez de vos données de conception.": "Partite dai vostri dati di progetto.",
   "Partez de ce que vous avez déjà :<br>vos données de conception.": "Partite da ciò che avete già:<br>i vostri dati di progetto.",
   "Partez de ce que vous avez déjà : vos données de conception.": "Partite da ciò che avete già: i vostri dati di progetto.",
   "Simulez l'image de votre satellite.": "Simulate l'immagine del vostro satellite.",

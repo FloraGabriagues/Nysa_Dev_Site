@@ -1041,6 +1041,7 @@ nysaAddLang("de", {
   "Apprendre": "Lernen",
   "Carnet": "Laborbuch",
   "Cas d'usage": "Anwendungsfälle",
+  "Partez de vos données de conception.": "Beginnen Sie mit Ihren Konstruktionsdaten.",
   "Partez de ce que vous avez déjà :<br>vos données de conception.": "Beginnen Sie mit dem, was Sie schon haben:<br>Ihren Konstruktionsdaten.",
   "Partez de ce que vous avez déjà : vos données de conception.": "Beginnen Sie mit dem, was Sie schon haben: Ihren Konstruktionsdaten.",
   "Simulez l'image de votre satellite.": "Simulieren Sie das Bild Ihres Satelliten.",
