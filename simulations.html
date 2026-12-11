@@ -500,7 +500,15 @@ a.resbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(
 .sstep.on{opacity:1}
 .sstep.on .ic{border-color:var(--pixel);color:var(--pixel);animation:sstep-glow 1.8s ease-in-out infinite}
 .sstep.on .nm{color:var(--paper)}
-@keyframes sstep-glow{0%,100%{box-shadow:0 0 0 0 rgba(95,220,208,.28)}50%{box-shadow:0 0 0 6px rgba(95,220,208,0)}}
+@keyframes sstep-glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 28%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+/* Réussite (11/12/2026) : le vert n'apparaît qu'ici. Barre, pourcentage et chaîne passent au vert, les étapes une à une. */
+.statuspanel.simok .pfill{background:var(--ok)}
+.statuspanel.simok .ppct{color:var(--ok)}
+.statuspanel.simok .sstep{opacity:1}
+.statuspanel.simok .sstep .ic{border-color:var(--ok);color:#fff;background:var(--ok);
+  animation:okpop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 70ms)}
+.statuspanel.simok .sstep .nm{color:var(--paper)}
+@keyframes okpop{0%{transform:scale(1);background:var(--panel);color:var(--ok)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sstep.on .ic{animation:none}}
 .simcap{margin:0 0 12px;min-height:2.9em;font-size:13px;line-height:1.45;color:var(--muted)}
 .simcap b{color:var(--paper);font-weight:500}
@@ -1960,6 +1968,7 @@ async function launchSimulation(){
   addLog(t("sim.log.sent", { scene: escH(tScene(scene.name)), inst: escH(inst.name) }));
   var simChainHost = document.getElementById("simChain"); if(simChainHost) simChainHost.innerHTML = "";
   var resThumbHost = document.getElementById("resThumb"); if(resThumbHost) resThumbHost.hidden = true;
+  simSuccess(false);
 
   // 16/10/2026 : invité = attente fictive puis résultat pré-calculé (dossier demo/), aucun appel serveur.
   if(guest){ runGuestSimulation(scene); return; }
@@ -2280,7 +2289,7 @@ function renderSimChain(active, doneUpTo){
   if(!host) return;
   if(!host.children.length){
     host.innerHTML = SIM_STEPS.map(function(st){
-      return "<div class='sstep' data-s='" + st.id + "'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'>" + st.icon + "</svg></span>"+
+      return "<div class='sstep' style='--i:" + SIM_STEPS.indexOf(st) + "' data-s='" + st.id + "'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'>" + st.icon + "</svg></span>"+
              "<span class='nm'>" + escH(t("sim.chain." + st.id)) + "</span></div>";
     }).join("");
   }
@@ -2337,6 +2346,7 @@ function simProgressStop(kind){
     simFavProgress(1);
   } else if(kind === "guestdone"){
     renderSimChain(-1, SIM_STEPS.length - 1);
+    simSuccess(true);
     simFavEnd(true);
     simTabNotice("✓ " + t("sim.tab.done"), t("sim.tab.ready2"));
   } else if(kind === "failed"){
@@ -2349,8 +2359,9 @@ function simProgressStop(kind){
   return started;
 }
 // Fin de la sauvegarde : toutes les étapes faites (ok) ou la dernière reste en attente (échec).
+function simSuccess(on){ var sp = document.querySelector(".statuspanel"); if(sp) sp.classList.toggle("simok", !!on); }
 function simSaveStep(ok){
-  if(ok){ renderSimChain(-1, SIM_STEPS.length - 1); simFavEnd(true); simTabNotice("✓ " + t("sim.tab.done"), t("sim.tab.ready2")); }
+  if(ok){ renderSimChain(-1, SIM_STEPS.length - 1); simSuccess(true); simFavEnd(true); simTabNotice("✓ " + t("sim.tab.done"), t("sim.tab.ready2")); }
   else { renderSimChain(-1, SIM_TIMED - 1); simFavEnd(false); simTabNotice("⚠ " + t("sim.save.failed_tab")); }
 }
 // ---------- Icône de l'onglet (11/12/2026) ----------
@@ -2392,7 +2403,8 @@ function simFavProgress(p){
 function simFavEnd(ok){
   simFavLast = -1;
   var c = document.createElement("canvas"); c.width = c.height = 64; var g = c.getContext("2d");
-  g.fillStyle = ok ? simAccent() : (getComputedStyle(document.documentElement).getPropertyValue("--alert").trim() || "#F0776D");
+  var rs = getComputedStyle(document.documentElement);
+  g.fillStyle = ok ? (rs.getPropertyValue("--ok").trim() || "#1F7A3A") : (rs.getPropertyValue("--alert").trim() || "#F0776D");
   g.beginPath(); g.arc(32, 32, 31, 0, 2 * Math.PI); g.fill();
   g.strokeStyle = "#fff"; g.lineWidth = 8; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath();
   if(ok){ g.moveTo(17, 33); g.lineTo(28, 44); g.lineTo(47, 22); g.stroke(); }

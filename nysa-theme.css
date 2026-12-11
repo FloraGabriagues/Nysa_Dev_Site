@@ -29,7 +29,7 @@
   --photon:#1D3C8F;    /* accent principal : encre bleue (actions, optique) */
   --pixel:#0E6B63;     /* accent secondaire : vert d'eau profond (détecteur, données) */
   --alert:#B42318;
-  --ok:#1F7A3A;
+  --ok:#10A37F;      /* réussite : vert émeraude (11/12/2026, avant #1F7A3A) */
   --display:"Source Serif 4",Georgia,"Times New Roman",serif;
   --ink-dark:#162F70;  /* survol des boutons bleus */
   --pixel-dark:#0A554E;
@@ -134,3 +134,18 @@ h1 .cool{color:var(--photon)}
 
 /* ---------- 9. Aide (aide.js) ---------- */
 #helpBox .helpmail{border-bottom-color:rgba(14,107,99,.4)}
+
+/* ---------- 10. Parcours de simulation (11/12/2026) ----------
+   Tout ce qui indique où l'on en est ou ce que l'on a choisi passe en bleu encre.
+   Le vert (--ok) est réservé à la réussite : il est posé par simulations.html quand le résultat est enregistré. */
+.step-num.active{background:var(--photon)!important;border-color:var(--photon)!important}
+.step-num.done{border-color:var(--photon);color:var(--photon)}
+.step-line.done{background:var(--photon)}
+.scenecard.selected,.instoption.selected{border-color:var(--photon)}
+.instoption .check{color:var(--photon)}
+.quotanote .qfill{background:var(--photon)}
+.stathead .pulse:not(.ok):not(.alert):not(.muted){background:var(--photon)}
+.pfill{background:var(--photon)}
+.ppct{color:var(--photon)}
+.sstep.done .ic,.sstep.on .ic{border-color:var(--photon);color:var(--photon)}
+.grouphead .dot{background:var(--photon)}
