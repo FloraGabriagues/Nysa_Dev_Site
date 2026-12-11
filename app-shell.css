@@ -91,3 +91,15 @@
 
 /* Petit écran : le menu glisse par-dessus le contenu (voir menu.js) */
 @media (max-width:900px){.sidebar{box-shadow:8px 0 30px rgba(20,33,61,.18)!important}}
+
+/* ---------- Passage d'une page à l'autre (11/12/2026) ----------
+   Transition du navigateur entre pages du site : le menu et la barre du haut restent en place,
+   seul le contenu change, en fondu court. Chrome, Edge et Safari récents ; ailleurs, rien ne change. */
+@view-transition{navigation:auto}
+.sidebar{view-transition-name:nysa-menu}
+.topbar{view-transition-name:nysa-topbar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+::view-transition-group(nysa-menu),::view-transition-group(nysa-topbar),
+::view-transition-old(nysa-menu),::view-transition-new(nysa-menu),
+::view-transition-old(nysa-topbar),::view-transition-new(nysa-topbar){animation:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

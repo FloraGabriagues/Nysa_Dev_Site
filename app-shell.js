@@ -87,11 +87,19 @@
   //   compte connecté : initiales, adresse e-mail, bouton de déconnexion ;
   //   invité (essai sans compte) : « ? », « Invité », bouton « Créer un compte » ;
   //   visiteur sans compte (page publique) : lien « Se connecter ».
+  // La dernière barre affichée est gardée dans l'onglet (sessionStorage, effacée à sa fermeture) : la page suivante
+  // l'affiche tout de suite, sans attendre la vérification de la connexion, qui la corrige ensuite si besoin.
+  var TOP_KEY = "nysa_topbar";
   window.nysaTopbar = function(session){
     var tr = (typeof t === "function") ? t : function(k){ return k; };
     function el(id){ return document.getElementById(id); }
     if(!el("userBox")) return;
     var isGuest = !!(session && session.guest), user = session && !isGuest && session.user;
+    try{
+      if(isGuest) sessionStorage.setItem(TOP_KEY, JSON.stringify({ guest: true }));
+      else if(user) sessionStorage.setItem(TOP_KEY, JSON.stringify({ email: user.email || "" }));
+      else sessionStorage.removeItem(TOP_KEY);
+    }catch(e){ /* stockage bloqué : la barre s'affiche seulement après la vérification */ }
     el("userBox").hidden = !(isGuest || user);
     el("signOutBtn").hidden = !user;
     el("guestSignup").hidden = !isGuest;
@@ -106,8 +114,17 @@
       var so = el("signOutBtn");
       if(!so.dataset.wired){
         so.dataset.wired = "1";
-        so.addEventListener("click", function(){ if(typeof signOut === "function") signOut(); });
+        so.addEventListener("click", function(){
+          try{ sessionStorage.removeItem(TOP_KEY); }catch(e){}
+          if(typeof signOut === "function") signOut();
+        });
       }
     }
   };
+  // Affichage immédiat de la dernière barre connue (corrigée ensuite par la page)
+  try{
+    var last = JSON.parse(sessionStorage.getItem(TOP_KEY) || "null");
+    if(last && last.guest) window.nysaTopbar({ guest: true, user: { email: null } });
+    else if(last && typeof last.email === "string") window.nysaTopbar({ user: { email: last.email } });
+  }catch(e){ /* rien en mémoire : la barre attend la vérification */ }
 })();
