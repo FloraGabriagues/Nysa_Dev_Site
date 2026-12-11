@@ -261,6 +261,14 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 .logline .ldot{width:5px;height:5px;border-radius:50%;background:var(--pixel);flex:none;
   margin-top:5px;opacity:.8}
 .logline .msg{color:var(--muted)}
+/* Ligne « Simulation en cours » (11/12/2026) : six pixels pour les six étapes, l'étape en cours clignote */
+.logline .lpx{display:inline-flex;gap:3px;margin:0 8px;vertical-align:-1px;color:var(--btnaccent,var(--pixel))}
+.logline .lpx i{width:8px;height:8px;background:var(--line-soft);transition:background .3s}
+.logline .lpx i.d{background:currentColor}
+.logline .lpx i.on{background:currentColor;animation:lpxblink .8s steps(2,end) infinite}
+.logline.ok .lpx{color:var(--ok)}
+.logline .lstep{color:var(--paper)}
+@keyframes lpxblink{50%{opacity:.15}}
 
 .statusactions{flex:none;padding-top:12px;margin-top:10px;border-top:1px solid var(--line-soft);
   display:flex;flex-direction:column;gap:8px}
@@ -1869,6 +1877,7 @@ function addLog(msg){
   line.innerHTML = "<span class='time'>" + stamp + "</span><span class='msg'>" + msg + "</span>";
   logList.appendChild(line);
   logList.scrollTop = logList.scrollHeight;
+  return line;
 }
 
 // kind: "running" | "ok" | "error" | "interrupted"
@@ -2205,9 +2214,7 @@ async function launchSimulation(){
     // Ils restent dans lastResult.logs et sont enregistrés avec le résultat
     // (colonne saved_results.logs). Le panneau ne montre que les étapes.
     // 11/12/2026 : à la place de « Simulation terminée », la durée du calcul et les métriques reçues.
-    addLog(t("sim.log.computed", { t: simStarted ? Math.round((Date.now() - simStarted) / 1000) : "-" }));
-    var metricsLine = simMetricsLine(data);
-    if(metricsLine) addLog(metricsLine);
+    // 11/12/2026 : journal réduit à quatre temps (entrées envoyées, simulation en cours puis terminée, résultats reçus)
     if(data.image_b64) simShowThumb("data:image/png;base64," + data.image_b64);
     clearInterval(pingInterval);
     simRunning = false;
@@ -2325,11 +2332,24 @@ function simTick(){
   for(; k < SIM_TIMED; k++){ acc += SIM_STEPS[k].w; if(x < acc) break; }
   k = Math.min(k, SIM_TIMED - 1);
   renderSimChain(k, k - 1);
+  if(simLive && simLive.dataset.k !== String(k)){ simLive.dataset.k = k; simLiveUpdate(k); }
   document.title = pct + " % · " + t("sim.status.running") + " · Nysa";
   simFavProgress(p);
 }
+var simLive = null;   // ligne du journal qui montre l'étape en cours
+function simLiveUpdate(k, state){
+  if(!simLive) return;
+  var px = "";
+  for(var i = 0; i < SIM_TIMED; i++) px += "<i class='" + (state === "done" || i < k ? "d" : i === k && !state ? "on" : "") + "'></i>";
+  var label = state === "done" ? t("sim.log.live_done") : t("sim.status.running");
+  var step = state ? "" : "<span class='lstep'>" + escH(t("sim.chain." + SIM_STEPS[k].id)) + "</span>";
+  simLive.querySelector(".msg").innerHTML = escH(label) + "<span class='lpx'>" + px + "</span>" + step;
+  simLive.classList.toggle("ok", state === "done");
+}
 function simProgressStart(estMs){
   simProgressStop();
+  simAccent();
+  simLive = addLog(""); simLiveUpdate(0);
   simProg = { start: Date.now(), est: estMs || simEstimateMs(), timer: null };
   simTick();
   simProg.timer = setInterval(simTick, 250);
@@ -2338,6 +2358,7 @@ function simProgressStart(estMs){
 function simProgressStop(kind){
   if(simProg && simProg.timer) clearInterval(simProg.timer);
   var started = simProg ? simProg.start : null;
+  if(simLive && kind){ simLiveUpdate(+simLive.dataset.k || 0, kind === "done" || kind === "guestdone" ? "done" : "stop"); simLive = null; }
   simProg = null;
   if(kind === "done"){
     // calcul terminé : la sauvegarde commence (simSaveStep l'achève)
@@ -2348,10 +2369,10 @@ function simProgressStop(kind){
     renderSimChain(-1, SIM_STEPS.length - 1);
     simSuccess(true);
     simFavEnd(true);
-    simTabNotice("✓ " + t("sim.tab.done"), t("sim.tab.ready2"));
+    simTabNotice(t("sim.tab.done"), t("sim.tab.ready2"));
   } else if(kind === "failed"){
     simFavEnd(false);
-    simTabNotice("⚠ " + t("sim.status.failed"));
+    simTabNotice(t("sim.status.failed"));
   } else if(kind === "stopped"){
     document.title = simPageTitle;
     simFavReset();
@@ -2361,8 +2382,8 @@ function simProgressStop(kind){
 // Fin de la sauvegarde : toutes les étapes faites (ok) ou la dernière reste en attente (échec).
 function simSuccess(on){ var sp = document.querySelector(".statuspanel"); if(sp) sp.classList.toggle("simok", !!on); }
 function simSaveStep(ok){
-  if(ok){ renderSimChain(-1, SIM_STEPS.length - 1); simSuccess(true); simFavEnd(true); simTabNotice("✓ " + t("sim.tab.done"), t("sim.tab.ready2")); }
-  else { renderSimChain(-1, SIM_TIMED - 1); simFavEnd(false); simTabNotice("⚠ " + t("sim.save.failed_tab")); }
+  if(ok){ renderSimChain(-1, SIM_STEPS.length - 1); simSuccess(true); simFavEnd(true); simTabNotice(t("sim.tab.done"), t("sim.tab.ready2")); }
+  else { renderSimChain(-1, SIM_TIMED - 1); simFavEnd(false); simTabNotice(t("sim.save.failed_tab")); }
 }
 // ---------- Icône de l'onglet (11/12/2026) ----------
 // Pendant le calcul : le logo dans la couleur d'accent de la page, entouré d'un anneau qui se remplit.
@@ -2503,7 +2524,7 @@ function simTabNotice(txt, alt){
   var restore = function(){ clearInterval(simBlink); simBlink = null; document.title = simPageTitle; simFavReset(); };
   if(!document.hidden){ setTimeout(restore, 6000); return; }
   // onglet en arrière-plan : le titre alterne pour attirer l'œil, jusqu'au retour sur la page
-  if(alt){ var flip = false; simBlink = setInterval(function(){ flip = !flip; document.title = (flip ? "● " + alt : txt) + " · Nysa"; }, 1200); }
+  if(alt){ var flip = false; simBlink = setInterval(function(){ flip = !flip; document.title = (flip ? alt : txt) + " · Nysa"; }, 1200); }
   document.addEventListener("visibilitychange", function back(){
     if(document.hidden) return;
     document.removeEventListener("visibilitychange", back);
@@ -2538,7 +2559,7 @@ function runGuestSimulation(scene){
     pfill.style.width = "100%";
     ppct.textContent = "100 %";
     etaText.textContent = t("sim.eta.done");
-    addLog(t("sim.log.computed", { t: Math.round(duration / 1000) }));
+    addLog(t("sim.log.received"));
     setStatus("ok", t("sim.status.done"));
     var slug = GUEST_SLUGS[scene.id] || scene.id;
     // Le résultat est retenu pour la durée de l'onglet : la page Résultats de l'invité le liste (sessionStorage).
@@ -2686,7 +2707,6 @@ async function autoSaveResult(){
 async function autoSaveResultInner(){
   var actions = document.getElementById("statusActions");
   actions.innerHTML = "";
-  addLog(t("sim.log.saving"));
 
   var resultId = crypto.randomUUID();
   var basePath = accountId + "/" + resultId + "/";
@@ -2771,7 +2791,7 @@ async function autoSaveResultInner(){
     });
     if(insErr) throw insErr;
 
-    addLog(t("sim.log.saved"));
+    addLog(t("sim.log.received"));
     simSaveStep(true);
     // 04/10/2026 : bouton « Analyser en détail » retiré avec l'onglet Analyse.
     // 11/12/2026 : même style que le bouton de lancement, sans pictogramme.
