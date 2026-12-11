@@ -63,26 +63,16 @@ h1{font-weight:400;letter-spacing:-.01em}
 .mbtn.primary:disabled,.simbtn[disabled]{opacity:.5}
 
 /* ---------- 3. États actifs : bleu encre ---------- */
-.navlist a.active,.railbtn.active{background:rgba(29,60,143,.08);color:var(--photon);box-shadow:inset 2px 0 0 var(--photon)}
-.navlist a:hover,.railbtn:hover{background:var(--panel-2);color:var(--paper)}
+.railbtn.active{background:rgba(29,60,143,.08);color:var(--photon);box-shadow:inset 2px 0 0 var(--photon)}
+.railbtn:hover{background:var(--panel-2);color:var(--paper)}
 .tab[aria-selected="true"]{color:var(--photon);border-color:var(--photon)}
-.userchip .avatar{border-color:var(--photon);color:var(--photon);background:var(--panel)}
-.sidebar{background:#FBFAF6}
 
-/* ---------- 4. Menu de gauche réorganisé (Nouvelle simulation, Travail, Apprendre) ---------- */
-.navnew{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:4px;text-decoration:none;
-  background:var(--photon);color:#FFFFFF;font-size:14.5px;font-weight:600;transition:background .14s}
-.navnew svg{flex:none;width:16px;height:16px}
-.navnew:hover{background:var(--ink-dark)}
-.navnew.active{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.navgroup{margin:12px 12px 4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
-.navgroup:first-of-type{margin-top:2px}
+/* ---------- 4. Menu de gauche : voir app-shell.css (11/12/2026) ---------- */
 
 /* Démo publique (index.html) : filet d'encre au lieu du dégradé orange-turquoise */
 .rail-bar{background:var(--paper)!important;height:1.5px!important;opacity:.85}
 .dot.source{background:var(--muted-2)!important}
 h1 .cool{color:var(--photon)}
-.sidebar .brand .tag{font-size:11px;letter-spacing:.06em}
 
 /* ---------- 5. Étiquettes et boutons posés sur les images : fond clair ---------- */
 .chip,.cornerlabel,.fsbtn,.padbtn,.plab,.pscale,.chip.cmp-editable:hover{
@@ -102,8 +92,6 @@ h1 .cool{color:var(--photon)}
 .modal-overlay,.rptov,.leaveov,.g-overlay,.menuscrim,#helpOverlay,.onb-scrim{background:rgba(20,33,61,.38)!important;backdrop-filter:none!important}
 .lightbox-overlay{background:rgba(20,33,61,.86)!important}
 .modal,.instcard .dropdown,#helpBox,.onb-bubble,.onb-modal,.guesttip,.onb-toast{box-shadow:0 14px 40px rgba(20,33,61,.16)!important}
-.sidebar{box-shadow:none}
-@media (max-width:900px){.sidebar{box-shadow:8px 0 30px rgba(20,33,61,.18)!important}}
 
 /* Encadré « Documentation » de l'espace personnel : la Terre devient un tracé d'orbite */
 .hero .earth{background:none!important;box-shadow:none!important;border:1px solid rgba(29,60,143,.28)}
@@ -150,25 +138,4 @@ h1 .cool{color:var(--photon)}
 .sstep.done .ic,.sstep.on .ic{border-color:var(--photon);color:var(--photon)}
 .grouphead .dot{background:var(--photon)}
 
-/* ---------- 11. Barre du haut (11/12/2026) ----------
-   même fond que le menu de gauche, posée au-dessus des tracés décoratifs */
-.topbar{background:#FBFAF6;position:relative;z-index:2}
-/* le logo garde sa hauteur même quand le menu déborde (petits écrans), même interligne sur toutes les pages */
-.sidebar{line-height:1.45}
-.sidebar .brand{flex:none}
-
-/* ---------- 12. Titres communs à toutes les pages de l'appli (11/12/2026) ----------
-   Surtitre (section du menu), titre de page, sous-titre : même police, même taille, même place partout.
-   Titres des cadres blancs : même police et même taille partout. */
-.main .eyebrow{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 6px;line-height:1.5;text-decoration:none;display:block}
-.main a.eyebrow:hover{color:var(--photon)}
-.main .paywall .eyebrow{color:var(--photon)}
-.main h1{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,27.5px);line-height:1.18;
-  letter-spacing:-.01em;margin:0 0 4px;color:var(--paper)}
-.main .pagesub,.main .intro .lead,.main .pageheader .sub{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:0}
-.main .panel > h2,.main .panel .phead h2,.main .rpanel > h2,.main .summarypanel h2{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:0}
-.sidebar li{margin:0}
-/* titres de rubrique dans les panneaux (Affichage, Mesures, Bandes spectrales...) : capitales à chasse fixe, comme dans Simulation */
-.main .rpanel h3,.main .bandsrow h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--paper)}
+/* ---------- 11 et 12. Barre du haut, menu de gauche et titres de page : déplacés dans app-shell.css (11/12/2026) ---------- */

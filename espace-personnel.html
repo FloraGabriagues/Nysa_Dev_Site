@@ -10,6 +10,7 @@
 <!-- Polices hébergées avec le site (dossier fonts/) : aucun appel à Google. -->
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
+/* 11/12/2026 : menu de gauche, barre du haut et en-tête de page : voir app-shell.css */
 :root{
   --void:#090E13; --panel:#131E27; --panel-2:#1A2833;
   --line:#2E4152; --line-soft:#22323F;
@@ -25,55 +26,18 @@ body{background:var(--void);color:var(--paper);font-family:var(--body);
   font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
-.app{display:flex;height:100vh;overflow:hidden}
-
-.sidebar{flex:none;width:220px;background:var(--panel);border-right:1px solid var(--line-soft);
-  display:flex;flex-direction:column;padding:16px 14px;overflow-y:auto}
 /* 05/10/2026 — logo en disposition centrée (variante 1 de la charte) : la
    signature y est lisible, ce qu'elle n'était pas à côté du nom. */
-.brand{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:11px;padding:8px 8px 16px;border-bottom:1px solid var(--line-soft);
-  margin-bottom:12px}
-.brand .mark{flex:none;width:34px;height:34px;display:block}
-.brand .mark svg{width:100%;height:100%;display:block}
-.brand .name{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:.04em;line-height:1}
-.brand .tag{font-family:var(--display);font-weight:400;font-size:12px;letter-spacing:.13em;color:var(--muted);margin-top:5px;white-space:nowrap}
-
-.navlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.navlist a{display:flex;align-items:center;gap:11px;padding:8px 12px;border-radius:4px;
-  text-decoration:none;color:var(--muted);font-size:14.5px;transition:background .14s,color .14s}
-.navlist a svg{flex:none;width:18px;height:18px;opacity:.85}
-.navlist a:hover{background:var(--panel-2);color:var(--paper)}
-.navlist a.active{background:rgba(95,220,208,.10);color:var(--pixel);
-  box-shadow:inset 2px 0 0 var(--pixel)}
-.navlist a.active svg{opacity:1}
 
 /* 11/12/2026 : le trait sous le logo prolonge celui de la barre du haut (même hauteur, 57 px) */
-.sidebar .brand{height:57px;box-sizing:border-box;margin:-16px -14px 12px;padding:0 14px}
-.topbar{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0}
-.sidebar-bottom{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft)}
 
 .main{flex:1;min-width:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
-.topbar{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex:none;
-  padding:11px 26px;border-bottom:1px solid var(--line-soft)}
-.iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-soft);
-  background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;
-  cursor:pointer}
-.iconbtn:hover{border-color:var(--line);color:var(--paper)}
-.userchip{display:flex;align-items:center;gap:10px;font-family:var(--mono);
-  font-size:13px;color:var(--muted)}
-.userchip .avatar{width:30px;height:30px;border-radius:50%;background:var(--panel-2);
-  border:1px solid var(--pixel);color:var(--pixel);display:flex;align-items:center;
-  justify-content:center;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:0}
 
 .wrap{max-width:1180px;margin:0 auto;padding:20px 26px 20px;width:100%}
 
 .pageheader{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
   flex-wrap:wrap;margin-bottom:16px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 6px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px);
-  line-height:1.18;margin:0 0 4px;letter-spacing:-.012em}
-.pagesub{margin:0;color:var(--muted);font-size:13.5px}
+
 .simbtn{border:1px solid var(--photon);background:var(--photon);color:#0B1116;
   font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;
   padding:11px 20px;border-radius:5px;cursor:pointer;text-decoration:none;
@@ -94,11 +58,6 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 .resultsfilters input{flex:1;min-width:220px;max-width:360px}
 .resultsfilters input:focus,.resultsfilters select:focus{outline:none;border-color:var(--pixel)}
 .resultsfilters .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted-2)}
-.navlist a.demolink{color:var(--photon)}
-.navlist a.demolink svg{color:var(--photon);opacity:1}
-.navlist a.demolink:hover{background:rgba(245,172,87,.1);color:#FFBE72}
-.navlist a.soon{cursor:default;opacity:.45;pointer-events:none}
-.navlist a.soon:hover{color:inherit;background:transparent}
 
 .instcar{position:relative;margin-bottom:20px}
 /* Carrousel : une rangée de cartes, on fait défiler (flèches, doigt, molette latérale). */
@@ -351,7 +310,7 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
   padding:6px 10px;font-family:var(--body);font-size:13px;cursor:pointer}
 .langselect:focus{outline:none;border-color:var(--pixel)}
 /* « à venir » ne se coupe pas en deux lignes dans le menu */
-.sidebar .navlist a em{white-space:nowrap}
+
 /* encadré Confidentialité et souveraineté (même gabarit que la documentation) */
 .hero.trust .content{max-width:78%}
 .hero.trust h2{margin-bottom:8px}
@@ -375,6 +334,7 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 .guestactions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 24px 22px}
 </style>
 <!-- 03/12/2026 : thème « papier et encre bleue », chargé après les styles de la page -->
+<link rel="stylesheet" href="app-shell.css">
 <link rel="stylesheet" href="nysa-theme.css">
 </head>
 <body>
@@ -382,69 +342,12 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 <script src="beta.js"></script>
 <div class="app">
 
-  <aside class="sidebar">
-    <div class="brand">
-      <!-- 05/10/2026 — logo Nysa : pupille de télescope, moitié en pixels -->
-      <span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#14213D"><path d="M24 4A20 20 0 0 0 24 44V32.5A8.5 8.5 0 0 1 24 15.5Z"/><rect x="24.4" y="4.4" width="3.2" height="3.2"/><rect x="24.4" y="8.4" width="3.2" height="3.2"/><rect x="24.4" y="12.4" width="3.2" height="3.2"/><rect x="24.4" y="32.4" width="3.2" height="3.2"/><rect x="24.4" y="36.4" width="3.2" height="3.2"/><rect x="24.4" y="40.4" width="3.2" height="3.2"/><rect x="28.4" y="4.4" width="3.2" height="3.2"/><rect x="28.4" y="8.4" width="3.2" height="3.2"/><rect x="28.4" y="12.4" width="3.2" height="3.2"/><rect x="28.4" y="32.4" width="3.2" height="3.2"/><rect x="28.4" y="36.4" width="3.2" height="3.2"/><rect x="28.4" y="40.4" width="3.2" height="3.2"/><rect x="32.4" y="8.4" width="3.2" height="3.2"/><rect x="32.4" y="12.4" width="3.2" height="3.2"/><rect x="32.4" y="16.4" width="3.2" height="3.2"/><rect x="32.4" y="20.4" width="3.2" height="3.2"/><rect x="32.4" y="24.4" width="3.2" height="3.2"/><rect x="32.4" y="28.4" width="3.2" height="3.2"/><rect x="32.4" y="32.4" width="3.2" height="3.2"/><rect x="32.4" y="36.4" width="3.2" height="3.2"/><rect x="36.4" y="8.4" width="3.2" height="3.2"/><rect x="36.4" y="12.4" width="3.2" height="3.2"/><rect x="36.4" y="16.4" width="3.2" height="3.2"/><rect x="36.4" y="20.4" width="3.2" height="3.2"/><rect x="36.4" y="24.4" width="3.2" height="3.2"/><rect x="36.4" y="28.4" width="3.2" height="3.2"/><rect x="36.4" y="32.4" width="3.2" height="3.2"/><rect x="36.4" y="36.4" width="3.2" height="3.2"/><rect x="40.4" y="16.4" width="3.2" height="3.2"/><rect x="40.4" y="20.4" width="3.2" height="3.2"/><rect x="40.4" y="24.4" width="3.2" height="3.2"/><rect x="40.4" y="28.4" width="3.2" height="3.2"/></g></svg></span>
-      <span>
-        <div class="name">Nysa</div>
-      </span>
-    </div>
-    <!-- 03/12/2026 : menu réorganisé. « Nouvelle simulation » en premier, puis Travail et Apprendre. -->
-    <a class="navnew" href="simulations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><span data-tx>Nouvelle simulation</span></a>
-    <!-- 11/12/2026 : menu en trois sections. Simulations (ce que l'utilisateur lance lui-même),
-         Études (livrables d'études réalisées pour le compte, entrée révélée par menu.js) et Connaissances. -->
-    <p class="navgroup" data-tx>Simulations</p>
-    <ul class="navlist">
-      <li><a href="resultats.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
-        <span data-tx>Mes simulations</span></a></li>
-      <li><a class="active" href="espace-personnel.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-30 12 10)"><rect x="3.5" y="7" width="13" height="6" rx="1.2"/><path d="M16.5 8h3v4h-3M7.5 7v6"/></g><path d="M11.8 13.6 8 21M11.8 13.6V21M11.8 13.6 15.8 21"/></svg>
-        <span data-tx>Mes instruments</span></a></li>
-      <li><a href="comparaison.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg>
-        <span data-tx>Comparaison</span></a></li>
-      <li id="navAdminItem" hidden><a href="admin.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-        <span data-tx>Administration</span></a></li>
-    </ul>
-    <div id="navStudiesGroup" hidden>
-      <p class="navgroup" data-tx>Études</p>
-      <ul class="navlist">
-        <li><a href="etudes.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16V19H4z"/><path d="M9 7.5V5h6v2.5M4 12.5h16"/></svg>
-        <span data-tx>Études</span></a></li>
-      </ul>
-    </div>
-    <p class="navgroup" data-tx>Connaissances</p>
-    <ul class="navlist">
-      <li><a class="soon" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg><span data-tx>Carnet</span> <em style="font-style:normal;color:var(--muted-2);font-size:12px;margin-left:auto" data-i18n="nav.soon">à venir</em></a></li>
-      <li><a href="hypotheses.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(-20 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
-        <span data-tx>Hypothèses</span></a></li>
-    </ul>
-    <div class="sidebar-bottom">
-      <div data-lang-switch style="margin:0 0 10px 12px"></div>
-      <ul class="navlist">
-        <!-- 05/10/2026 — « Retour à la démo » retiré du menu connecté : la démo reste publique à l'adresse du site -->
-        <li><a href="mailto:contact@nysa-imaging.com" data-nysa-help="general">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.2 2.4c-.9.3-1.2.9-1.2 1.8"/><circle cx="12" cy="16.6" r=".4" fill="currentColor" stroke="none"/></svg>
-          <span data-i18n="nav.help">Aide</span></a></li>
-        <li><a href="#" id="settingsLink">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V20a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.96 18.34a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.66 8.96a1.7 1.7 0 0 0-.34-1.87l-.06-.06A2 2 0 1 1 7.09 4.2l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.04z"/></svg>
-          <span data-i18n="nav.settings">Paramètres</span></a></li>
-      </ul>
-    </div>
-  </aside>
+  <aside class="sidebar" data-nav="instruments"></aside>
 
   <div class="main">
-    <div class="topbar">
-      <span class="userchip" id="userChip"><span class="avatar" id="userAvatar">…</span><span id="userEmail">-</span></span>
-      <button class="iconbtn" aria-label="Se déconnecter" data-i18n-aria="top.signout" type="button" id="signOutBtn" title="Se déconnecter" data-i18n-title="top.signout">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-      </button>
-    </div>
+    <!-- 11/12/2026 : menu et barre du haut écrits par app-shell.js (communs à toutes les pages) -->
+    <div class="topbar"></div>
+    <script src="app-shell.js"></script>
 
     <div class="wrap">
 
