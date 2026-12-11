@@ -418,25 +418,37 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
     </div>
     <!-- 03/12/2026 : menu réorganisé. « Nouvelle simulation » en premier, puis Travail et Apprendre. -->
     <a class="navnew" href="simulations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><span data-tx>Nouvelle simulation</span></a>
-    <p class="navgroup" data-tx>Travail</p>
+    <!-- 11/12/2026 : menu en trois sections. Simulations (ce que l'utilisateur lance lui-même),
+         Études (livrables d'études réalisées pour le compte, entrée révélée par menu.js) et Connaissances. -->
+    <p class="navgroup" data-tx>Simulations</p>
     <ul class="navlist">
       <li><a href="resultats.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
-        <span data-i18n="nav.results">Résultats</span></a></li>
+        <span data-tx>Mes simulations</span></a></li>
       <li><a href="espace-personnel.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-30 12 10)"><rect x="3.5" y="7" width="13" height="6" rx="1.2"/><path d="M16.5 8h3v4h-3M7.5 7v6"/></g><path d="M11.8 13.6 8 21M11.8 13.6V21M11.8 13.6 15.8 21"/></svg>
-        <span data-i18n="nav.instruments">Instruments</span></a></li>
+        <span data-tx>Mes instruments</span></a></li>
       <li><a href="comparaison.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M9 10l-2 2 2 2M15 10l2 2-2 2"/></svg>
-        <span data-i18n="nav.compare">Comparaison</span></a></li>
-      <li><a class="active" href="admin.html" id="navAdmin">
+        <span data-tx>Comparaison</span></a></li>
+      <li id="navAdminItem" hidden><a class="active" href="admin.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-        <span>Administration</span></a></li>
+        <span data-tx>Administration</span></a></li>
     </ul>
-    <p class="navgroup" data-tx>Apprendre</p>
+    <div id="navStudiesGroup" hidden>
+      <p class="navgroup" data-tx>Études</p>
+      <ul class="navlist">
+        <li><a href="etudes.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16V19H4z"/><path d="M9 7.5V5h6v2.5M4 12.5h16"/></svg>
+        <span data-tx>Études</span></a></li>
+      </ul>
+    </div>
+    <p class="navgroup" data-tx>Connaissances</p>
     <ul class="navlist">
       <li><a class="soon" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg><span data-tx>Carnet</span> <em style="font-style:normal;color:var(--muted-2);font-size:12px;margin-left:auto" data-i18n="nav.soon">à venir</em></a></li>
-      <li><a href="hypotheses.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(-20 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span data-tx>Hypothèses</span></a></li>
+      <li><a href="hypotheses.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(-20 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span data-tx>Hypothèses</span></a></li>
     </ul>
     <div class="sidebar-bottom">
       <div data-lang-switch style="margin:0 0 10px 12px"></div>

@@ -11,6 +11,9 @@
 // ============================================================================
 (function(){
   var sidebar = document.querySelector(".sidebar");
+  // 11/12/2026 : sur la page Études elle-même, la section reste visible.
+  var stHere = document.getElementById("navStudiesGroup");
+  if(stHere && /etudes\.html$/.test(location.pathname)) stHere.hidden = false;
   var topbar = document.querySelector(".topbar");
   if(!sidebar || !topbar) return;
   // 07/10/2026 : le lien « Administration » du menu n'est révélé qu'au compte administrateur.
@@ -19,6 +22,10 @@
     Promise.all([isAdminAccount(), (typeof simulatedPlan === "function") ? simulatedPlan() : null]).then(function(r){
       var li = document.getElementById("navAdminItem");
       if(li && r[0] && !r[1]) li.hidden = false;
+      // 11/12/2026 : la section Études n'apparaît qu'aux comptes qui ont au moins une étude.
+      // En attendant la table des études, seul l'administrateur la voit (hors « Voir comme »).
+      var st = document.getElementById("navStudiesGroup");
+      if(st && r[0] && !r[1]) st.hidden = false;
     });
   }
   // Un administrateur qui simule un plan (page Administration, « Voir comme ») le voit sur toutes les pages à menu.

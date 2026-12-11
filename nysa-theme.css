@@ -149,3 +149,10 @@ h1 .cool{color:var(--photon)}
 .ppct{color:var(--photon)}
 .sstep.done .ic,.sstep.on .ic{border-color:var(--photon);color:var(--photon)}
 .grouphead .dot{background:var(--photon)}
+
+/* ---------- 11. Barre du haut (11/12/2026) ----------
+   même fond que le menu de gauche, posée au-dessus des tracés décoratifs */
+.topbar{background:#FBFAF6;position:relative;z-index:2}
+/* le logo garde sa hauteur même quand le menu déborde (petits écrans), même interligne sur toutes les pages */
+.sidebar{line-height:1.45}
+.sidebar .brand{flex:none}
