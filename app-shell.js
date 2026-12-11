@@ -50,8 +50,8 @@
         "<li>" + item("compare", "comparaison.html", I.cmp, "Comparaison") + "</li>" +
         "<li id=\"navAdminItem\" hidden>" + item("admin", "admin.html", I.adm, "Administration") + "</li>" +
       "</ul>" +
-      // Études : section révélée par menu.js aux comptes concernés
-      "<div id=\"navStudiesGroup\"" + (page === "studies" ? "" : " hidden") + ">" +
+      // Études : visible par tous (un exemple d'étude y est toujours présent, 11/12/2026)
+      "<div id=\"navStudiesGroup\">" +
         "<p class=\"navgroup\" data-tx>Études</p>" +
         "<ul class=\"navlist\"><li>" + item("studies", "etudes.html", I.etu, "Études") + "</li></ul>" +
       "</div>" +

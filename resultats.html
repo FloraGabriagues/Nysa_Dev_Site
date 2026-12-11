@@ -1441,7 +1441,7 @@ async function deleteResult(r){
       if(!path) return null;
       var base = path.split("/").pop();
       if(files[base]) return base;
-      if(guest){
+      if(guest || demoRes){
         var gr = await fetch(path);
         if(!gr.ok) return null;
         files[base] = await blobToB64(await gr.blob());
@@ -1560,6 +1560,10 @@ async function deleteResult(r){
 
   var params = new URLSearchParams(window.location.search);
   var resultId = params.get("id");
+  // 11/12/2026 : résultat de démonstration (demo/<scène>/result.json), ouvert depuis l'exemple d'étude par tout
+  // compte, connecté ou invité. Il se lit comme en mode invité : chemins relatifs, rien en base.
+  var demoRes = !!resultId && /^demo-[a-z]{2,20}$/.test(resultId);
+  var fromStudy = params.get("etude") === "exemple";
 
   if(!resultId){
     await renderResultsList();
@@ -1574,7 +1578,7 @@ async function deleteResult(r){
   // ===================== Chargement du résultat (?id=<uuid>) =====================
   var result = null;
 
-  if(resultId && guest){
+  if(resultId && (guest || demoRes)){
     result = await guestFetchResult(resultId);
   } else if(resultId){
     var { data, error } = await supabaseClient
@@ -1606,7 +1610,7 @@ async function deleteResult(r){
     "snr_noise_maps_sim_png_b64", "snr_image_compare_png_b64", "snr_histogram_png_b64"];
   var urlCache = {};   // chemin dans le bucket "results" -> URL signée
   async function prefetchSignedUrls(paths){
-    if(guest) return;   // invité : chemins relatifs, rien à signer
+    if(guest || demoRes) return;   // invité ou démonstration : chemins relatifs, rien à signer
     var todo = [];
     paths.forEach(function(p){ if(p && !urlCache[p] && todo.indexOf(p) < 0) todo.push(p); });
     if(!todo.length) return;
@@ -1688,6 +1692,20 @@ async function deleteResult(r){
     document.getElementById("resSub").textContent = parts.join(" · ");
   }
   renderResultHead();
+  // 11/12/2026 : livrable de l'exemple d'étude. Le lien de retour ramène à l'étude, le menu montre « Études »,
+  // et un compte connecté ne peut ni renommer ni signaler ce résultat, qui n'est pas le sien.
+  if(fromStudy){
+    var backEl = document.querySelector(".pageheadrow .backlink");
+    backEl.href = "etude-exemple.html";
+    backEl.removeAttribute("data-i18n");
+    backEl.textContent = "← " + tx("Exemple d'étude");
+    var act = document.querySelector(".sidebar a.active"); if(act){ act.classList.remove("active"); act.removeAttribute("aria-current"); }
+    var stLink = document.querySelector('.sidebar a[href="etudes.html"]'); if(stLink) stLink.classList.add("active");
+  }
+  if(demoRes && !guest){
+    document.getElementById("btnRenameResult").style.display = "none";
+    document.getElementById("btnReport").style.display = "none";
+  }
   var btnRename = document.getElementById("btnRenameResult");
   var btnExport = document.getElementById("btnExportResult");
   if(!result){
@@ -1839,7 +1857,7 @@ async function deleteResult(r){
   // sinon appel unitaire, comme avant.
   async function signedUrl(path){
     if(!path) return null;
-    if(guest) return path;
+    if(guest || demoRes) return path;
     if(urlCache[path]) return urlCache[path];
     var { data, error } = await supabaseClient.storage.from("results").createSignedUrl(path, 3600);
     if(error) return null;
