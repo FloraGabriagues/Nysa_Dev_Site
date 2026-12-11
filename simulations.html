@@ -510,6 +510,25 @@ body.leaving{opacity:0}
 .sstep.on .ic{border-color:var(--pixel);color:var(--pixel);animation:sstep-glow 1.8s ease-in-out infinite}
 .sstep.on .nm{color:var(--paper)}
 @keyframes sstep-glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 28%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+/* 11/12/2026, version soignée : icônes plus grandes, trait qui se remplit d'une icône à l'autre,
+   étapes faites pleines, étape en cours agrandie avec un halo, légende centrée avec le numéro d'étape. */
+.simchain{--acc:var(--btnaccent,var(--pixel));margin:6px 0 18px}
+.simchain::before{left:calc(100% / 14);right:calc(100% / 14);top:22px;height:2px;border-radius:2px;background:var(--line-soft)}
+.simchain::after{content:"";position:absolute;left:calc(100% / 14);top:22px;height:2px;border-radius:2px;background:var(--acc);
+  width:calc(var(--cp,0) * 100% / 7);transition:width .3s linear,background .4s}
+.simchain .sstep{opacity:1;gap:8px}
+.simchain .sstep .ic{width:44px;height:44px;border-color:var(--line-soft);color:var(--muted-2);
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .35s,border-color .35s,color .35s}
+.simchain .sstep .ic svg{width:21px;height:21px}
+.simchain .sstep .nm{color:var(--muted-2);transition:color .3s}
+.simchain .sstep.done .ic{background:var(--acc);border-color:var(--acc);color:#fff}
+.simchain .sstep.done .nm{color:var(--muted)}
+.simchain .sstep.on .ic{border:2px solid var(--acc);color:var(--acc);background:var(--panel);transform:scale(1.12);animation:sstep-glow 1.8s ease-in-out infinite}
+.simchain .sstep.on .nm{color:var(--paper);font-weight:500}
+.statuspanel .simcap{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:380px;margin-left:auto;margin-right:auto;
+  font-size:14px;line-height:1.5;color:var(--muted);animation:capIn .35s ease both}
+.simcap .capn{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--btnaccent,var(--pixel))}
+@keyframes capIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* Réussite (11/12/2026) : le vert n'apparaît qu'ici. Barre, pourcentage et chaîne passent au vert, les étapes une à une. */
 .statuspanel.simok .pfill{background:var(--ok)}
 .statuspanel.simok .ppct{color:var(--ok)}
@@ -517,8 +536,15 @@ body.leaving{opacity:0}
 .statuspanel.simok .sstep .ic{border-color:var(--ok);color:#fff;background:var(--ok);
   animation:okpop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 70ms)}
 .statuspanel.simok .sstep .nm{color:var(--paper)}
+.statuspanel.simok .simchain::after{width:calc(600% / 7);background:var(--ok)}
+.statuspanel.simok .sstep .ic{transform:none}
 .statuspanel.simok .loglist{display:none}
-.statuspanel.simok .simcap{text-align:center;min-height:0;margin:2px 0 0}
+/* Pendant le calcul, le journal est vide : la chaîne et sa légende se centrent dans le panneau.
+   Le journal ne réapparaît que pour un message (erreur, interruption). */
+.loglist:empty{display:none}
+.statuspanel .simchain{margin-top:auto}
+.statuspanel .simcap{margin-bottom:auto;text-align:center}
+.statuspanel.simok .simcap{text-align:center;min-height:0;margin:0 auto 4px}
 .statuspanel.simok .simcap b{color:var(--ok);font-weight:500}
 .statuspanel.simok .resthumb{flex:1;min-height:150px}
 @keyframes okpop{0%{transform:scale(1);background:var(--panel);color:var(--ok)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
@@ -1979,8 +2005,7 @@ async function launchSimulation(){
   etaText.textContent = t("sim.eta.running");
   setStatus("running", t("sim.status.running"));
   simT0 = Date.now();
-  addLog(t("sim.log.sent", { scene: escH(tScene(scene.name)), inst: escH(inst.name) }));
-  var simChainHost = document.getElementById("simChain"); if(simChainHost) simChainHost.innerHTML = "";
+  var simChainHost = document.getElementById("simChain"); if(simChainHost){ simChainHost.innerHTML = ""; simChainHost.style.setProperty("--cp", 0); }
   var resThumbHost = document.getElementById("resThumb"); if(resThumbHost) resThumbHost.hidden = true;
   simSuccess(false); simThumbSrc = null;
 
@@ -2312,8 +2337,13 @@ function renderSimChain(active, doneUpTo){
   var cap = document.getElementById("simCap");
   if(cap){
     if(active >= 0){
-      cap.innerHTML = "<b>" + escH(t("sim.chain." + SIM_STEPS[active].id)) + "</b>" + escH(t("common.colon")) + escH(t("sim.chain.cap." + SIM_STEPS[active].id));
-    } else cap.textContent = "";
+      if(cap.dataset.k !== String(active)){
+        cap.dataset.k = active;
+        cap.innerHTML = "<span class='capn'>" + escH(t("sim.chain.stepn", { n: active + 1, total: SIM_STEPS.length })) + "</span>" +
+          "<span><b>" + escH(t("sim.chain." + SIM_STEPS[active].id)) + "</b>" + escH(t("common.colon")) + escH(t("sim.chain.cap." + SIM_STEPS[active].id)) + "</span>";
+        cap.style.animation = "none"; void cap.offsetWidth; cap.style.animation = "";
+      }
+    } else { cap.textContent = ""; cap.dataset.k = ""; }
   }
 }
 function simEtaText(remMs){
@@ -2337,6 +2367,9 @@ function simTick(){
   for(; k < SIM_TIMED; k++){ acc += SIM_STEPS[k].w; if(x < acc) break; }
   k = Math.min(k, SIM_TIMED - 1);
   renderSimChain(k, k - 1);
+  var w0 = 0; for(var j = 0; j < k; j++) w0 += SIM_STEPS[j].w;
+  var frac = Math.max(0, Math.min(1, (x - w0) / SIM_STEPS[k].w));
+  var ch = document.getElementById("simChain"); if(ch) ch.style.setProperty("--cp", (k + frac * .9).toFixed(3));
   if(simLive && simLive.dataset.k !== String(k)){ simLive.dataset.k = k; simLiveUpdate(k); }
   document.title = pct + " % · " + t("sim.status.running") + " · Nysa";
   simFavProgress(p);
@@ -2350,7 +2383,7 @@ function simLiveUpdate(k, state){
 function simProgressStart(estMs){
   simProgressStop();
   simAccent();
-  simLive = addLog(""); simLiveUpdate(0);
+  simLive = null;   // 11/12/2026 : plus de lignes de journal pendant le calcul, la chaîne suffit
   simProg = { start: Date.now(), est: estMs || simEstimateMs(), timer: null };
   simTick();
   simProg.timer = setInterval(simTick, 250);
@@ -2364,6 +2397,7 @@ function simProgressStop(kind){
   if(kind === "done"){
     // calcul terminé : la sauvegarde commence (simSaveStep l'achève)
     renderSimChain(SIM_TIMED, SIM_TIMED - 1);
+    var chs = document.getElementById("simChain"); if(chs) chs.style.setProperty("--cp", SIM_TIMED);
     document.title = "100 % · " + t("sim.chain.save") + " · Nysa";
     simFavProgress(1);
   } else if(kind === "guestdone"){
@@ -2550,7 +2584,7 @@ function runGuestSimulation(scene){
     pfill.style.width = "100%";
     ppct.textContent = "100 %";
     etaText.textContent = t("sim.eta.done");
-    addLog(t("sim.log.received"));
+
     setStatus("ok", t("sim.status.done"));
     var slug = GUEST_SLUGS[scene.id] || scene.id;
     // Le résultat est retenu pour la durée de l'onglet : la page Résultats de l'invité le liste (sessionStorage).
@@ -2782,7 +2816,7 @@ async function autoSaveResultInner(){
     });
     if(insErr) throw insErr;
 
-    addLog(t("sim.log.received"));
+
     simSaveStep(true);
     // 04/10/2026 : bouton « Analyser en détail » retiré avec l'onglet Analyse.
     // 11/12/2026 : même style que le bouton de lancement, sans pictogramme.

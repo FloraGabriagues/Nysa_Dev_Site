@@ -536,6 +536,7 @@ var I18N = {
   "sim.log.sent": { fr: "Entrées envoyées.", en: "Inputs sent." },
   "sim.log.received": { fr: "Résultats reçus.", en: "Results received." },
   "sim.log.live_done": { fr: "Simulation terminée", en: "Simulation complete" },
+  "sim.chain.stepn": { fr: "Étape {n} / {total}", en: "Step {n} / {total}" },
   "sim.done_in": { fr: "Simulation réalisée en {t}", en: "Simulation completed in {t}" },
   "sim.log.computed": { fr: "Calcul terminé en {t} s, image simulée reçue.", en: "Computation finished in {t} s, simulated image received." },
   "sim.log.metrics": { fr: "Extraction des métriques : {list}.", en: "Metrics extracted: {list}." },

@@ -433,6 +433,7 @@ nysaAddLang("es", {
   "sim.log.sent": "Entradas enviadas.",
   "sim.log.received": "Resultados recibidos.",
   "sim.log.live_done": "Simulación terminada",
+  "sim.chain.stepn": "Paso {n} / {total}",
   "sim.done_in": "Simulación realizada en {t}",
   "sim.log.computed": "Cálculo terminado en {t} s, imagen simulada recibida.",
   "sim.log.metrics": "Extracción de métricas: {list}.",
