@@ -2303,15 +2303,16 @@ var SIM_STEPS = [
   { id: "save",        w: 0,   icon: "<path d='M5 4h11l3 3v13H5z'/><path d='M8 4v5h7V4M8 20v-6h8v6'/>" }
 ];
 var SIM_TIMED = SIM_STEPS.length - 1;   // nombre d'étapes qui suivent le temps estimé
-var SIM_DEFAULT_MS = 90000;
+var SIM_DEFAULT_MS = 160000;   // 11/12/2026 : 90 s sous-estimait les calculs réels (2 à 3 min)
 var simProg = null;                 // { start, est, timer }
 var simPageTitle = document.title;  // titre d'origine, rétabli quand l'onglet revient au premier plan
 function simEstimateMs(){
   try {
     var arr = JSON.parse(localStorage.getItem("nysa_sim_durations") || "[]").filter(function(x){ return x > 5000 && x < 15 * 60000; });
     if(!arr.length) return SIM_DEFAULT_MS;
-    arr.sort(function(a, b){ return a - b; });
-    return arr[Math.floor(arr.length / 2)];
+    // estimation prudente : la plus longue des dernières durées, plus 10 %. Mieux vaut finir un peu avant l'annonce
+    // que de rester bloqué à 97 % (11/12/2026 ; avant : la médiane).
+    return Math.round(Math.max.apply(null, arr) * 1.1);
   } catch(e){ return SIM_DEFAULT_MS; }
 }
 function simRememberDuration(ms){
@@ -2355,7 +2356,8 @@ function simTick(){
   if(!simProg) return;
   var el = Date.now() - simProg.start, f = el / simProg.est;
   // 95 % au temps estimé, puis on s'approche lentement de 99 % sans jamais l'atteindre avant la vraie fin.
-  var p = f < 1 ? .95 * f : .95 + .04 * (1 - Math.exp(-(f - 1)));
+  // 92 % au temps estimé, puis la barre continue d'avancer doucement vers 99 % si le calcul dure plus longtemps
+  var p = f < 1 ? .92 * f : .92 + .07 * (1 - Math.exp(-(f - 1) * 1.5));
   var pct = Math.floor(p * 100);
   var pfill = document.getElementById("pfill");
   pfill.style.transition = "width .25s linear";
@@ -2363,7 +2365,7 @@ function simTick(){
   document.getElementById("ppct").textContent = pct + " %";
   document.getElementById("etaText").textContent = simEtaText(simProg.est - el);
   // étape en cours : cumul des poids, rapporté à 95 % (la dernière étape occupe la fin de l'attente)
-  var x = Math.min(.999, p / .95), acc = 0, k = 0;
+  var x = Math.min(.999, p / .92), acc = 0, k = 0;
   for(; k < SIM_TIMED; k++){ acc += SIM_STEPS[k].w; if(x < acc) break; }
   k = Math.min(k, SIM_TIMED - 1);
   renderSimChain(k, k - 1);
