@@ -539,11 +539,23 @@ body.leaving{opacity:0}
 .statuspanel.simok .simchain::after{width:calc(600% / 7);background:var(--ok)}
 .statuspanel.simok .sstep .ic{transform:none}
 .statuspanel.simok .loglist{display:none}
+.simtips{margin:48px auto auto;max-width:400px;width:100%;box-sizing:border-box;padding:0;text-align:center}
+.simtips[hidden]{display:none}
+.simtips .tiphead{display:none}
+.simtips .tiplab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.simtips .tipdots{display:flex;gap:5px}
+.simtips .tipdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s}
+.simtips .tipdots i.on{background:var(--btnaccent,var(--pixel))}
+.simtips .tiptxt{margin:0;font-size:13px;line-height:1.55;color:var(--muted-2);font-style:italic;min-height:4.65em;transition:opacity .35s}
+.simtips .tiptxt.out{opacity:0}
+.simtips .tiptxt b{font-weight:500;color:var(--muted);white-space:nowrap}
+.statuspanel.simok .simtips{display:none}
 /* Pendant le calcul, le journal est vide : la chaîne et sa légende se centrent dans le panneau.
    Le journal ne réapparaît que pour un message (erreur, interruption). */
 .loglist:empty{display:none}
 .statuspanel .simchain{margin-top:auto}
-.statuspanel .simcap{margin-bottom:auto;text-align:center}
+.statuspanel .simcap{text-align:center}
+.statuspanel .simtips[hidden] ~ .loglist{margin-top:auto}
 .statuspanel.simok .simcap{text-align:center;min-height:0;margin:0 auto 4px}
 .statuspanel.simok .simcap b{color:var(--ok);font-weight:500}
 .statuspanel.simok .resthumb{flex:1;min-height:150px}
@@ -848,6 +860,8 @@ body.leaving{opacity:0}
             <!-- 11/12/2026 : les six étapes de la chaîne, qui s'allument au fil du temps estimé (cf. simProgressStart) -->
             <div class="simchain" id="simChain" aria-hidden="true"></div>
             <p class="simcap" id="simCap" aria-live="polite"></p>
+            <!-- 11/12/2026 : cinq repères calculés sur les réglages de la simulation, qui défilent pendant le calcul -->
+            <div class="simtips" id="simTips" hidden><p class="tiphead"><span class="tiplab"></span><span class="tipdots"></span></p><p class="tiptxt"></p></div>
             <div class="loglist" id="logList"></div>
             <div class="resthumb" id="resThumb" hidden><canvas></canvas><span class="tag"></span></div>
             <div class="statusactions" id="statusActions"></div>
@@ -2376,6 +2390,63 @@ function simTick(){
   document.title = pct + " % · " + t("sim.status.running") + " · Nysa";
   simFavProgress(p);
 }
+// ---------- Repères pendant le calcul (11/12/2026) ----------
+// Cinq phrases calculées sur l'instrument et les conditions choisis, qui défilent comme un écran de chargement.
+var simTipTimer = null, simTipList = [], simTipIdx = 0;
+function simNum(x, d){ return Number(x).toLocaleString(nysaLocale(), { maximumFractionDigits: d, minimumFractionDigits: 0 }); }
+function simSig(x){ var a = Math.abs(x); return simNum(x, a >= 10 ? 0 : a >= 1 ? 1 : 2); }
+function simBuildTips(){
+  var si = (typeof selectedInstIdx === "number" && selectedInstIdx >= 0) ? instruments[selectedInstIdx] : null;
+  var c = (si && si.config) || {}, num = function(v){ var n = Number(v); return isFinite(n) ? n : null; };
+  var fv = function(id){ var el = document.getElementById(id); return el ? num(el.value) : null; };
+  var H = fv("fH"), S = fv("fS"), TI = fv("fTI"), TDI = fv("fTDI");
+  var I = num(c.I), D = c.pupil_mode === "free" ? null : num(c.D), E = num(c.E) || 0, W = num(c.W) || 0, LAM = 550e-9;
+  var B = function(x){ return "<b>" + x + "</b>"; }, tips = [];
+  // 1. taille du pixel au sol
+  if(I && H) tips.push(t("sim.tip.gsd", { H: B(simNum(H, 0) + " km"), I: B(simSig(I) + " µrad"), gsd: B(simSig(I * H / 1000) + " m") }));
+  // 2. diffraction : diamètre de la tache d'Airy au sol, en pixels
+  if(D && H && I){
+    var airy = 2.44 * LAM / D * H * 1000;
+    tips.push(t("sim.tip.airy", { D: B(simSig(D) + " m"), airy: B(simSig(airy) + " m"), npx: B(simNum(airy / (I * H / 1000), 1)) }));
+  } else if(D && E){
+    tips.push(t("sim.tip.obsc", { pct: B(simNum(100 * (E / D) * (E / D), 0) + " %") }));
+  }
+  // 3. front d'onde : rapport de Strehl (approximation de Maréchal)
+  if(W > 0){
+    var strehl = Math.exp(-Math.pow(2 * Math.PI * W * 1e-9 / LAM, 2));
+    tips.push(t("sim.tip.wfe", { W: B(simSig(W) + " nm"), strehl: B(simNum(strehl, 2)), pct: B(simNum(100 * strehl, 0) + " %") }));
+  } else tips.push(t("sim.tip.wfe0"));
+  // 4. TDI
+  if(TDI > 1) tips.push(t("sim.tip.tdi", { n: B(simNum(TDI, 0)), sq: B(simNum(Math.sqrt(TDI), 1)) }));
+  else if(TI) tips.push(t("sim.tip.tdi1", { TI: B(simSig(TI) + " µs") }));
+  // 5. soleil
+  if(S) tips.push(t("sim.tip.sun", { S: B(simNum(S, 0) + "°"), pct: B(simNum(100 * Math.sin(S * Math.PI / 180), 0) + " %") }));
+  return tips.slice(0, 5);
+}
+function simTipShow(i){
+  var box = document.getElementById("simTips"); if(!box || !simTipList.length) return;
+  simTipIdx = (i + simTipList.length) % simTipList.length;
+  var txt = box.querySelector(".tiptxt");
+  box.querySelector(".tipdots").innerHTML = simTipList.map(function(_, j){ return "<i class='" + (j === simTipIdx ? "on" : "") + "'></i>"; }).join("");
+  txt.classList.add("out");
+  setTimeout(function(){ txt.innerHTML = simTipList[simTipIdx]; txt.classList.remove("out"); }, 350);
+}
+function simTipsStart(){
+  simTipsStop();
+  var box = document.getElementById("simTips"); if(!box) return;
+  simTipList = simBuildTips();
+  if(!simTipList.length) return;
+  box.querySelector(".tiplab").textContent = t("sim.tip.head");
+  box.querySelector(".tiptxt").innerHTML = "";
+  box.hidden = false;
+  simTipShow(0);
+  simTipTimer = setInterval(function(){ simTipShow(simTipIdx + 1); }, 8000);
+}
+function simTipsStop(){
+  clearInterval(simTipTimer); simTipTimer = null;
+  var box = document.getElementById("simTips"); if(box) box.hidden = true;
+}
+
 var simLive = null;   // ligne du journal qui montre l'étape en cours
 function simLiveUpdate(k, state){
   if(!simLive) return;
@@ -2386,6 +2457,7 @@ function simProgressStart(estMs){
   simProgressStop();
   simAccent();
   simLive = null;   // 11/12/2026 : plus de lignes de journal pendant le calcul, la chaîne suffit
+  simTipsStart();
   simProg = { start: Date.now(), est: estMs || simEstimateMs(), timer: null };
   simTick();
   simProg.timer = setInterval(simTick, 250);
@@ -2394,6 +2466,7 @@ function simProgressStart(estMs){
 function simProgressStop(kind){
   if(simProg && simProg.timer) clearInterval(simProg.timer);
   var started = simProg ? simProg.start : null;
+  if(kind) simTipsStop();
   if(simLive && kind){ simLiveUpdate(+simLive.dataset.k || 0, kind === "done" || kind === "guestdone" ? "done" : "stop"); simLive = null; }
   simProg = null;
   if(kind === "done"){
