@@ -292,14 +292,15 @@ a.resbtn .arr{display:inline-block;transition:transform .25s cubic-bezier(.3,1.4
 a.resbtn:hover{filter:brightness(1.1);box-shadow:0 6px 18px -6px var(--btnaccent,var(--pixel))}
 a.resbtn:hover .arr{transform:translateX(6px)}
 a.resbtn:active{transform:scale(.97)}
-a.resbtn.go{transform:scale(.95);filter:brightness(1.12)}
-a.resbtn.go .arr{transform:translateX(14px)}
+a.resbtn.go{transform:scale(.98)}
+a.resbtn.go .arr{transform:translateX(6px)}
 a.resbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
   transform:translateX(-120%);animation:resShine 1.1s ease .45s 1}
 @keyframes resIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes resGlow{0%{box-shadow:0 0 0 0 var(--btnaccent,var(--pixel))}100%{box-shadow:0 0 0 14px transparent}}
 @keyframes resShine{to{transform:translateX(120%)}}
-#pixWipe{position:fixed;inset:0;z-index:999;pointer-events:none}
+body{transition:opacity .2s ease}
+body.leaving{opacity:0}
 @media (prefers-reduced-motion: reduce){a.resbtn,a.resbtn::after{animation:none}}
 .retrybtn{width:100%;border:1px solid var(--line);background:transparent;color:var(--paper);
   font-family:var(--mono);font-size:12px;padding:9px 16px;border-radius:5px;cursor:pointer}
@@ -516,6 +517,10 @@ a.resbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(
 .statuspanel.simok .sstep .ic{border-color:var(--ok);color:#fff;background:var(--ok);
   animation:okpop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 70ms)}
 .statuspanel.simok .sstep .nm{color:var(--paper)}
+.statuspanel.simok .loglist{display:none}
+.statuspanel.simok .simcap{text-align:center;min-height:0;margin:2px 0 0}
+.statuspanel.simok .simcap b{color:var(--ok);font-weight:500}
+.statuspanel.simok .resthumb{flex:1;min-height:150px}
 @keyframes okpop{0%{transform:scale(1);background:var(--panel);color:var(--ok)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sstep.on .ic{animation:none}}
 .simcap{margin:0 0 12px;min-height:2.9em;font-size:13px;line-height:1.45;color:var(--muted)}
@@ -1977,7 +1982,7 @@ async function launchSimulation(){
   addLog(t("sim.log.sent", { scene: escH(tScene(scene.name)), inst: escH(inst.name) }));
   var simChainHost = document.getElementById("simChain"); if(simChainHost) simChainHost.innerHTML = "";
   var resThumbHost = document.getElementById("resThumb"); if(resThumbHost) resThumbHost.hidden = true;
-  simSuccess(false);
+  simSuccess(false); simThumbSrc = null;
 
   // 16/10/2026 : invité = attente fictive puis résultat pré-calculé (dossier demo/), aucun appel serveur.
   if(guest){ runGuestSimulation(scene); return; }
@@ -2215,7 +2220,7 @@ async function launchSimulation(){
     // (colonne saved_results.logs). Le panneau ne montre que les étapes.
     // 11/12/2026 : à la place de « Simulation terminée », la durée du calcul et les métriques reçues.
     // 11/12/2026 : journal réduit à quatre temps (entrées envoyées, simulation en cours puis terminée, résultats reçus)
-    if(data.image_b64) simShowThumb("data:image/png;base64," + data.image_b64);
+    if(data.image_b64) simThumbSrc = "data:image/png;base64," + data.image_b64;   // affiché à la réussite (simSuccess)
     clearInterval(pingInterval);
     simRunning = false;
     setStatus("ok", t("sim.status.done"));
@@ -2380,7 +2385,19 @@ function simProgressStop(kind){
   return started;
 }
 // Fin de la sauvegarde : toutes les étapes faites (ok) ou la dernière reste en attente (échec).
-function simSuccess(on){ var sp = document.querySelector(".statuspanel"); if(sp) sp.classList.toggle("simok", !!on); }
+// Réussite : la chaîne passe au vert, le journal laisse la place à la durée totale et à l'aperçu de l'image.
+var simThumbSrc = null;
+function simDurText(ms){
+  var sec = Math.max(1, Math.round(ms / 1000)), m = Math.floor(sec / 60), r = sec % 60;
+  return m ? m + " min " + String(r).padStart(2, "0") + " s" : sec + " s";
+}
+function simSuccess(on){
+  var sp = document.querySelector(".statuspanel"); if(sp) sp.classList.toggle("simok", !!on);
+  if(!on) return;
+  var cap = document.getElementById("simCap");
+  if(cap) cap.innerHTML = "<b>" + escH(t("sim.done_in", { t: simDurText(Date.now() - (simT0 || Date.now())) })) + "</b>";
+  if(simThumbSrc) simShowThumb(simThumbSrc);
+}
 function simSaveStep(ok){
   if(ok){ renderSimChain(-1, SIM_STEPS.length - 1); simSuccess(true); simFavEnd(true); simTabNotice(t("sim.tab.done"), t("sim.tab.ready2")); }
   else { renderSimChain(-1, SIM_TIMED - 1); simFavEnd(false); simTabNotice(t("sim.save.failed_tab")); }
@@ -2476,43 +2493,21 @@ function simResultButton(href){
   return "<a class='nextbtn resbtn' href='" + href + "' onclick='return simOpenResult(event, this)'><span>" +
     t("sim.save.open") + "</span><span class='arr' aria-hidden='true'>→</span></a>";
 }
-// Au clic : le bouton s'enfonce, puis l'écran se couvre de pixels avant d'ouvrir la page de résultat.
+// Au clic : le bouton s'enfonce et la page s'efface en fondu court, puis la page de résultat s'ouvre (11/12/2026).
 function simOpenResult(ev, a){
   if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return true;   // nouvel onglet : comportement normal
   ev.preventDefault();
   var href = a.getAttribute("href");
   if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches){ location.href = href; return false; }
   a.classList.add("go");
-  var cv = document.createElement("canvas"); cv.id = "pixWipe";
-  var dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
-  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
-  document.body.appendChild(cv);
-  var g = cv.getContext("2d"); g.scale(dpr, dpr);
-  var cs = getComputedStyle(document.body), bg = cs.backgroundColor || "#0A141A";
-  var S = 28, cols = Math.ceil(W / S), rows = Math.ceil(H / S), cells = [];
-  var r = a.getBoundingClientRect(), ox = (r.left + r.width / 2) / S, oy = (r.top + r.height / 2) / S, maxd = 0;
-  for(var y = 0; y < rows; y++) for(var x = 0; x < cols; x++){
-    var d = Math.hypot(x - ox, y - oy) + Math.random() * 4; cells.push([x, y, d]); if(d > maxd) maxd = d;
-  }
-  var acc = simAccent(), t0 = null, DUR = 520;
-  setTimeout(function(){ requestAnimationFrame(function frame(ts){
-    if(t0 === null) t0 = ts;
-    var f = Math.min(1, (ts - t0) / DUR), front = f * (maxd + 3);
-    g.clearRect(0, 0, W, H);
-    for(var i = 0; i < cells.length; i++){
-      var c = cells[i], e = front - c[2];
-      if(e <= 0) continue;
-      g.fillStyle = e < 2.2 ? acc : bg;
-      g.fillRect(c[0] * S, c[1] * S, S, S);
-    }
-    if(f < 1) requestAnimationFrame(frame); else location.href = href;
-  }); }, 140);
+  document.body.classList.add("leaving");
+  setTimeout(function(){ location.href = href; }, 220);
   return false;
 }
 // Retour arrière depuis la page de résultat : le navigateur peut restaurer la page telle quelle, voile compris.
 window.addEventListener("pageshow", function(e){
   if(!e.persisted) return;
-  var w = document.getElementById("pixWipe"); if(w) w.remove();
+  document.body.classList.remove("leaving");
   document.querySelectorAll("a.resbtn.go").forEach(function(a){ a.classList.remove("go"); });
 });
 
