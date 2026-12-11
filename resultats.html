@@ -1542,21 +1542,8 @@ async function deleteResult(r){
   })();
 
   guest = !!session.guest;
-  if(guest){
-    document.getElementById("userEmail").textContent = t("guest.name");
-    document.getElementById("userAvatar").textContent = "?";
-    var soBtn = document.getElementById("signOutBtn");
-    soBtn.removeAttribute("data-i18n-aria"); soBtn.removeAttribute("data-i18n-title");
-    soBtn.removeAttribute("aria-label"); soBtn.removeAttribute("title");
-    soBtn.className = "mbtn primary";
-    soBtn.textContent = t("guest.create");
-    soBtn.addEventListener("click", function(){ window.location.href = "login.html?signup=1"; });
-    setupGuestUI();
-  } else {
-    document.getElementById("userEmail").textContent = session.user.email || "";
-    document.getElementById("userAvatar").textContent = (session.user.email || "").slice(0, 2).toUpperCase();
-    document.getElementById("signOutBtn").addEventListener("click", signOut);
-  }
+  nysaTopbar(session);   // barre du haut commune (app-shell.js)
+  if(guest) setupGuestUI();
 
   var params = new URLSearchParams(window.location.search);
   var resultId = params.get("id");

@@ -614,20 +614,7 @@ a{color:inherit}
   // aucun appel à Supabase ni au serveur de calcul n'est fait en invité.
   var guest = !!session.guest;
   var email = session.user.email || "";
-  if(guest){
-    document.getElementById("userEmail").textContent = t("guest.name");
-    document.getElementById("userAvatar").textContent = "?";
-    var soBtn = document.getElementById("signOutBtn");
-    soBtn.removeAttribute("data-i18n-aria"); soBtn.removeAttribute("data-i18n-title");
-    soBtn.removeAttribute("aria-label"); soBtn.removeAttribute("title");
-    soBtn.className = "mbtn primary";
-    soBtn.textContent = t("guest.create");
-    soBtn.addEventListener("click", function(){ window.location.href = "login.html?signup=1"; });
-  } else {
-    document.getElementById("userEmail").textContent = email;
-    document.getElementById("userAvatar").textContent = email.slice(0, 2).toUpperCase();
-    document.getElementById("signOutBtn").addEventListener("click", signOut);
-  }
+  nysaTopbar(session);   // barre du haut commune (app-shell.js)
 
   // ===================== Mode invité : info-bulle et fenêtre d'invitation =====================
   var guestOverlay = document.getElementById("guestOverlay");

@@ -435,9 +435,7 @@ a{color:inherit}
 (async function(){
   var session = await requireAuth();
   if(!session) return;
-  document.getElementById("userEmail").textContent = session.user.email || "";
-  document.getElementById("userAvatar").textContent = (session.user.email || "").slice(0, 2).toUpperCase();
-  document.getElementById("signOutBtn").addEventListener("click", signOut);
+  nysaTopbar(session);   // barre du haut commune (app-shell.js)
   // Cette page n'est qu'un confort : les règles d'accès de la base (is_admin) font foi. Un compte ordinaire
   // est renvoyé à son espace, et ne verrait de toute façon aucune ligne.
   if(!(await isAdminAccount()) || (await simulatedPlan())){ window.location.replace("espace-personnel.html"); return; }   // 09/10/2026 : inaccessible pendant une simulation de plan

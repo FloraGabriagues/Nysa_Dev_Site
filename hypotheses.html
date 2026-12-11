@@ -88,7 +88,7 @@ footer a{color:var(--muted)}
 
   <div class="main">
     <!-- 11/12/2026 : menu et barre du haut écrits par app-shell.js (communs à toutes les pages) -->
-    <div class="topbar" data-public="1"></div>
+    <div class="topbar"></div>
     <script src="app-shell.js"></script>
 
     <div class="doc">
@@ -316,17 +316,9 @@ footer a{color:var(--muted)}
       s = r && r.data && r.data.session;
     }
   } catch(e){ s = null; }
-  if(s && s.user){
-    var email = s.user.email || "";
-    document.getElementById("userEmail").textContent = email;
-    document.getElementById("userAvatar").textContent = email.slice(0, 2).toUpperCase();
-    document.getElementById("userBox").hidden = false;
-    var so = document.getElementById("signOutBtn");
-    so.hidden = false;
-    so.addEventListener("click", function(){ if(typeof signOut === "function") signOut(); });
-  } else {
-    document.getElementById("loginLink").hidden = false;
-  }
+  // Invité en cours d'essai : même barre que sur les autres pages
+  if(!(s && s.user) && typeof isGuest === "function" && isGuest()) s = { guest: true, user: { email: null } };
+  nysaTopbar(s && (s.user || s.guest) ? s : null);   // barre du haut commune (app-shell.js)
 })();
 </script>
 <script src="aide.js"></script>

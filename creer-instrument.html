@@ -2840,18 +2840,7 @@ function setupGuestReadOnly(){
   var session = await requireAuth();
   if(!session) return; // requireAuth a déjà redirigé vers login.html
 
-  // 11/12/2026 : barre du haut commune (app-shell.js), remplie comme dans l'espace personnel.
-  var topEmail = document.getElementById("userEmail"), topAvatar = document.getElementById("userAvatar"), topOut = document.getElementById("signOutBtn");
-  if(session.guest){
-    topEmail.textContent = t("guest.name");
-    topAvatar.textContent = "?";
-    topOut.hidden = true;
-  } else {
-    var mail = session.user.email || "";
-    topEmail.textContent = mail;
-    topAvatar.textContent = mail.slice(0, 2).toUpperCase();
-    topOut.addEventListener("click", signOut);
-  }
+  nysaTopbar(session);   // barre du haut commune (app-shell.js)
   // Instrument existant : le titre de la page le dit.
   if(new URLSearchParams(window.location.search).get("id")){
     var pt = document.getElementById("pageTitle");

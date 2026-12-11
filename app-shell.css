@@ -71,6 +71,9 @@
 .topbar .loginlink{font-family:var(--mono);font-size:12.5px;color:var(--photon);text-decoration:none;
   border:1px solid var(--photon);border-radius:5px;padding:6px 12px}
 .topbar .loginlink:hover{background:var(--photon);color:#FFFFFF}
+.topbar .topcta{font-family:var(--mono);font-size:12.5px;font-weight:500;color:#FFFFFF;text-decoration:none;
+  background:var(--photon);border:1px solid var(--photon);border-radius:5px;padding:7px 14px}
+.topbar .topcta:hover{background:var(--ink-dark);border-color:var(--ink-dark)}
 
 /* ---------- En-tête de page : surtitre (section du menu), titre, sous-titre ---------- */
 .main .eyebrow{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;

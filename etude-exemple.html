@@ -172,17 +172,7 @@ footer a{color:var(--muted)}
 (async function(){
   var s = (typeof requireAuth === "function") ? await requireAuth() : null;
   if(!s) return;
-  var so = document.getElementById("signOutBtn");
-  if(s.guest){
-    document.getElementById("userEmail").textContent = t("guest.name");
-    document.getElementById("userAvatar").textContent = "?";
-    so.hidden = true;
-  } else {
-    var email = (s.user && s.user.email) || "";
-    document.getElementById("userEmail").textContent = email;
-    document.getElementById("userAvatar").textContent = email.slice(0, 2).toUpperCase();
-    so.addEventListener("click", function(){ if(typeof signOut === "function") signOut(); });
-  }
+  nysaTopbar(s);   // barre du haut commune (app-shell.js)
 })();
 
 // ---- Exemple d'étude : chiffres lus dans les résultats de démonstration ----

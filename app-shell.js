@@ -6,7 +6,7 @@
 //
 //   <aside class="sidebar" data-nav="results"></aside>
 //   <div class="main">
-//     <div class="topbar"></div>                    (ou data-public="1" pour une page ouverte sans compte)
+//     <div class="topbar"></div>                    (rempli ensuite par la page avec nysaTopbar(session))
 //     <script src="app-shell.js"></script>
 //
 // data-nav : entrée du menu à mettre en avant : new, results, instruments, compare, admin, studies,
@@ -70,15 +70,44 @@
       "</div>";
   }
   if(top){
-    var pub = top.getAttribute("data-public") === "1";   // page ouverte sans compte : rien n'est montré avant la connexion
-    var H = pub ? " hidden" : "";
+    // Rien n'est montré tant que la page ne sait pas qui est là : nysaTopbar(session) choisit ensuite
+    // une seule des trois présentations (compte, invité, visiteur sans compte).
     top.innerHTML =
-      "<span class=\"userbox\" id=\"userBox\"" + H + ">" +
-        "<span class=\"userchip\" id=\"userChip\"><span class=\"avatar\" id=\"userAvatar\">…</span><span id=\"userEmail\">-</span></span>" +
+      "<span class=\"userbox\" id=\"userBox\" hidden>" +
+        "<span class=\"userchip\" id=\"userChip\"><span class=\"avatar\" id=\"userAvatar\"></span><span id=\"userEmail\"></span></span>" +
       "</span>" +
-      "<button class=\"iconbtn\" type=\"button\" id=\"signOutBtn\" aria-label=\"Se déconnecter\" title=\"Se déconnecter\" data-i18n-aria=\"top.signout\" data-i18n-title=\"top.signout\"" + H + ">" +
+      "<button class=\"iconbtn\" type=\"button\" id=\"signOutBtn\" hidden aria-label=\"Se déconnecter\" title=\"Se déconnecter\" data-i18n-aria=\"top.signout\" data-i18n-title=\"top.signout\">" +
         "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"M16 17l5-5-5-5\"/><path d=\"M21 12H9\"/></svg>" +
       "</button>" +
-      (pub ? "<a class=\"loginlink\" id=\"loginLink\" href=\"login.html\" hidden data-tx>Se connecter</a>" : "");
+      "<a class=\"topcta\" id=\"guestSignup\" href=\"login.html?signup=1\" hidden data-i18n=\"guest.create\">Créer un compte</a>" +
+      "<a class=\"loginlink\" id=\"loginLink\" href=\"login.html\" hidden data-tx>Se connecter</a>";
   }
+
+  // Barre du haut, la même sur toutes les pages (11/12/2026). Chaque page l'appelle une fois qu'elle connaît la session :
+  //   compte connecté : initiales, adresse e-mail, bouton de déconnexion ;
+  //   invité (essai sans compte) : « ? », « Invité », bouton « Créer un compte » ;
+  //   visiteur sans compte (page publique) : lien « Se connecter ».
+  window.nysaTopbar = function(session){
+    var tr = (typeof t === "function") ? t : function(k){ return k; };
+    function el(id){ return document.getElementById(id); }
+    if(!el("userBox")) return;
+    var isGuest = !!(session && session.guest), user = session && !isGuest && session.user;
+    el("userBox").hidden = !(isGuest || user);
+    el("signOutBtn").hidden = !user;
+    el("guestSignup").hidden = !isGuest;
+    el("loginLink").hidden = !!(isGuest || user);
+    if(isGuest){
+      el("userEmail").textContent = tr("guest.name");
+      el("userAvatar").textContent = "?";
+    } else if(user){
+      var email = user.email || "";
+      el("userEmail").textContent = email;
+      el("userAvatar").textContent = email.slice(0, 2).toUpperCase();
+      var so = el("signOutBtn");
+      if(!so.dataset.wired){
+        so.dataset.wired = "1";
+        so.addEventListener("click", function(){ if(typeof signOut === "function") signOut(); });
+      }
+    }
+  };
 })();
