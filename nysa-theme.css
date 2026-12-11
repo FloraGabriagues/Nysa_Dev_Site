@@ -156,3 +156,19 @@ h1 .cool{color:var(--photon)}
 /* le logo garde sa hauteur même quand le menu déborde (petits écrans), même interligne sur toutes les pages */
 .sidebar{line-height:1.45}
 .sidebar .brand{flex:none}
+
+/* ---------- 12. Titres communs à toutes les pages de l'appli (11/12/2026) ----------
+   Surtitre (section du menu), titre de page, sous-titre : même police, même taille, même place partout.
+   Titres des cadres blancs : même police et même taille partout. */
+.main .eyebrow{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 6px;line-height:1.5;text-decoration:none;display:block}
+.main a.eyebrow:hover{color:var(--photon)}
+.main .paywall .eyebrow{color:var(--photon)}
+.main h1{font-family:var(--display);font-weight:400;font-size:clamp(21px,2.4vw,27.5px);line-height:1.18;
+  letter-spacing:-.01em;margin:0 0 4px;color:var(--paper)}
+.main .pagesub,.main .intro .lead,.main .pageheader .sub{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:0}
+.main .panel > h2,.main .panel .phead h2,.main .rpanel > h2,.main .summarypanel h2{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:0}
+.sidebar li{margin:0}
+/* titres de rubrique dans les panneaux (Affichage, Mesures, Bandes spectrales...) : capitales à chasse fixe, comme dans Simulation */
+.main .rpanel h3,.main .bandsrow h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--paper)}

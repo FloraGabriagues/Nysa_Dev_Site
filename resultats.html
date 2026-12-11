@@ -74,7 +74,7 @@ button{font-family:inherit}
   display:inline-flex;align-items:center;gap:7px;margin-bottom:10px}
 .backlink:hover{color:var(--paper)}
 
-.pageheadrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex:none}
+.pageheadrow{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:14px;flex:none}
 h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px);
   line-height:1.18;margin:0 0 4px;letter-spacing:-.012em}
 .pagesub{margin:0;color:var(--muted);font-size:13.5px}
@@ -709,7 +709,8 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
       <!-- ============ Vue détail (resultats.html?id=<uuid>) ============ -->
       <div id="detailView" style="display:none">
       <div class="pageheadrow">
-        <a class="backlink" href="resultats.html" style="margin:0" data-i18n="res.back">← Retour aux résultats</a>
+        <!-- 11/12/2026 : en-tête comme sur les autres pages : lien de retour à la place du surtitre, titre à gauche -->
+        <a class="backlink eyebrow" href="resultats.html" data-i18n="res.back">← Mes simulations</a>
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:3px">
           <div style="display:flex;align-items:center;gap:10px">
             <h1 id="resTitle">Résultat</h1>
@@ -827,8 +828,8 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
                 <span data-i18n="res.report.btn">Signaler un problème</span></button>
             </div>
-            <div class="rpanel vout">
-              <h3><span class="dot"></span><span data-i18n="res.v.panel.measures">Mesures</span></h3>
+            <div class="rpanel apanel vout">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4l4 4L8 20z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/></svg><span data-i18n="res.v.panel.measures">Mesures</span></h3>
               <div id="vOutBody"><p class="vempty" data-i18n="res.v.empty">Choisissez un outil au-dessus de l'image : un clic lit un pixel, une ligne trace un profil ou une mesure, un rectangle donne les statistiques d'une zone.</p></div>
             </div>
           </div>

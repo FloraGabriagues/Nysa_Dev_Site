@@ -25,8 +25,9 @@ html,body{margin:0;padding:0;height:100%}
 body{background:var(--void);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 /* une seule langue à l'écran */
 html[lang="en"] [lang="fr"], html[lang="fr"] [lang="en"]{display:none}
-.doc{max-width:1040px;margin:0 auto;padding:0 28px 80px;width:100%}
-.intro{padding:20px 0 8px;max-width:720px}
+/* 11/12/2026 : même colonne et même position du titre que les autres pages (largeur 1180 px, marges 20/26 px) */
+.doc{max-width:1180px;margin:0 auto;padding:20px 26px 80px;width:100%}
+.intro{padding:0;max-width:720px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin:0 0 10px}
 h1{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.2;margin:0 0 14px;color:var(--paper)}
 .lead{font-size:17px;color:var(--muted);margin:0}
@@ -184,8 +185,9 @@ footer a{color:var(--muted)}
 
     <div class="doc">
   <div class="intro">
-    <h1 data-tx>Études</h1>
-    <p class="lead" data-tx>Les études réalisées pour vous : livrables, rapport et échanges.</p>
+    <p class="eyebrow" data-tx>Études</p>
+    <h1 data-tx>Études réalisées pour vous</h1>
+    <p class="lead" data-tx>Livrables, rapport et échanges de chaque étude.</p>
   </div>
   <!-- 11/12/2026 : liste des études du compte. Pas encore de table en base : la page montre l'état vide.
        La liste, la page d'une étude et la visionneuse des livrables arrivent avec le stockage des grandes images. -->

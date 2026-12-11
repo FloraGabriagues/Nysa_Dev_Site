@@ -260,7 +260,7 @@ var I18N = {
 
   // ---------------- espace personnel (espace-personnel.html) ----------------
   "home.doc_title":      { fr: "Espace personnel | Nysa", en: "My workspace | Nysa" },
-  "home.eyebrow":        { fr: "Instruments", en: "Instruments" },
+  "home.eyebrow":        { fr: "Simulations", en: "Simulations" },
   "home.h1":             { fr: "Mes instruments", en: "My instruments" },
   "home.sub":            { fr: "Créez, configurez et gérez vos instruments d'imagerie.",
                            en: "Create, configure and manage your imaging instruments." },
@@ -635,8 +635,8 @@ var I18N = {
 
   // ---------------- page Résultats (resultats.html) ----------------
   "res.doc_title":       { fr: "Résultats | Nysa", en: "Results | Nysa" },
-  "res.eyebrow":         { fr: "Résultats", en: "Results" },
-  "res.h1":              { fr: "Mes résultats", en: "My results" },
+  "res.eyebrow":         { fr: "Simulations", en: "Simulations" },
+  "res.h1":              { fr: "Mes simulations", en: "My simulations" },
   "res.sub":             { fr: "Retrouvez vos simulations sauvegardées.", en: "Find your saved simulations." },
   "res.search.ph":       { fr: "Rechercher un résultat, un instrument…", en: "Search for a result, an instrument…" },
   "res.filter.all_scenes": { fr: "Toutes les scènes", en: "All scenes" },
@@ -686,7 +686,7 @@ var I18N = {
   "res.in.black":        { fr: "Niveau noir", en: "Black level" },
   "res.in.tdi_acc":      { fr: "Accumulateur TDI", en: "TDI accumulator" },
   // page d'un résultat
-  "res.back":            { fr: "← Retour aux résultats", en: "← Back to results" },
+  "res.back":            { fr: "← Mes simulations", en: "← My simulations" },
   "res.title_default":   { fr: "Résultat", en: "Result" },
   "res.tab.image":       { fr: "Image", en: "Image" },
   "res.tab.mtf":         { fr: "Graphes MTF", en: "MTF plots" },
@@ -1374,6 +1374,8 @@ var I18N_TEXT = {
   "Comparaison": "Comparison",
   "Administration": "Administration",
   "Études": "Studies",
+  "Études réalisées pour vous": "Studies carried out for you",
+  "Livrables, rapport et échanges de chaque étude.": "Deliverables, report and discussion for each study.",
   "Études | Nysa": "Studies | Nysa",
   "Connaissances": "Knowledge",
   "Les études réalisées pour vous : livrables, rapport et échanges.": "Studies carried out for you: deliverables, report and discussion.",
