@@ -2344,12 +2344,8 @@ function simTick(){
 var simLive = null;   // ligne du journal qui montre l'étape en cours
 function simLiveUpdate(k, state){
   if(!simLive) return;
-  var px = "";
-  for(var i = 0; i < SIM_TIMED; i++) px += "<i class='" + (state === "done" || i < k ? "d" : i === k && !state ? "on" : "") + "'></i>";
-  var label = state === "done" ? t("sim.log.live_done") : t("sim.status.running");
-  var step = state ? "" : "<span class='lstep'>" + escH(t("sim.chain." + SIM_STEPS[k].id)) + "</span>";
-  simLive.querySelector(".msg").innerHTML = escH(label) + "<span class='lpx'>" + px + "</span>" + step;
-  simLive.classList.toggle("ok", state === "done");
+  // 11/12/2026 : texte seul ; les étapes sont montrées par la chaîne au-dessus
+  simLive.querySelector(".msg").textContent = state === "done" ? t("sim.log.live_done") : t("sim.status.running") + "…";
 }
 function simProgressStart(estMs){
   simProgressStop();
