@@ -142,6 +142,54 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
   width:34px;height:34px;border-radius:50%;background:var(--void);border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:13px}
 
+/* ================= visionneuse au pixel près (11/12/2026) ================= */
+.vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;flex:none}
+.vseg{display:inline-flex;border:1px solid var(--line-soft);border-radius:5px;overflow:hidden;background:var(--panel)}
+.vseg button{border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.02em;
+  padding:7px 11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vseg button+button{border-left:1px solid var(--line-soft)}
+.vseg button:hover{color:var(--paper)}
+.vseg button[aria-pressed="true"]{background:var(--photon);color:#fff}
+.vtools button{width:36px;padding:6px 0}
+.vtools svg{width:17px;height:17px}
+.vpaneltog{margin-left:auto;border:1px solid var(--line-soft);background:var(--panel);color:var(--muted);border-radius:5px;
+  font-family:var(--mono);font-size:12px;padding:7px 11px;cursor:pointer}
+.vpaneltog:hover{color:var(--photon);border-color:var(--photon)}
+.resgrid.nopanel{grid-template-columns:1fr}
+.resgrid.nopanel > div:last-child{display:none}
+#viewerBox{background:#E4E1DA}
+.comparewrap{cursor:grab}
+.comparewrap.drag{cursor:grabbing}
+.comparewrap[data-tool="inspect"],.comparewrap[data-tool="profile"],.comparewrap[data-tool="roi"],.comparewrap[data-tool="measure"],.comparewrap.picking{cursor:crosshair}
+.comparewrap.onsplit{cursor:ew-resize}
+#vCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vzoomctl{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;gap:4px}
+.vzoomctl button{min-width:34px;height:30px;border:1px solid var(--line-soft);border-radius:5px;background:rgba(255,255,255,.92);
+  color:var(--paper);font-family:var(--mono);font-size:12px;padding:0 9px;cursor:pointer}
+.vzoomctl button:hover{border-color:var(--photon);color:var(--photon)}
+.vread{display:flex;align-items:center;gap:16px;flex:none;margin-top:8px;padding:7px 12px;background:var(--panel);
+  border:1px solid var(--line-soft);border-radius:6px;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow-x:auto}
+.vread > *{flex:none}
+.vread b{font-weight:500;color:var(--paper)}
+.vread .vsp{flex:1}
+.vscale{display:flex;align-items:center;gap:7px}
+.vscale i{display:block;height:6px;border:1.5px solid var(--paper);border-top:0}
+.vout h3{display:flex;align-items:center;gap:8px}
+.vout .dot{background:var(--photon)}
+.vempty{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
+.vtbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.vtbl td{padding:7px 0;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.vtbl td+td{text-align:right;font-family:var(--mono);font-size:12px;color:var(--paper);padding-left:8px}
+.vtbl tr:last-child td{border-bottom:0}
+.vtbl .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.vsub{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 8px}
+.vchart{width:100%;height:150px;display:block}
+.vnote{font-size:12px;color:var(--muted-2);margin:8px 0 0;line-height:1.45}
+.comparewrap:focus-visible{box-shadow:inset 0 0 0 2px var(--photon)}
+#viewerBox .viewer-tools button{background:rgba(255,255,255,.92);color:var(--paper);border-color:var(--line-soft);width:30px;height:30px}
+#viewerBox .viewer-tools button:hover{color:var(--photon);border-color:var(--photon)}
+@media(max-width:1100px){ #viewerBox{height:min(78vh,92vw)} .vpaneltog{display:none} }
+
 /* ================= bandes spectrales ================= */
 .bandsrow{margin-top:14px;flex:none}
 .bandsrow h3{font-family:var(--display);font-weight:600;font-size:12.5px;margin:0 0 8px;letter-spacing:0}
@@ -363,8 +411,7 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 @media(max-width:1100px){
   .resgrid{grid-template-columns:1fr;flex:none}
   .resgrid > div{overflow:visible;min-height:auto}
-  #viewerBox{flex:none;height:auto;min-height:0}
-  .comparewrap{width:min(100%, 78vh);height:auto;aspect-ratio:1/1;margin:0 auto}
+  #viewerBox{flex:none;min-height:0}
   #detailView, #detailView .tabpanel{flex:none;min-height:auto}
   .wrap{flex:none}
 }
@@ -679,25 +726,50 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
       <div class="tabpanel current" data-tab="image">
         <div class="resgrid">
           <div>
+            <!-- 11/12/2026 : visionneuse au pixel près. Modes de comparaison, outils de lecture (pixel, profil,
+                 zone d'intérêt, mesure), zoom jusqu'à 64:1 sans lissage, valeurs DN sous le pointeur. -->
+            <div class="vbar">
+              <div class="vseg" role="group" id="vModes">
+                <button type="button" data-mode="split" aria-pressed="true" data-i18n="res.v.mode.split">Curseur</button>
+                <button type="button" data-mode="side" aria-pressed="false" data-i18n="res.v.mode.side">Côte à côte</button>
+                <button type="button" data-mode="sim" aria-pressed="false" data-i18n="res.v.mode.sim">Simulée seule</button>
+              </div>
+              <div class="vseg vtools" role="toolbar" id="vTools">
+                <button type="button" data-tool="pan" aria-pressed="true" data-i18n-title="res.v.tool.pan" title="Déplacer (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg></button>
+                <button type="button" data-tool="inspect" aria-pressed="false" data-i18n-title="res.v.tool.inspect" title="Lire un pixel (I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l12 6-5 1.5L10 17z"/></svg></button>
+                <button type="button" data-tool="profile" aria-pressed="false" data-i18n-title="res.v.tool.profile" title="Profil (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 4-7 5 5"/></svg></button>
+                <button type="button" data-tool="roi" aria-pressed="false" data-i18n-title="res.v.tool.roi" title="Zone d'intérêt (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"><rect x="4" y="5" width="16" height="14"/></svg></button>
+                <button type="button" data-tool="measure" aria-pressed="false" data-i18n-title="res.v.tool.measure" title="Mesure (D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L16 4l4 4L8 20z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/></svg></button>
+              </div>
+              <button type="button" class="vpaneltog" id="vPanelTog" data-i18n-title="res.v.panel.key" title="Raccourci : F"><span id="vPanelTogTxt" data-i18n="res.v.panel.hide">Masquer les réglages</span></button>
+            </div>
             <div class="viewerbox" id="viewerBox">
-              <span class="cornerlabel src" data-i18n="res.img.source">Image source</span>
-              <span class="cornerlabel sim" data-i18n="res.img.sim">Image simulée</span>
+              <span class="cornerlabel src" id="vLabSrc" data-i18n="res.img.source">Image source</span>
+              <span class="cornerlabel sim" id="vLabSim" data-i18n="res.img.sim">Image simulée</span>
               <div class="viewer-tools">
                 <button type="button" title="Plein écran" data-i18n-title="res.fullscreen" id="fullscreenBtn">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg>
                 </button>
               </div>
-              <span class="scalebar" id="scalebar" style="visibility:hidden"><span class="sbar" id="scalebarBar"></span><span class="slab" id="scalebarLab"></span></span>
-
-              <div class="comparewrap" id="compareWrap">
-                <img class="compareimg left" id="imgSrc" alt="Image source" data-i18n-alt="res.img.source">
-                <img class="compareimg right" id="imgSim" alt="Image simulée" data-i18n-alt="res.img.sim">
-                <div class="comparehandle" id="compareHandle"><span class="grip">‹›</span></div>
+              <div class="vzoomctl">
+                <button type="button" id="vFit" data-i18n="res.v.fit">Ajuster</button>
+                <button type="button" id="v11">1:1</button>
+                <button type="button" id="vOut" aria-label="−">−</button>
+                <button type="button" id="vIn" aria-label="+">+</button>
+              </div>
+              <div class="comparewrap" id="compareWrap" tabindex="0">
+                <canvas id="vCanvas"></canvas>
+                <!-- images servant de source au dessin (mises à jour par les réglages d'affichage), jamais affichées -->
+                <img id="imgSrc" alt="" hidden>
+                <img id="imgSim" alt="" hidden>
               </div>
             </div>
-
-            <div class="viewercaption">
-              <span class="viewerhint" data-i18n="res.hint">Glissez sur l'image pour comparer</span>
+            <div class="vread" id="vRead">
+              <span id="vPos" data-i18n="res.v.hover">Survolez l'image pour lire les valeurs</span>
+              <span id="vVal"></span>
+              <span class="vsp"></span>
+              <span id="vZoom"></span>
+              <span class="vscale"><i id="vSbar"></i><span id="vSlab"></span></span>
             </div>
 
             <div class="bandsrow">
@@ -754,6 +826,10 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
               <button type="button" class="reportbtn" id="btnReport" disabled>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
                 <span data-i18n="res.report.btn">Signaler un problème</span></button>
+            </div>
+            <div class="rpanel vout">
+              <h3><span class="dot"></span><span data-i18n="res.v.panel.measures">Mesures</span></h3>
+              <div id="vOutBody"><p class="vempty" data-i18n="res.v.empty">Choisissez un outil au-dessus de l'image : un clic lit un pixel, une ligne trace un profil ou une mesure, un rectangle donne les statistiques d'une zone.</p></div>
             </div>
           </div>
         </div>
@@ -2072,68 +2148,354 @@ async function deleteResult(r){
     tabsHost.appendChild(b);
   });
 
-  // ===================== Comparateur glissant (source à gauche, simulée à
-  // droite — même orientation que le simulateur public) =====================
-  var handle = document.getElementById("compareHandle");
+  // ===================== Visionneuse au pixel près (11/12/2026) =====================
+  // Remplace l'ancien comparateur à deux <img> en « cover ». L'image est dessinée dans un canvas, sans aucun
+  // lissage, à n'importe quel zoom (jusqu'à 64 pixels d'écran par pixel d'image). Les deux <img> #imgSrc et
+  // #imgSim restent la sortie des réglages d'affichage (updateDisplay, plus bas) : la visionneuse les redessine
+  // dès qu'elles changent. Les coordonnées sont celles de l'image simulée (pixel 0,0 en haut à gauche) ;
+  // l'image source est posée sur la même emprise au sol.
+  //   - modes : curseur (source à gauche, simulée à droite), côte à côte (vues liées), simulée seule ;
+  //   - outils : déplacer, lire un pixel, profil, zone d'intérêt, mesure ;
+  //   - valeurs sous le pointeur : DN de l'électronique (PNG 16 bits dn.rgb_path), sinon niveau affiché 0-255.
   var wrap = document.getElementById("compareWrap");
-  var imgSrcRight = document.getElementById("imgSrc"); // couche de base, jamais clippée
-  var imgSimClip = document.getElementById("imgSim");  // couche recouvrante, clip piloté par le curseur
-  var dragging = false;
+  var imgSim = document.getElementById("imgSim");
+  var imgSrcView = document.getElementById("imgSrc");
+  var vCan = document.getElementById("vCanvas"), vCtx = vCan.getContext("2d");
+  var V = { mode: "split", tool: "pan", z: 1, cx: 0, cy: 0, fit: true, split: 0.5, dpr: 1, W: 0, H: 0,
+            mark: null,     // { kind: "pt" | "line" | "rect", tool, a:{x,y}, b:{x,y} } en pixels image
+            hover: null };
+  var V_COL = { R: "#C8433A", G: "#2E8B57", B: "#2F62C9" };
+  var V_BANDS = [["R", "Rouge"], ["G", "Vert"], ["B", "Bleu"]];
+  function vImgW(){ return imgSim.naturalWidth || simImgObj.naturalWidth || 0; }
+  function vImgH(){ return imgSim.naturalHeight || simImgObj.naturalHeight || 0; }
+  function vPanes(){
+    if(V.mode === "side"){ var w = (V.W - 2) / 2; return [{ x: 0, w: w, img: "src" }, { x: w + 2, w: w, img: "sim" }]; }
+    return [{ x: 0, w: V.W, img: V.mode === "sim" ? "sim" : "split" }];
+  }
+  function vFitZoom(){
+    var p = vPanes()[0], nw = vImgW(), nh = vImgH();
+    if(!nw || !nh || !p.w || !V.H) return 1;
+    return Math.min(p.w / nw, V.H / nh);
+  }
+  function vSetFit(){ V.fit = true; V.z = vFitZoom(); V.cx = vImgW() / 2; V.cy = vImgH() / 2; vDraw(); }
+  function vClampZoom(z){ var f = vFitZoom(); return Math.max(Math.min(f, 1) * 0.5, Math.min(64 / V.dpr, z)); }
+  function vZoomAt(f, sx, sy){
+    var pane = vPaneAt(sx), pcx = pane ? pane.x + pane.w / 2 : V.W / 2;
+    var ix = V.cx + (sx - pcx) / V.z, iy = V.cy + (sy - V.H / 2) / V.z;
+    V.z = vClampZoom(V.z * f); V.fit = false;
+    V.cx = ix - (sx - pcx) / V.z; V.cy = iy - (sy - V.H / 2) / V.z;
+    vDraw();
+  }
+  function vPaneAt(sx){ var ps = vPanes(); for(var i = 0; i < ps.length; i++){ if(sx >= ps[i].x && sx <= ps[i].x + ps[i].w) return ps[i]; } return ps[0]; }
+  function vToImg(sx, sy){
+    var p = vPaneAt(sx);
+    return { x: V.cx + (sx - (p.x + p.w / 2)) / V.z, y: V.cy + (sy - V.H / 2) / V.z };
+  }
+  function vResize(){
+    var r = wrap.getBoundingClientRect();
+    V.dpr = window.devicePixelRatio || 1; V.W = r.width; V.H = r.height;
+    vCan.width = Math.max(1, Math.round(r.width * V.dpr)); vCan.height = Math.max(1, Math.round(r.height * V.dpr));
+    if(V.fit) vSetFit(); else vDraw();
+  }
+  var vRaf = 0;
+  function vDraw(){ if(!vRaf) vRaf = requestAnimationFrame(vPaint); }
+  function vPaint(){
+    vRaf = 0;
+    var c = vCtx, nw = vImgW(), nh = vImgH();
+    c.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
+    c.clearRect(0, 0, V.W, V.H);
+    c.imageSmoothingEnabled = false;
+    if(!nw || !nh) return;
+    vPanes().forEach(function(p){
+      c.save();
+      c.beginPath(); c.rect(p.x, 0, p.w, V.H); c.clip();
+      var ox = p.x + p.w / 2 - V.cx * V.z, oy = V.H / 2 - V.cy * V.z;
+      function put(img){ if(img && img.naturalWidth) c.drawImage(img, ox, oy, nw * V.z, nh * V.z); }
+      if(p.img === "split"){
+        put(imgSrcView);
+        var sxs = p.x + V.split * p.w;
+        c.save(); c.beginPath(); c.rect(sxs, 0, p.x + p.w - sxs, V.H); c.clip(); put(imgSim); c.restore();
+      } else put(p.img === "src" ? imgSrcView : imgSim);
+      // grille des pixels au-delà de 8 pixels d'écran par pixel d'image
+      if(V.z * V.dpr >= 8){
+        c.strokeStyle = "rgba(20,33,61,.22)"; c.lineWidth = 1 / V.dpr; c.beginPath();
+        var x0 = Math.max(0, Math.floor((p.x - ox) / V.z)), x1 = Math.min(nw, Math.ceil((p.x + p.w - ox) / V.z));
+        var y0 = Math.max(0, Math.floor(-oy / V.z)), y1 = Math.min(nh, Math.ceil((V.H - oy) / V.z));
+        for(var gx = x0; gx <= x1; gx++){ var X = Math.round((ox + gx * V.z) * V.dpr) / V.dpr; c.moveTo(X, oy + y0 * V.z); c.lineTo(X, oy + y1 * V.z); }
+        for(var gy = y0; gy <= y1; gy++){ var Y = Math.round((oy + gy * V.z) * V.dpr) / V.dpr; c.moveTo(ox + x0 * V.z, Y); c.lineTo(ox + x1 * V.z, Y); }
+        c.stroke();
+      }
+      vPaintMark(c, ox, oy);
+      c.restore();
+    });
+    if(V.mode === "split"){
+      var X = V.split * V.W;
+      c.fillStyle = "#FFFFFF"; c.fillRect(X - 1, 0, 2, V.H);
+      c.beginPath(); c.arc(X, V.H / 2, 15, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
+      c.strokeStyle = "rgba(20,33,61,.35)"; c.lineWidth = 1; c.stroke();
+      c.fillStyle = "#14213D"; c.font = "13px 'IBM Plex Mono', monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("‹ ›", X, V.H / 2 + 1);
+    } else if(V.mode === "side"){ c.fillStyle = "#FFFFFF"; c.fillRect(V.W / 2 - 1, 0, 2, V.H); }
+    vInfo();
+  }
+  function vPaintMark(c, ox, oy){
+    var m = V.mark; if(!m) return;
+    function P(q){ return { x: ox + q.x * V.z, y: oy + q.y * V.z }; }
+    c.lineWidth = 2; c.strokeStyle = "#1D3C8F"; c.fillStyle = "#1D3C8F";
+    if(m.kind === "pt"){
+      var a = P({ x: Math.floor(m.a.x) + .5, y: Math.floor(m.a.y) + .5 }), r = Math.max(7, V.z / 2 + 4);
+      c.strokeStyle = "#FFFFFF"; c.lineWidth = 4; c.strokeRect(a.x - r, a.y - r, 2 * r, 2 * r);
+      c.strokeStyle = "#1D3C8F"; c.lineWidth = 2; c.strokeRect(a.x - r, a.y - r, 2 * r, 2 * r);
+    } else if(m.kind === "line"){
+      var p = P(m.a), q = P(m.b);
+      c.strokeStyle = "#FFFFFF"; c.lineWidth = 4; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+      c.strokeStyle = "#1D3C8F"; c.lineWidth = 2; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+      [p, q].forEach(function(e){ c.beginPath(); c.arc(e.x, e.y, 4, 0, Math.PI * 2); c.fill(); });
+    } else if(m.kind === "rect"){
+      var r0 = vRectOf(m), A = P({ x: r0.x0, y: r0.y0 }), B = P({ x: r0.x1, y: r0.y1 });
+      c.setLineDash([6, 4]);
+      c.strokeStyle = "#FFFFFF"; c.lineWidth = 4; c.strokeRect(A.x, A.y, B.x - A.x, B.y - A.y);
+      c.strokeStyle = "#1D3C8F"; c.lineWidth = 2; c.strokeRect(A.x, A.y, B.x - A.x, B.y - A.y);
+      c.setLineDash([]);
+    }
+  }
+  function vRectOf(m){
+    var nw = vImgW(), nh = vImgH();
+    var x0 = Math.max(0, Math.floor(Math.min(m.a.x, m.b.x))), x1 = Math.min(nw, Math.ceil(Math.max(m.a.x, m.b.x)));
+    var y0 = Math.max(0, Math.floor(Math.min(m.a.y, m.b.y))), y1 = Math.min(nh, Math.ceil(Math.max(m.a.y, m.b.y)));
+    return { x0: x0, x1: Math.max(x1, x0 + 1), y0: y0, y1: Math.max(y1, y0 + 1) };
+  }
 
-  // 06/10/2026 — déplacement fluide du curseur de comparaison :
-  //  - une seule mise à jour par image affichée (requestAnimationFrame),
-  //    quel que soit le nombre de mouvements de souris reçus entre-temps ;
-  //  - la position du cadre est lue une fois au début du geste, pas à
-  //    chaque mouvement ;
-  //  - le pointeur est « capturé » : le geste continue même si la souris
-  //    sort de l'image, et le navigateur ne lance plus de glisser-déposer.
-  var splitPct = 50, splitRaf = 0, dragRect = null;
-  function applySplit(){
-    splitRaf = 0;
-    handle.style.transform = "translateX(" + (splitPct / 100 * wrap.clientWidth) + "px)";
-    imgSimClip.style.clipPath = "inset(0 0 0 " + splitPct + "%)";
+  // ---- Libellés de coin, zoom et échelle graphique ----
+  // L'image simulée couvre toujours 200 m au sol (CORE_FOOTPRINT_M dans eo_adapter.py) : un pixel vaut 200 / largeur m.
+  var RESULT_FOOTPRINT_M = 200;
+  function vMetersPerPx(){ var nw = vImgW(); return nw ? RESULT_FOOTPRINT_M / nw : 0; }
+  function niceScaleMeters(x){
+    var exp = Math.floor(Math.log10(x)), f = x / Math.pow(10, exp);
+    var nf = f < 1.5 ? 1 : (f < 3.5 ? 2 : (f < 7.5 ? 5 : 10));
+    return nf * Math.pow(10, exp);
   }
-  function setSplit(pct){
-    splitPct = Math.max(0, Math.min(100, pct));
-    if(!splitRaf) splitRaf = requestAnimationFrame(applySplit);
+  function vFmt(n, d){ return Number(n).toLocaleString(nysaLocale(), { maximumFractionDigits: d, minimumFractionDigits: d }); }
+  function vInfo(){
+    document.getElementById("vLabSrc").hidden = V.mode === "sim";
+    var zr = V.z * V.dpr;
+    document.getElementById("vZoom").textContent = t("res.v.zoom", { z: zr >= 1 ? vFmt(zr, zr < 10 ? 1 : 0) + ":1" : "1:" + vFmt(1 / zr, 1) });
+    var mpp = vMetersPerPx(), bar = document.getElementById("vSbar"), lab = document.getElementById("vSlab");
+    if(!mpp){ bar.style.width = "0"; lab.textContent = ""; return; }
+    var mPerScreen = mpp / V.z, meters = niceScaleMeters(90 * mPerScreen);
+    bar.style.width = (meters / mPerScreen).toFixed(1) + "px";
+    lab.textContent = meters >= 1000 ? vFmt(meters / 1000, 0) + " km" : (meters < 1 ? vFmt(meters * 100, 0) + " cm" : vFmt(meters, 0) + " m");
   }
-  setSplit(50);
-  // Le cadre change de taille (affichage du détail, plein écran, fenêtre) :
-  // la poignée est replacée, puisqu'elle est positionnée en pixels.
-  if(window.ResizeObserver) new ResizeObserver(function(){ setSplit(splitPct); }).observe(wrap);
-  else window.addEventListener("resize", function(){ setSplit(splitPct); });
 
-  function splitFromEvent(e){
-    var rect = dragRect || wrap.getBoundingClientRect();
-    if(rect.width) setSplit(((e.clientX - rect.left) / rect.width) * 100);
+  // ---- Valeurs des pixels : DN de l'électronique si disponibles, sinon niveau affiché ----
+  var vDn = null, vDnBits = 0, vDisp = null;
+  (async function loadDn(){
+    try{
+      var dn = result && result.diagnostics && result.diagnostics.dn;
+      if(!dn || !dn.rgb_path || typeof DecompressionStream === "undefined") return;
+      if(dn.dn_scale != null && Number(dn.dn_scale) !== 1) return;
+      var url = await signedUrl(dn.rgb_path); if(!url) return;
+      var resp = await fetch(url); if(!resp.ok) return;
+      var dec = await decodePng16(new Uint8Array(await resp.arrayBuffer()));
+      if(dec.ch !== 3) return;
+      var n = dec.w * dec.h, a = new Uint16Array(n * 3);
+      for(var i = 0; i < n * 3; i++) a[i] = (dec.bytes[2 * i] << 8) | dec.bytes[2 * i + 1];
+      vDn = { w: dec.w, h: dec.h, d: a };
+      vDnBits = Number(dn.bits_tdi || dn.bits_adc) || 0;
+      vOut();
+    }catch(e){ console.warn("DN illisibles pour la lecture des pixels :", e); }
+  })();
+  imgSim.addEventListener("load", function(){
+    try{
+      var c = document.createElement("canvas"); c.width = imgSim.naturalWidth; c.height = imgSim.naturalHeight;
+      var cx = c.getContext("2d"); cx.drawImage(imgSim, 0, 0);
+      vDisp = { w: c.width, h: c.height, d: cx.getImageData(0, 0, c.width, c.height).data };
+    }catch(e){ vDisp = null; }
+    if(V.fit) vSetFit(); else vDraw();
+    vOut();
+  });
+  imgSrcView.addEventListener("load", vDraw);
+  function vHasDn(){ return !!vDn && vDn.w === vImgW() && vDn.h === vImgH(); }
+  function vPix(x, y){   // [R, V, B] au pixel (x, y) entier, ou null hors image
+    if(x < 0 || y < 0 || x >= vImgW() || y >= vImgH()) return null;
+    if(vHasDn()){ var k = 3 * (y * vDn.w + x); return [vDn.d[k], vDn.d[k + 1], vDn.d[k + 2]]; }
+    if(vDisp){ var j = 4 * (y * vDisp.w + x); return [vDisp.d[j], vDisp.d[j + 1], vDisp.d[j + 2]]; }
+    return null;
   }
-  // Clic ou glissé n'importe où sur l'image (pas seulement sur la poignée)
-  // déplace le curseur de comparaison — sauf en mode "point blanc" (géré
-  // plus bas), qui a priorité sur ce clic.
+  function vUnit(){ return vHasDn() ? "DN" : "0-255"; }
+  function vShownBands(){ return adj.band === "RGB" ? V_BANDS : V_BANDS.filter(function(b){ return b[0] === adj.band; }); }
+  function vHoverText(ix, iy){
+    var x = Math.floor(ix), y = Math.floor(iy), v = vPix(x, y);
+    var pos = document.getElementById("vPos"), val = document.getElementById("vVal");
+    if(!v){ pos.textContent = t("res.v.hover"); val.textContent = ""; return; }
+    pos.innerHTML = "x <b>" + x + "</b>  y <b>" + y + "</b>";
+    val.innerHTML = vShownBands().map(function(b){
+      var i = { R: 0, G: 1, B: 2 }[b[0]];
+      return "<span style='color:" + V_COL[b[0]] + "'>" + tBand(b[1]).slice(0, 1) + "</span> <b>" + v[i] + "</b>";
+    }).join("  ") + "  <span>" + vUnit() + "</span>";
+  }
+
+  // ---- Panneau « Mesures » ----
+  function vEsc(s){ var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
+  function vSw(k){ return "<span class='sw' style='background:" + V_COL[k] + "'></span>"; }
+  function vOut(){
+    var box = document.getElementById("vOutBody"), m = V.mark;
+    if(!m){ box.innerHTML = "<p class='vempty'>" + vEsc(t("res.v.empty")) + "</p>"; return; }
+    var unitNote = vHasDn() ? "" : "<p class='vnote'>" + vEsc(t("res.v.nodn")) + "</p>";
+    var mpp = vMetersPerPx(), bands = vShownBands();
+    if(m.kind === "pt"){
+      var x = Math.floor(m.a.x), y = Math.floor(m.a.y), v = vPix(x, y);
+      if(!v){ box.innerHTML = "<p class='vempty'>" + vEsc(t("res.v.outside")) + "</p>"; return; }
+      var rows = bands.map(function(b){ var i = { R: 0, G: 1, B: 2 }[b[0]]; return "<tr><td>" + vSw(b[0]) + vEsc(tBand(b[1])) + "</td><td>" + v[i] + " " + vUnit() + "</td></tr>"; }).join("");
+      if(vHasDn() && vDnBits){ rows += "<tr><td>" + vEsc(t("res.v.fill")) + "</td><td>" + bands.map(function(b){ var i = { R: 0, G: 1, B: 2 }[b[0]]; return vFmt(100 * v[i] / (Math.pow(2, vDnBits) - 1), 1) + " %"; }).join(" · ") + "</td></tr>"; }
+      box.innerHTML = "<p class='vsub'>" + vEsc(t("res.v.pixel", { x: x, y: y })) + "</p><table class='vtbl'>" + rows +
+        "<tr><td>" + vEsc(t("res.v.ground")) + "</td><td>" + vFmt(x * mpp, 1) + " m, " + vFmt(y * mpp, 1) + " m</td></tr></table>" + unitNote;
+      return;
+    }
+    if(m.kind === "line"){
+      var dx = m.b.x - m.a.x, dy = m.b.y - m.a.y, L = Math.sqrt(dx * dx + dy * dy);
+      if(m.tool === "measure"){
+        box.innerHTML = "<table class='vtbl'><tr><td>" + vEsc(t("res.v.length")) + "</td><td>" + vFmt(L, 1) + " px</td></tr>" +
+          "<tr><td>" + vEsc(t("res.v.ground_len")) + "</td><td>" + vFmt(L * mpp, 2) + " m</td></tr>" +
+          "<tr><td>" + vEsc(t("res.v.angle")) + "</td><td>" + vFmt((Math.atan2(-dy, dx) * 180 / Math.PI) || 0, 1).replace(/^-(0[,.]0)$/, "$1") + "°</td></tr></table>";
+        return;
+      }
+      // profil : un échantillon par pixel traversé, au plus proche voisin
+      var N = Math.max(2, Math.round(L) + 1), series = { R: [], G: [], B: [] }, lo = Infinity, hi = -Infinity;
+      for(var k = 0; k < N; k++){
+        var px = Math.floor(m.a.x + dx * k / (N - 1)), py = Math.floor(m.a.y + dy * k / (N - 1)), pv = vPix(px, py);
+        bands.forEach(function(b){ var i = { R: 0, G: 1, B: 2 }[b[0]], val = pv ? pv[i] : null; series[b[0]].push(val); if(val != null){ lo = Math.min(lo, val); hi = Math.max(hi, val); } });
+      }
+      if(!isFinite(lo)){ box.innerHTML = "<p class='vempty'>" + vEsc(t("res.v.outside")) + "</p>"; return; }
+      if(hi === lo){ hi = lo + 1; }
+      var Wc = 290, Hc = 150, l = 44, r = 8, tp = 8, bt = 24;
+      var X = function(k){ return l + (Wc - l - r) * k / (N - 1); }, Y = function(v){ return tp + (Hc - tp - bt) * (1 - (v - lo) / (hi - lo)); };
+      var svg = "<svg class='vchart' viewBox='0 0 " + Wc + " " + Hc + "' role='img' aria-label='" + vEsc(t("res.v.profile", { n: N })) + "'>";
+      [lo, (lo + hi) / 2, hi].forEach(function(v){ svg += "<line x1='" + l + "' x2='" + (Wc - r) + "' y1='" + Y(v).toFixed(1) + "' y2='" + Y(v).toFixed(1) + "' stroke='var(--line-soft)'/>" +
+        "<text x='" + (l - 6) + "' y='" + (Y(v) + 4).toFixed(1) + "' text-anchor='end' font-size='10' font-family='IBM Plex Mono, monospace' fill='var(--muted)'>" + Math.round(v) + "</text>"; });
+      svg += "<text x='" + l + "' y='" + (Hc - 6) + "' font-size='10' font-family='IBM Plex Mono, monospace' fill='var(--muted)'>0</text>" +
+        "<text x='" + (Wc - r) + "' y='" + (Hc - 6) + "' text-anchor='end' font-size='10' font-family='IBM Plex Mono, monospace' fill='var(--muted)'>" + vFmt(L * mpp, 1) + " m</text>";
+      bands.forEach(function(b){
+        var d = "", s = series[b[0]];
+        for(var k2 = 0; k2 < N; k2++){ if(s[k2] == null) continue; d += (d ? "L" : "M") + X(k2).toFixed(1) + " " + Y(s[k2]).toFixed(1); }
+        svg += "<path d='" + d + "' fill='none' stroke='" + V_COL[b[0]] + "' stroke-width='1.5'/>";
+      });
+      svg += "</svg>";
+      box.innerHTML = "<p class='vsub'>" + vEsc(t("res.v.profile", { n: N })) + " · " + vUnit() + "</p>" + svg + unitNote;
+      return;
+    }
+    if(m.kind === "rect"){
+      var R = vRectOf(m), w = R.x1 - R.x0, h = R.y1 - R.y0, n = w * h;
+      var st = bands.map(function(b){
+        var i = { R: 0, G: 1, B: 2 }[b[0]], s = 0, s2 = 0;
+        for(var yy = R.y0; yy < R.y1; yy++) for(var xx = R.x0; xx < R.x1; xx++){ var pv2 = vPix(xx, yy), vv = pv2 ? pv2[i] : 0; s += vv; s2 += vv * vv; }
+        var mean = s / n, sd = Math.sqrt(Math.max(0, s2 / n - mean * mean));
+        return { b: b, mean: mean, sd: sd, snr: sd > 0 ? mean / sd : null };
+      });
+      var rows2 = "<tr><td></td><td>" + vEsc(t("res.v.mean")) + "</td><td>" + vEsc(t("res.v.std")) + "</td><td>SNR</td></tr>" + st.map(function(o){
+        return "<tr><td>" + vSw(o.b[0]) + vEsc(tBand(o.b[1])) + "</td><td>" + vFmt(o.mean, 1) + "</td><td>" + vFmt(o.sd, 1) + "</td><td>" + (o.snr == null ? "-" : vFmt(o.snr, 1)) + "</td></tr>";
+      }).join("");
+      box.innerHTML = "<p class='vsub'>" + vEsc(t("res.v.roi", { w: w, h: h })) + " · " + vFmt(w * mpp, 1) + " × " + vFmt(h * mpp, 1) + " m · " + vUnit() + "</p>" +
+        "<table class='vtbl vroi'>" + rows2 + "</table><p class='vnote'>" + vEsc(t("res.v.roi_note")) + "</p>" + unitNote;
+    }
+  }
+
+  // ---- Souris, doigt, molette ----
+  var vDrag = null;
+  function vLocal(e){ var r = wrap.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function vNearSplit(s){ return V.mode === "split" && Math.abs(s.x - V.split * V.W) < 10; }
   wrap.addEventListener("pointerdown", function(e){
-    if(pickingWhite) return;
-    if(e.pointerType === "mouse" && e.button !== 0) return;
-    dragging = true;
-    dragRect = wrap.getBoundingClientRect();
+    if(e.pointerType === "mouse" && e.button !== 0 && e.button !== 1) return;
+    var s = vLocal(e), q = vToImg(s.x, s.y);
     try { wrap.setPointerCapture(e.pointerId); } catch(err){ /* sans gravité */ }
-    splitFromEvent(e);
-    e.preventDefault();
+    e.preventDefault(); wrap.focus({ preventScroll: true });
+    if(pickingWhite){ vDrag = null; return; }   // le clic est traité plus bas (point blanc)
+    if(vNearSplit(s)){ vDrag = { kind: "split" }; return; }
+    if(V.tool === "pan" || e.button === 1){ vDrag = { kind: "pan", s: s, cx: V.cx, cy: V.cy }; wrap.classList.add("drag"); return; }
+    if(V.tool === "inspect"){ V.mark = { kind: "pt", a: q }; vDraw(); vOut(); return; }
+    vDrag = { kind: "shape" };
+    V.mark = { kind: V.tool === "roi" ? "rect" : "line", tool: V.tool, a: q, b: q };
+    vDraw();
   });
   wrap.addEventListener("pointermove", function(e){
-    if(dragging) splitFromEvent(e);
+    var s = vLocal(e), q = vToImg(s.x, s.y);
+    vHoverText(q.x, q.y);
+    wrap.classList.toggle("onsplit", !vDrag && vNearSplit(s));
+    if(!vDrag) return;
+    if(vDrag.kind === "split"){ V.split = Math.max(0, Math.min(1, s.x / V.W)); vDraw(); }
+    else if(vDrag.kind === "pan"){ V.fit = false; V.cx = vDrag.cx - (s.x - vDrag.s.x) / V.z; V.cy = vDrag.cy - (s.y - vDrag.s.y) / V.z; vDraw(); }
+    else if(vDrag.kind === "shape" && V.mark){ V.mark.b = q; vDraw(); if(V.mark.kind !== "rect" || V.mark.tool === "measure") vOut(); }
   });
   ["pointerup", "pointercancel"].forEach(function(evName){
     wrap.addEventListener(evName, function(e){
-      dragging = false; dragRect = null;
+      if(vDrag && vDrag.kind === "shape" && V.mark){
+        var dx = V.mark.b.x - V.mark.a.x, dy = V.mark.b.y - V.mark.a.y;
+        if(dx * dx + dy * dy < 1) V.mark = null;   // simple clic : rien à mesurer
+        vDraw(); vOut();
+      }
+      vDrag = null; wrap.classList.remove("drag");
       try { if(wrap.hasPointerCapture(e.pointerId)) wrap.releasePointerCapture(e.pointerId); } catch(err){ /* sans gravité */ }
     });
   });
-  // Au clavier : flèches gauche et droite, comme sur la démo.
-  wrap.tabIndex = 0;
-  wrap.addEventListener("keydown", function(e){
-    if(e.key === "ArrowLeft"){ setSplit(splitPct - 2); e.preventDefault(); }
-    if(e.key === "ArrowRight"){ setSplit(splitPct + 2); e.preventDefault(); }
+  wrap.addEventListener("pointerleave", function(){ if(!vDrag) vHoverText(-1, -1); });
+  wrap.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var s = vLocal(e);
+    vZoomAt(Math.pow(1.0018, -e.deltaY * (e.deltaMode === 1 ? 30 : 1)), s.x, s.y);
+  }, { passive: false });
+  wrap.addEventListener("dblclick", function(e){ if(V.tool === "pan"){ var s = vLocal(e); vZoomAt(2, s.x, s.y); } });
+
+  function vStep(dir){
+    // paliers ronds : 1:4, 1:2, 1:1, 2:1, 4:1... (en pixels d'écran par pixel d'image)
+    var cur = V.z * V.dpr, lv = Math.log2(cur), next = dir > 0 ? Math.floor(lv + 1e-6) + 1 : Math.ceil(lv - 1e-6) - 1;
+    vZoomAt(Math.pow(2, next) / cur, V.W / 2, V.H / 2);
+  }
+  document.getElementById("vFit").addEventListener("click", vSetFit);
+  document.getElementById("v11").addEventListener("click", function(){ vZoomAt((1 / V.dpr) / V.z, V.W / 2, V.H / 2); });
+  document.getElementById("vIn").addEventListener("click", function(){ vStep(1); });
+  document.getElementById("vOut").addEventListener("click", function(){ vStep(-1); });
+
+  // ---- Modes, outils, panneau ----
+  function vSetMode(m){
+    V.mode = m;
+    document.querySelectorAll("#vModes button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"); });
+    if(V.fit) vSetFit(); else { V.z = vClampZoom(V.z); vDraw(); }
+  }
+  function vSetTool(tl){
+    V.tool = tl; wrap.dataset.tool = tl;
+    document.querySelectorAll("#vTools button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.tool === tl ? "true" : "false"); });
+  }
+  document.querySelectorAll("#vModes button").forEach(function(b){ b.addEventListener("click", function(){ vSetMode(b.dataset.mode); }); });
+  document.querySelectorAll("#vTools button").forEach(function(b){ b.addEventListener("click", function(){ vSetTool(b.dataset.tool); }); });
+  vSetTool("pan");
+  function vTogglePanel(){
+    var g = document.querySelector(".resgrid"), off = g.classList.toggle("nopanel");
+    var lab = document.getElementById("vPanelTogTxt");
+    lab.setAttribute("data-i18n", off ? "res.v.panel.show" : "res.v.panel.hide");
+    lab.textContent = t(off ? "res.v.panel.show" : "res.v.panel.hide");
+  }
+  document.getElementById("vPanelTog").addEventListener("click", vTogglePanel);
+  document.addEventListener("keydown", function(e){
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    var img = document.querySelector(".tabpanel.current[data-tab='image']");
+    if(!img) return;
+    var k = e.key.toLowerCase();
+    var tools = { h: "pan", i: "inspect", p: "profile", r: "roi", d: "measure" };
+    if(tools[k]){ vSetTool(tools[k]); e.preventDefault(); }
+    else if(k === "f"){ vTogglePanel(); e.preventDefault(); }
+    else if(k === "0"){ vSetFit(); e.preventDefault(); }
+    else if(k === "1"){ vZoomAt((1 / V.dpr) / V.z, V.W / 2, V.H / 2); e.preventDefault(); }
+    else if(k === "+" || k === "="){ vStep(1); e.preventDefault(); }
+    else if(k === "-"){ vStep(-1); e.preventDefault(); }
+    else if(k === "escape" && V.mark){ V.mark = null; vDraw(); vOut(); }
+    else if(e.target === wrap && V.mode === "split" && (k === "arrowleft" || k === "arrowright")){
+      V.split = Math.max(0, Math.min(1, V.split + (k === "arrowleft" ? -0.02 : 0.02))); vDraw(); e.preventDefault();
+    }
   });
+  if(window.ResizeObserver) new ResizeObserver(vResize).observe(wrap);
+  else window.addEventListener("resize", vResize);
+  vResize();
 
   // ===================== Contrôles d'affichage (panneau "Affichage") =====================
   var imgSim = document.getElementById("imgSim");
@@ -2485,15 +2847,16 @@ async function deleteResult(r){
   var pickingWhite = false;
   document.getElementById("whitePointBtn").addEventListener("click", function(){
     pickingWhite = true;
-    wrap.style.cursor = "crosshair";
+    wrap.classList.add("picking");
   });
+  // 11/12/2026 : le point se lit dans la visionneuse (coordonnées de l'image, quel que soit le zoom).
   wrap.addEventListener("click", function(e){
     if(!pickingWhite) return;
     pickingWhite = false;
-    wrap.style.cursor = "";
-    var rect = wrap.getBoundingClientRect();
-    var relX = (e.clientX - rect.left) / rect.width;
-    var relY = (e.clientY - rect.top) / rect.height;
+    wrap.classList.remove("picking");
+    var s = vLocal(e), q = vToImg(s.x, s.y), nw = vImgW(), nh = vImgH();
+    if(!nw || q.x < 0 || q.y < 0 || q.x >= nw || q.y >= nh) return;
+    var relX = Math.floor(q.x) / nw, relY = Math.floor(q.y) / nh;
     adj.whitePointSim = samplePixel(baseImg(), relX, relY);
     adj.whitePointXY = { x: relX, y: relY };
     updateDisplay();
@@ -2860,41 +3223,9 @@ async function deleteResult(r){
 
   imagesReady.then(function(){ syncSatControl(); updateDisplay(); });
 
-  // ===================== Échelle graphique (05/10/2026) =====================
-  // L'image simulée couvre toujours la même emprise au sol : 200 m de large
-  // (CORE_FOOTPRINT_M dans eo_adapter.py). Elle est affichée en « cover » :
-  // agrandie jusqu'à remplir le cadre, quitte à dépasser sur un côté. Le
-  // nombre de mètres par pixel d'écran dépend donc de la taille du cadre, et
-  // l'échelle est recalculée à chaque changement de taille (fenêtre, plein
-  // écran). Tant que les dimensions de l'image sont inconnues, l'échelle
-  // reste masquée plutôt que d'afficher une valeur fausse.
-  var RESULT_FOOTPRINT_M = 200;
-  function niceScaleMeters(x){
-    var exp = Math.floor(Math.log10(x));
-    var f = x / Math.pow(10, exp);
-    var nf = f < 1.5 ? 1 : (f < 3.5 ? 2 : (f < 7.5 ? 5 : 10));
-    return nf * Math.pow(10, exp);
-  }
-  function updateScaleBar(){
-    var box = document.getElementById("scalebar");
-    var bar = document.getElementById("scalebarBar"), lab = document.getElementById("scalebarLab");
-    var nw = simImgObj.naturalWidth || imgSim.naturalWidth, nh = simImgObj.naturalHeight || imgSim.naturalHeight;
-    var bw = wrap.clientWidth, bh = wrap.clientHeight;
-    if(!nw || !nh || !bw || !bh){ box.style.visibility = "hidden"; return; }
-    var scale = Math.max(bw / nw, bh / nh);              // object-fit: cover
-    var mPerPx = RESULT_FOOTPRINT_M / (nw * scale);      // mètres au sol par pixel d'écran
-    var meters = niceScaleMeters(bw * mPerPx * 0.2);     // valeur ronde, environ 1/5 de la largeur visible
-    var px = (meters / mPerPx).toFixed(1) + "px";
-    bar.style.width = px; lab.style.width = px;
-    lab.textContent = meters >= 1000 ? (meters / 1000) + " km" : meters + " m";
-    box.style.visibility = "visible";
-  }
-  imagesReady.then(updateScaleBar);
-  if(window.ResizeObserver) new ResizeObserver(updateScaleBar).observe(wrap);
-  else window.addEventListener("resize", updateScaleBar);
+  // 11/12/2026 : l'échelle graphique est dessinée par la visionneuse (vInfo), sous l'image.
 
-  // 06/10/2026 — les boutons de zoom « Ajusté / ×2 / ×4 » sont retirés de
-  // cette page. Le plein écran reste disponible.
+  // Plein écran de la visionneuse (11/12/2026 : le zoom est revenu, dans la visionneuse).
   document.getElementById("fullscreenBtn").addEventListener("click", function(){
     if(document.fullscreenElement) document.exitFullscreen();
     else document.getElementById("viewerBox").requestFullscreen();
