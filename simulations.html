@@ -250,7 +250,7 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 @media (prefers-reduced-motion:reduce){
   .pfill.running{animation:none;width:100% !important;opacity:.45}
 }
-.ppct{font-family:var(--mono);font-size:12px;color:var(--pixel);flex:none;width:36px;text-align:right}
+.ppct{font-family:var(--mono);font-size:12px;color:var(--pixel);flex:none;width:46px;text-align:right;white-space:nowrap}
 .etarow{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;
   color:var(--muted);margin-bottom:12px}
 .etarow svg{width:13px;height:13px;flex:none;opacity:.8}
@@ -464,6 +464,24 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
 .fmcval{font-family:var(--mono);font-size:15px;color:var(--paper);white-space:nowrap}
 .fmcswept{margin:7px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
 .fmcdetail{margin:4px 0 0;font-size:12px;color:var(--muted-2);font-family:var(--mono)}
+/* 11/12/2026 : chaîne d'acquisition pendant le calcul (écran d'attente) */
+.simchain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 10px;position:relative}
+.simchain::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:1px;background:var(--line)}
+.sstep{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.38;transition:opacity .4s}
+.sstep .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:border-color .4s,color .4s,box-shadow .4s}
+.sstep .ic svg{width:20px;height:20px;display:block}
+.sstep .nm{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;line-height:1.25}
+.sstep.done{opacity:.8}
+.sstep.done .ic{border-color:var(--pixel);color:var(--pixel)}
+.sstep.on{opacity:1}
+.sstep.on .ic{border-color:var(--pixel);color:var(--pixel);animation:sstep-glow 1.8s ease-in-out infinite}
+.sstep.on .nm{color:var(--paper)}
+@keyframes sstep-glow{0%,100%{box-shadow:0 0 0 0 rgba(95,220,208,.28)}50%{box-shadow:0 0 0 6px rgba(95,220,208,0)}}
+@media (prefers-reduced-motion:reduce){.sstep.on .ic{animation:none}}
+.simcap{margin:0 0 12px;min-height:2.9em;font-size:13px;line-height:1.45;color:var(--muted)}
+.simcap b{color:var(--paper);font-weight:500}
+@media(max-width:640px){.sstep .ic{width:32px;height:32px}.sstep .ic svg{width:17px;height:17px}.simchain::before{top:16px}.sstep .nm{display:none}}
 /* administration (07/10/2026) */
 .adminbox{grid-column:1/-1;border:1px dashed var(--line);border-radius:6px;padding:10px 14px;background:rgba(245,172,87,.05)}
 .adminbox.on{border-color:var(--photon);background:rgba(245,172,87,.09)}
@@ -757,6 +775,9 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(21px,2.4vw,27.5px)
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
               <span><span data-i18n="sim.eta">Temps estimé restant :</span> <span id="etaText">-</span></span>
             </div>
+            <!-- 11/12/2026 : les six étapes de la chaîne, qui s'allument au fil du temps estimé (cf. simProgressStart) -->
+            <div class="simchain" id="simChain" aria-hidden="true"></div>
+            <p class="simcap" id="simCap" aria-live="polite"></p>
             <div class="loglist" id="logList"></div>
             <div class="statusactions" id="statusActions"></div>
           </div>
@@ -1828,7 +1849,7 @@ function setStatus(kind, text){
   // toutes les fins de simulation.
   var fill = document.getElementById("pfill");
   if(fill){
-    fill.classList.toggle("running", kind === "running");
+    fill.classList.remove("running");   // 11/12/2026 : la barre se remplit selon le temps estimé (simProgressStart)
     if(kind === "error" || kind === "interrupted"){ fill.style.transition = "none"; fill.style.width = "0%"; }
   }
 }
@@ -1909,14 +1930,13 @@ async function launchSimulation(){
   etaText.textContent = t("sim.eta.running");
   setStatus("running", t("sim.status.running"));
   addLog(t("sim.log.started"));
+  var simChainHost = document.getElementById("simChain"); if(simChainHost) simChainHost.innerHTML = "";
 
   // 16/10/2026 : invité = attente fictive puis résultat pré-calculé (dossier demo/), aucun appel serveur.
   if(guest){ runGuestSimulation(scene); return; }
 
-  // Ping périodique pendant l'attente : le calcul est synchrone côté
-  // serveur (pas de flux de logs en direct), donc sans ça le panneau
-  // paraît figé pendant 1-2 minutes.
-  pingInterval = setInterval(function(){ addLog(t("sim.log.still")); }, 10000);
+  // 11/12/2026 : la chaîne et le temps estimé remplacent le message « toujours en cours » toutes les 10 s.
+  simProgressStart(null);
 
   var conditions = {
     H: Number(document.getElementById("fH").value),
@@ -1940,6 +1960,7 @@ async function launchSimulation(){
   if(freePupil && !(inst.config.pupilFree && Array.isArray(inst.config.pupilFree.shapes) && inst.config.pupilFree.shapes.length)){
     clearInterval(pingInterval);
     simRunning = false;
+    simProgressStop("failed");
     ppct.textContent = t("sim.pct.failed");
     etaText.textContent = "-";
     addLog(t("common.error_msg", { msg: escH(t("sim.err.pupil_free")) }));
@@ -2134,6 +2155,8 @@ async function launchSimulation(){
 
     if(viaAdmin) delete data.dn_b64;       // DN bruts : lourds, inutiles ici (la page Résultats n'en a pas l'usage)
     lastResult = data;
+    var simStarted = simProgressStop("done");
+    if(simStarted && !viaAdmin) simRememberDuration(Date.now() - simStarted);
     pfill.style.transition = "width .4s ease-out";
     pfill.style.width = "100%";
     ppct.textContent = "100 %";
@@ -2153,6 +2176,7 @@ async function launchSimulation(){
   }catch(err){
     clearInterval(pingInterval);
     simRunning = false;
+    simProgressStop(err.name === "AbortError" ? "stopped" : "failed");
     if(err.name === "AbortError"){
       etaText.textContent = "-";
       addLog(t("sim.log.stopped"));
@@ -2166,6 +2190,112 @@ async function launchSimulation(){
   }
 }
 
+// ===================== Écran d'attente : chaîne et temps estimé (11/12/2026) =====================
+// Le calcul est synchrone (main.py) : le serveur ne dit rien avant la fin. L'avancement affiché suit donc
+// le temps ESTIMÉ, pas le calcul réel : la barre et les six étapes avancent avec le temps écoulé, s'arrêtent
+// à 95 % si le calcul dure plus que prévu, et ne passent à 100 % qu'à la vraie réponse du serveur.
+// Durée estimée : médiane des 5 dernières simulations réussies dans ce navigateur, 90 s par défaut.
+var SIM_STEPS = [
+  { id: "scene",       w: .08, icon: "<path d='M3 19l6-8 4 5 3-3 5 6z'/><circle cx='17' cy='6.5' r='2.2'/>" },
+  { id: "atmo",        w: .22, icon: "<path d='M3 8c3-2.5 6 2.5 9 0s6 2.5 9 0M3 13c3-2.5 6 2.5 9 0s6 2.5 9 0M3 18c3-2.5 6 2.5 9 0s6 2.5 9 0'/>" },
+  { id: "optics",      w: .22, icon: "<circle cx='12' cy='12' r='8.5'/><circle cx='12' cy='12' r='3.2'/><path d='M12 3.5v5.3M12 15.2v5.3M3.5 12h5.3M15.2 12h5.3'/>" },
+  { id: "detector",    w: .22, icon: "<rect x='4' y='4' width='16' height='16' rx='1'/><path d='M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16'/>" },
+  { id: "electronics", w: .12, icon: "<path d='M3 16h4V8h4v8h4v-5h3v5h3'/>" },
+  { id: "image",       w: .14, icon: "<rect x='4' y='4' width='16' height='16' rx='1'/><path d='M4 16l5-5 4 4 3-3 4 4'/><rect x='14' y='6.5' width='3' height='3'/>" }
+];
+var SIM_DEFAULT_MS = 90000;
+var simProg = null;                 // { start, est, timer }
+var simPageTitle = document.title;  // titre d'origine, rétabli quand l'onglet revient au premier plan
+function simEstimateMs(){
+  try {
+    var arr = JSON.parse(localStorage.getItem("nysa_sim_durations") || "[]").filter(function(x){ return x > 5000 && x < 15 * 60000; });
+    if(!arr.length) return SIM_DEFAULT_MS;
+    arr.sort(function(a, b){ return a - b; });
+    return arr[Math.floor(arr.length / 2)];
+  } catch(e){ return SIM_DEFAULT_MS; }
+}
+function simRememberDuration(ms){
+  try {
+    var arr = JSON.parse(localStorage.getItem("nysa_sim_durations") || "[]");
+    arr.push(Math.round(ms));
+    localStorage.setItem("nysa_sim_durations", JSON.stringify(arr.slice(-5)));
+  } catch(e){ /* stockage indisponible : on garde la valeur par défaut */ }
+}
+function renderSimChain(active, doneUpTo){
+  var host = document.getElementById("simChain");
+  if(!host) return;
+  if(!host.children.length){
+    host.innerHTML = SIM_STEPS.map(function(st){
+      return "<div class='sstep' data-s='" + st.id + "'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'>" + st.icon + "</svg></span>"+
+             "<span class='nm'>" + escH(t("sim.chain." + st.id)) + "</span></div>";
+    }).join("");
+  }
+  Array.prototype.forEach.call(host.children, function(el, i){
+    el.classList.toggle("done", i <= doneUpTo);
+    el.classList.toggle("on", i === active);
+  });
+  var cap = document.getElementById("simCap");
+  if(cap){
+    if(active >= 0){
+      cap.innerHTML = "<b>" + escH(t("sim.chain." + SIM_STEPS[active].id)) + "</b>" + escH(t("common.colon")) + escH(t("sim.chain.cap." + SIM_STEPS[active].id));
+    } else cap.textContent = "";
+  }
+}
+function simEtaText(remMs){
+  if(remMs > 45000) return t("sim.eta.min", { n: Math.ceil(remMs / 60000) });
+  if(remMs > 6000)  return t("sim.eta.sec", { n: Math.ceil(remMs / 5000) * 5 });
+  return t("sim.eta.soon");
+}
+function simTick(){
+  if(!simProg) return;
+  var el = Date.now() - simProg.start, f = el / simProg.est;
+  // 95 % au temps estimé, puis on s'approche lentement de 99 % sans jamais l'atteindre avant la vraie fin.
+  var p = f < 1 ? .95 * f : .95 + .04 * (1 - Math.exp(-(f - 1)));
+  var pct = Math.floor(p * 100);
+  var pfill = document.getElementById("pfill");
+  pfill.style.transition = "width .25s linear";
+  pfill.style.width = (p * 100).toFixed(1) + "%";
+  document.getElementById("ppct").textContent = pct + " %";
+  document.getElementById("etaText").textContent = simEtaText(simProg.est - el);
+  // étape en cours : cumul des poids, rapporté à 95 % (la dernière étape occupe la fin de l'attente)
+  var x = Math.min(.999, p / .95), acc = 0, k = 0;
+  for(; k < SIM_STEPS.length; k++){ acc += SIM_STEPS[k].w; if(x < acc) break; }
+  k = Math.min(k, SIM_STEPS.length - 1);
+  renderSimChain(k, k - 1);
+  document.title = pct + " % · " + t("sim.status.running") + " · Nysa";
+}
+function simProgressStart(estMs){
+  simProgressStop();
+  simProg = { start: Date.now(), est: estMs || simEstimateMs(), timer: null };
+  simTick();
+  simProg.timer = setInterval(simTick, 250);
+}
+// kind : "done" | "failed" | "stopped"
+function simProgressStop(kind){
+  if(simProg && simProg.timer) clearInterval(simProg.timer);
+  var started = simProg ? simProg.start : null;
+  simProg = null;
+  if(kind === "done"){
+    renderSimChain(-1, SIM_STEPS.length - 1);
+    simTabNotice("✓ " + t("sim.tab.done"));
+  } else if(kind === "failed"){
+    simTabNotice("⚠ " + t("sim.status.failed"));
+  } else if(kind === "stopped"){
+    document.title = simPageTitle;
+  }
+  return started;
+}
+// Le titre de l'onglet annonce la fin ; il reprend son nom d'origine quand on revient sur l'onglet.
+function simTabNotice(txt){
+  document.title = txt + " · Nysa";
+  if(!document.hidden){ setTimeout(function(){ document.title = simPageTitle; }, 6000); return; }
+  document.addEventListener("visibilitychange", function back(){
+    if(document.hidden) return;
+    document.removeEventListener("visibilitychange", back);
+    setTimeout(function(){ document.title = simPageTitle; }, 6000);
+  });
+}
+
 // ===================== Mode invité : simulation fictive (16/10/2026) =====================
 // Les trois résultats possibles ont été calculés d'avance (demo/<scène>/result.json). On fait attendre environ
 // une minute (durée variable de quelques secondes) pour que le parcours reste celui d'une vraie simulation.
@@ -2173,11 +2303,13 @@ var GUEST_SLUGS = { aix: "ville", avion: "avion", port: "port" };
 function runGuestSimulation(scene){
   var pfill = document.getElementById("pfill"), ppct = document.getElementById("ppct"), etaText = document.getElementById("etaText");
   var duration = 55000 + Math.round(Math.random() * 10000);
-  pingInterval = setInterval(function(){ addLog(t("sim.log.still")); }, 10000);
+  // l'attente fictive dure environ une minute : on l'annonce légèrement plus longue, pour que la barre ne stagne pas à 95 %
+  simProgressStart(duration * 1.05);
   abortController = { abort: function(){
     if(!simRunning) return;
     clearTimeout(guestTimer); clearInterval(pingInterval);
     simRunning = false;
+    simProgressStop("stopped");
     etaText.textContent = "-";
     addLog(t("sim.log.stopped"));
     setStatus("interrupted", t("sim.status.stopped"));
@@ -2185,6 +2317,7 @@ function runGuestSimulation(scene){
   guestTimer = setTimeout(function(){
     clearInterval(pingInterval);
     simRunning = false;
+    simProgressStop("done");
     pfill.style.transition = "width .4s ease-out";
     pfill.style.width = "100%";
     ppct.textContent = "100 %";
