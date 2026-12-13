@@ -1042,6 +1042,8 @@ nysaAddLang("it", {
   "Une question, un curseur, une explication. En lecture Découverte ou Expert.": "Una domanda, un cursore, una spiegazione. In lettura Scoperta o Esperto.",
   "Étude personnalisée": "Studio su misura",
   "Sur devis": "Su preventivo",
+  "Les métriques associées": "Le metriche associate",
+  "MTF, PSF, SNR et budget de bruit, par bande et dans toutes les directions": "MTF, PSF, SNR e budget di rumore, per banda e in tutte le direzioni",
   "PAGE 01": "PAGINA 01",
   "PAGE 02": "PAGINA 02",
   "PAGE 03": "PAGINA 03",

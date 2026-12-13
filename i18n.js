@@ -1297,6 +1297,8 @@ var I18N_TEXT = {
   "Une question, un curseur, une explication. En lecture Découverte ou Expert.": "One question, one slider, one explanation. In Discovery or Expert reading.",
   "Étude personnalisée": "Custom study",
   "Sur devis": "On quotation",
+  "Les métriques associées": "Associated metrics",
+  "MTF, PSF, SNR et budget de bruit, par bande et dans toutes les directions": "MTF, PSF, SNR and noise budget, per band and in every direction",
   "PAGE 01": "PAGE 01",
   "PAGE 02": "PAGE 02",
   "PAGE 03": "PAGE 03",

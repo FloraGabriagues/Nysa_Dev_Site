@@ -1042,6 +1042,8 @@ nysaAddLang("de", {
   "Une question, un curseur, une explication. En lecture Découverte ou Expert.": "Eine Frage, ein Regler, eine Erklärung. In der Lesart Entdecken oder Experte.",
   "Étude personnalisée": "Studie nach Maß",
   "Sur devis": "Auf Anfrage",
+  "Les métriques associées": "Die zugehörigen Kennzahlen",
+  "MTF, PSF, SNR et budget de bruit, par bande et dans toutes les directions": "MTF, PSF, SNR und Rauschbudget, pro Band und in allen Richtungen",
   "PAGE 01": "SEITE 01",
   "PAGE 02": "SEITE 02",
   "PAGE 03": "SEITE 03",
