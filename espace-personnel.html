@@ -157,7 +157,8 @@ a{color:inherit}
   margin:0 0 10px;display:flex;align-items:center;gap:10px;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--pixel)}
 
-.bottomrow{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+/* 13/12/2026 : le bloc Documentation est retiré (Hypothèses est dans le menu) : Confidentialité prend toute la largeur */
+.bottomrow{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
 .activity{height:230px;display:flex;flex-direction:column}
 /* 04/10/2026 — la liste défile dans son cadre (avant, les lignes en trop
    étaient coupées). Chaque ligne garde sa hauteur ; les séparateurs sont
@@ -312,13 +313,14 @@ a{color:inherit}
 /* « à venir » ne se coupe pas en deux lignes dans le menu */
 
 /* encadré Confidentialité et souveraineté (même gabarit que la documentation) */
-.hero.trust .content{max-width:78%}
+.hero.trust .content{max-width:80%}
+.hero.trust ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 28px}
 .hero.trust h2{margin-bottom:8px}
 .hero.trust ul{margin:0;padding:0;list-style:none}
 .hero.trust li{position:relative;padding-left:16px;margin:0 0 5px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .hero.trust li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--pixel);opacity:.75}
 .hero.trust .shield{position:absolute;right:16px;bottom:-14px;width:118px;height:138px;color:var(--pixel);opacity:.16}
-@media(max-width:640px){.hero.trust .content{max-width:100%}.hero.trust .shield{opacity:.08}}
+@media(max-width:640px){.hero.trust ul{grid-template-columns:1fr}.hero.trust .content{max-width:100%}.hero.trust .shield{opacity:.08}}
 .hero.trust .trustlink{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--photon);text-decoration:none}
 .hero.trust .trustlink:hover{text-decoration:underline}
 
@@ -406,18 +408,6 @@ a{color:inherit}
                 <li data-i18n="home.trust.li3">Aucun traceur, aucune publicité, aucune mesure d'audience.</li>
               </ul>
               <a class="trustlink" href="confidentialite.html" data-i18n="home.trust.link">Politique de confidentialité →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="doccol">
-          <p class="grouphead"><span class="dot"></span><span data-i18n="home.doc">Documentation</span></p>
-          <div class="hero">
-            <span class="earth" aria-hidden="true"></span>
-            <div class="content">
-              <h2><span data-i18n="home.hero.h2a">Analysez la performance de vos</span> <span class="cool" data-i18n="home.hero.h2b">instruments d'imagerie</span></h2>
-              <p data-i18n="home.hero.p">Créez vos instruments, configurez vos scénarios et obtenez des métriques détaillées sur la qualité de vos images.</p>
-              <a href="hypotheses.html" data-i18n="home.hero.link">Voir les hypothèses physiques du modèle →</a>
             </div>
           </div>
         </div>

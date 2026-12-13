@@ -9,6 +9,7 @@
 //     <div class="topbar"></div>                    (rempli ensuite par la page avec nysaTopbar(session))
 //     <script src="app-shell.js"></script>
 //
+// 13/12/2026 : le logo du menu ramène à l'accueil du site (index.html).
 // data-nav : entrée du menu à mettre en avant : new, results, instruments, compare, admin, studies,
 //            notebook, hypotheses.
 // Les identifiants utilisés par les pages sont conservés : userBox, userChip, userAvatar, userEmail,
@@ -41,7 +42,7 @@
   if(side){
     side.id = side.id || "sideMenu";
     side.innerHTML =
-      "<div class=\"brand\">" + I.logo + "<span><div class=\"name\">Nysa</div></span></div>" +
+      "<a class=\"brand\" href=\"index.html\" aria-label=\"Nysa\">" + I.logo + "<span><div class=\"name\">Nysa</div></span></a>" +
       "<a class=\"navnew" + (page === "new" ? " active" : "") + "\" href=\"simulations.html\">" + I.new_ + "<span data-tx>Nouvelle simulation</span></a>" +
       "<p class=\"navgroup first\" data-tx>Simulations</p>" +
       "<ul class=\"navlist\">" +

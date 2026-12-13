@@ -350,8 +350,13 @@ button{font-family:inherit}
 .renbtn:hover{border-color:var(--pixel);color:var(--pixel)}
 /* 07/10/2026 — date du résultat sous son titre, en toutes lettres et à l'heure locale */
 .ressub{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
-.resultsempty{color:var(--muted);font-size:13.5px;grid-column:1/-1;padding:30px 0}
-.resultsempty a{color:var(--pixel);text-decoration:none}
+/* 13/12/2026 : en-tête de la liste avec le bouton de lancement, et état vide en carte avec un vrai bouton */
+.listhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.simbtn{border:1px solid var(--photon);background:var(--photon);color:#FFFFFF;font-family:var(--mono);font-size:13px;font-weight:600;
+  letter-spacing:.04em;padding:11px 20px;border-radius:5px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;flex:none}
+.resultsempty{grid-column:1/-1;margin:10px 0 0;padding:34px 26px;background:var(--panel);border:1px dashed var(--line);border-radius:6px;
+  color:var(--muted);font-size:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.resultsempty .simbtn{margin:0}
 
 .rpanel{background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;padding:13px 15px;
   margin-bottom:12px;flex:none}
@@ -580,9 +585,15 @@ button{font-family:inherit}
 
       <!-- ============ Vue liste (resultats.html sans ?id=) ============ -->
       <div id="listView">
-        <p class="eyebrow" data-i18n="res.eyebrow">Résultats</p>
-        <h1 data-i18n="res.h1">Mes résultats</h1>
-        <p class="pagesub" style="margin-bottom:14px" data-i18n="res.sub">Retrouvez vos simulations sauvegardées.</p>
+        <!-- 13/12/2026 : bouton « Nouvelle simulation » en haut à droite, comme « Créer un instrument » sur Mes instruments -->
+        <div class="listhead">
+          <div>
+            <p class="eyebrow" data-i18n="res.eyebrow">Résultats</p>
+            <h1 data-i18n="res.h1">Mes résultats</h1>
+            <p class="pagesub" style="margin-bottom:0" data-i18n="res.sub">Retrouvez vos simulations sauvegardées.</p>
+          </div>
+          <a class="simbtn" href="simulations.html">+ <span data-tx>Nouvelle simulation</span></a>
+        </div>
         <div class="impbar">
           <button type="button" class="renbtn" id="btnImport" data-i18n="res.import.btn">Importer un résultat</button>
           <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -1195,8 +1206,8 @@ async function renderResultsList(){
     return;
   }
   if(!results || results.length === 0){
-    grid.innerHTML = "<p class='resultsempty'>" + t("res.empty.a") +
-      "<a href='simulations.html'>" + t("res.empty.link") + "</a>" + t("res.empty.b") + "</p>";
+    grid.innerHTML = "<div class='resultsempty'><span>" + t("res.empty.a") + "</span>" +
+      "<a class='simbtn' href='simulations.html'>" + t("res.empty.link") + " →</a></div>";
     return;
   }
 
