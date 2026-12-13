@@ -9,7 +9,7 @@
 // donnée (format "AAAA-MM-JJ", dernier jour d'affichage inclus). Laisser ""
 // pour ne pas fixer de date.
 // ============================================================================
-var BETA_ACTIVE = true;
+var BETA_ACTIVE = false;   // 13/12/2026 : fin de la bêta, bandeau retiré de tout le site
 var BETA_END = "";
 // Les textes du bandeau sont dans i18n.js (clés beta.chip, beta.text, beta.feedback),
 // en français et en anglais. Sans i18n.js, le bandeau ne s'affiche pas.
