@@ -777,7 +777,7 @@ var I18N = {
 
   // mot de passe oublié (login.html)
   "login.legal.a":       { fr: "En créant un compte, vous acceptez les ", en: "By creating an account, you accept the " },
-  "login.legal.terms":   { fr: "conditions d'essai", en: "beta terms" },
+  "login.legal.terms":   { fr: "conditions générales", en: "general terms" },
   "login.legal.b":       { fr: " et la ", en: " and the " },
   "login.legal.privacy": { fr: "politique de confidentialité", en: "privacy policy" },
   "home.trust.link":     { fr: "Politique de confidentialité →", en: "Privacy policy →" },
@@ -1299,6 +1299,7 @@ var I18N_TEXT = {
   "Sur devis": "On quotation",
   "Les métriques associées": "Associated metrics",
   "MTF, PSF, SNR et budget de bruit, par bande et dans toutes les directions": "MTF, PSF, SNR and noise budget, per band and in every direction",
+  "Mentions légales et conditions générales | Nysa": "Legal Notice and General Terms | Nysa",
   "PAGE 01": "PAGE 01",
   "PAGE 02": "PAGE 02",
   "PAGE 03": "PAGE 03",
