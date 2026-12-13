@@ -201,6 +201,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
 
+.foot{grid-template-columns:1.5fr 1.5fr 1fr;margin-top:0}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -221,11 +224,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
 <main>
 <article>
 <header class="art top">
-  <a class="back" data-tx href="index.html#carnet">← Carnet d'expériences</a>
-  <div class="meta"><span data-tx>PLANCHE 01</span> · <span data-tx>Optique</span></div>
+  <a class="back" href="index.html#carnet">← <span data-tx>Carnet d'expériences</span></a>
+  <div class="meta"><span data-tx>PAGE 01</span> · <span data-tx>Optique</span></div>
   <h1 class="title" id="h1" data-tx>Même GSD, netteté différente ?</h1>
   <p class="deck" lang="en" data-l="en">Two simulated images with the same pixel size on the ground, and a very different amount of detail.</p><p class="deck" lang="fr" data-l="fr">Deux images simulées avec le même pixel au sol, et pourtant un niveau de détail très différent.</p><p class="deck" lang="de" data-l="de">Zwei simulierte Bilder mit derselben Pixelgröße am Boden, aber sehr unterschiedlichem Detailgrad.</p><p class="deck" lang="es" data-l="es">Dos imágenes simuladas con el mismo tamaño de píxel en el suelo, y un nivel de detalle muy distinto.</p><p class="deck" lang="it" data-l="it">Due immagini simulate con lo stesso pixel a terra, ma con un livello di dettaglio molto diverso.</p>
-  <div class="byline"><b>Flora Gabriagues</b><span class="sep"></span><span lang="en" data-l="en">3 min read</span><span lang="fr" data-l="fr">3 min de lecture</span><span lang="de" data-l="de">3 Min. Lesezeit</span><span lang="es" data-l="es">3 min de lectura</span><span lang="it" data-l="it">3 min di lettura</span><span class="sep"></span><span lang="en" data-l="en">December 2026</span><span lang="fr" data-l="fr">décembre 2026</span><span lang="de" data-l="de">Dezember 2026</span><span lang="es" data-l="es">diciembre de 2026</span><span lang="it" data-l="it">dicembre 2026</span></div>
+  <div class="byline"><b>Flora Gabriagues</b><span class="sep"></span><span lang="en" data-l="en"><span data-min="01">3</span> min read</span><span lang="fr" data-l="fr"><span data-min="01">3</span> min de lecture</span><span lang="de" data-l="de"><span data-min="01">3</span> Min. Lesezeit</span><span lang="es" data-l="es"><span data-min="01">3</span> min de lectura</span><span lang="it" data-l="it"><span data-min="01">3</span> min di lettura</span><span class="sep"></span><span lang="en" data-l="en">December 2026</span><span lang="fr" data-l="fr">décembre 2026</span><span lang="de" data-l="de">Dezember 2026</span><span lang="es" data-l="es">diciembre de 2026</span><span lang="it" data-l="it">dicembre 2026</span></div>
 </header>
 
 <!-- BLOC FIXE : question -->
@@ -290,7 +293,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   <section class="redo"><h2 lang="en" data-l="en">Redo it in your space</h2><h2 lang="fr" data-l="fr">Refaites-le dans votre espace</h2><h2 lang="de" data-l="de">Stellen Sie es in Ihrem Bereich nach</h2><h2 lang="es" data-l="es">Repítalo en su espacio</h2><h2 lang="it" data-l="it">Lo rifaccia nel suo spazio</h2><p lang="en" data-l="en">Start from the same scene, choose your own instrument, change one setting and compare.</p><p lang="fr" data-l="fr">Partez de la même scène, choisissez votre propre instrument, changez un réglage et comparez.</p><p lang="de" data-l="de">Starten Sie mit derselben Szene, wählen Sie Ihr eigenes Instrument, ändern Sie eine Einstellung und vergleichen Sie.</p><p lang="es" data-l="es">Parta de la misma escena, elija su propio instrumento, cambie un ajuste y compare.</p><p lang="it" data-l="it">Parta dalla stessa scena, scelga il suo strumento, cambi un'impostazione e confronti.</p><a class="btn" lang="en" data-l="en" href="espace-personnel.html?invite=1">Open in my space →</a><a class="btn" lang="fr" data-l="fr" href="espace-personnel.html?invite=1">Ouvrir dans mon espace →</a><a class="btn" lang="de" data-l="de" href="espace-personnel.html?invite=1">In meinem Bereich öffnen →</a><a class="btn" lang="es" data-l="es" href="espace-personnel.html?invite=1">Abrir en mi espacio →</a><a class="btn" lang="it" data-l="it" href="espace-personnel.html?invite=1">Apri nel mio spazio →</a><span class="rnote" lang="en" data-l="en">Free during the beta.</span><span class="rnote" lang="fr" data-l="fr">Gratuit pendant la bêta.</span><span class="rnote" lang="de" data-l="de">Während der Beta kostenlos.</span><span class="rnote" lang="es" data-l="es">Gratis durante la beta.</span><span class="rnote" lang="it" data-l="it">Gratuito durante la beta.</span></section>
 
 <!-- BLOC FIXE : planche suivante -->
-  <div class="nextp"><div class="k"><span lang="en" data-l="en">Next plate</span><span lang="fr" data-l="fr">Planche suivante</span><span lang="de" data-l="de">Nächste Tafel</span><span lang="es" data-l="es">Siguiente lámina</span><span lang="it" data-l="it">Prossima tavola</span></div><div class="pn meta"><span data-tx>PLANCHE 02</span> · <span data-tx>Optique et pixel</span></div><div class="t" data-tx>Où sont passés les détails ?</div><div class="s" data-tx>bientôt</div></div>
+  <div class="nextp"><div class="k"><span lang="en" data-l="en">Next page</span><span lang="fr" data-l="fr">Page suivante</span><span lang="de" data-l="de">Nächste Seite</span><span lang="es" data-l="es">Siguiente página</span><span lang="it" data-l="it">Pagina successiva</span></div><div class="pn meta"><span data-tx>PAGE 02</span> · <span data-tx>Optique et pixel</span></div><div class="t" data-tx>Où sont passés les détails ?</div><div class="s" data-tx>bientôt</div></div>
   <p class="credit" lang="en" data-l="en">Scenes: IGN, BD ORTHO® 2023, Etalab Open Licence 2.0. Images simulated with Nysa.</p><p class="credit" lang="fr" data-l="fr">Scènes : IGN, BD ORTHO® 2023, Licence Ouverte Etalab 2.0. Images simulées avec Nysa.</p><p class="credit" lang="de" data-l="de">Szenen: IGN, BD ORTHO® 2023, Etalab Open Licence 2.0. Bilder simuliert mit Nysa.</p><p class="credit" lang="es" data-l="es">Escenas: IGN, BD ORTHO® 2023, Licencia Abierta Etalab 2.0. Imágenes simuladas con Nysa.</p><p class="credit" lang="it" data-l="it">Scene: IGN, BD ORTHO® 2023, Licenza Aperta Etalab 2.0. Immagini simulate con Nysa.</p>
 </div>
 </article>
@@ -298,13 +301,13 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <section class="fin"><div class="fin-in">
 <div class="foot">
-<div><div class="n">Nysa</div><div data-tx style="color:var(--mut)">Simulation d'images d'observation de la Terre. Du photon au pixel.</div></div>
-<div><div class="k" data-tx>MÉTHODE</div><a data-tx href="hypotheses.html">Hypothèses et sources</a></div>
-<div><div class="k" data-tx>SCÈNES</div>BD ORTHO® IGN 2023, Etalab 2.0</div>
+<div><div class="n">Nysa</div><div data-tx style="color:var(--mut)">Simulation d'images d'observation de la Terre.</div></div>
+<div><div class="k" data-tx>IMAGES SOURCES</div>BD ORTHO® IGN 2023, Licence Ouverte Etalab 2.0</div>
 <div><div class="k" data-tx>CONTACT</div><a href="mailto:contact@nysa-imaging.com">contact@nysa-imaging.com</a><br><a data-tx href="conditions.html">Mentions légales</a> · <a data-tx href="confidentialite.html">Confidentialité</a></div>
 </div>
 </div></section>
 
+<script src="carnet.js"></script>
 <script>
 /* thème : clair par défaut, comme l'accueil */
 try {
