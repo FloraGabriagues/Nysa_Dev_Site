@@ -228,7 +228,8 @@ em{font-style:italic}
 
 
 /* ---------- haut de page : phrase, bouton, aides du panneau ---------- */
-.hero .sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);max-width:34ch;margin:16px 0 0}
+.hero .sub{font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);max-width:none;margin:16px 0 0}
+@media(min-width:1001px){.hero .sub{white-space:nowrap}}
 .hero-cta{margin-top:22px;pointer-events:auto}
 .hero-cta .btn{background:#fff;color:#111}
 .panel{position:relative}
