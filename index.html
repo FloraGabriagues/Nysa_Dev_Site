@@ -82,7 +82,9 @@ em{font-style:italic}
 .nav .langswitch select option{color:#111;background:#fff}
 .nav .langswitch img{display:none}
 #prog{position:fixed;top:0;left:0;width:100%;height:2px;transform-origin:0 0;transform:scaleX(0);background:var(--acc);z-index:80;pointer-events:none}
-.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:16px;mix-blend-mode:difference;color:#fff}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:16px;color:var(--fg);transition:color .3s}
+/* 13/12/2026 : plus de fusion (le point actif virait à l'orange sur l'eau) : blancs sur l'image du haut, encre ailleurs */
+.dots.onimg{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
 .dots a{display:block;width:10px;height:10px;border:1px solid currentColor;border-radius:50%;position:relative;transition:background .3s,transform .3s var(--ease)}
 .dots a.on{background:currentColor;transform:scale(1.25)}
 .dots a:hover{transform:scale(1.5)}
@@ -107,7 +109,7 @@ em{font-style:italic}
 .chip{position:absolute;top:100px;z-index:3;pointer-events:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.5);transition:opacity .8s var(--ease)}
 .hero.touched .chip{opacity:0}
 .chip.l{left:var(--gut)} .chip.r{right:var(--gut)}
-.hero-in{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:1296px;width:100%;margin:0 auto;padding:150px var(--gut) 26px;pointer-events:none}
+.hero-in{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:calc(1296px + 2 * var(--gut));width:100%;margin:0 auto;padding:150px var(--gut) 26px;pointer-events:none}
 .hero-main{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
 .hero-l{flex:1 1 520px}
 .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.8);padding:5px 10px;margin-bottom:22px}
@@ -686,7 +688,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 </svg></div>
 
 <div id="prog" aria-hidden="true"></div>
-<nav class="dots" aria-label="Sections" data-tx-aria><a href="#hero" data-s="hero" aria-label="Simulateur"><span data-tx>Simulateur</span></a><a href="#instrument" data-s="instrument" aria-label="Instrument"><span data-tx>Instrument</span></a><a href="#methode" data-s="methode" aria-label="Méthode"><span data-tx>Méthode</span></a><a href="#carnet" data-s="carnet" aria-label="Cas d'usage"><span data-tx>Cas d'usage</span></a></nav>
+<nav class="dots onimg" aria-label="Sections" data-tx-aria><a href="#hero" data-s="hero" aria-label="Simulateur"><span data-tx>Simulateur</span></a><a href="#instrument" data-s="instrument" aria-label="Instrument"><span data-tx>Instrument</span></a><a href="#methode" data-s="methode" aria-label="Méthode"><span data-tx>Méthode</span></a><a href="#carnet" data-s="carnet" aria-label="Cas d'usage"><span data-tx>Cas d'usage</span></a></nav>
 
 <header class="nav" id="nav"><div class="nav-in">
 <a class="brand" href="index.html" aria-label="Nysa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48"><g fill="currentColor"><path d="M24 4A20 20 0 0 0 24 44V32.5A8.5 8.5 0 0 1 24 15.5Z"/><rect x="24.4" y="4.4" width="3.2" height="3.2"/><rect x="24.4" y="8.4" width="3.2" height="3.2"/><rect x="24.4" y="12.4" width="3.2" height="3.2"/><rect x="24.4" y="32.4" width="3.2" height="3.2"/><rect x="24.4" y="36.4" width="3.2" height="3.2"/><rect x="24.4" y="40.4" width="3.2" height="3.2"/><rect x="28.4" y="4.4" width="3.2" height="3.2"/><rect x="28.4" y="8.4" width="3.2" height="3.2"/><rect x="28.4" y="12.4" width="3.2" height="3.2"/><rect x="28.4" y="32.4" width="3.2" height="3.2"/><rect x="28.4" y="36.4" width="3.2" height="3.2"/><rect x="28.4" y="40.4" width="3.2" height="3.2"/><rect x="32.4" y="8.4" width="3.2" height="3.2"/><rect x="32.4" y="12.4" width="3.2" height="3.2"/><rect x="32.4" y="16.4" width="3.2" height="3.2"/><rect x="32.4" y="20.4" width="3.2" height="3.2"/><rect x="32.4" y="24.4" width="3.2" height="3.2"/><rect x="32.4" y="28.4" width="3.2" height="3.2"/><rect x="32.4" y="32.4" width="3.2" height="3.2"/><rect x="32.4" y="36.4" width="3.2" height="3.2"/><rect x="36.4" y="8.4" width="3.2" height="3.2"/><rect x="36.4" y="12.4" width="3.2" height="3.2"/><rect x="36.4" y="16.4" width="3.2" height="3.2"/><rect x="36.4" y="20.4" width="3.2" height="3.2"/><rect x="36.4" y="24.4" width="3.2" height="3.2"/><rect x="36.4" y="28.4" width="3.2" height="3.2"/><rect x="36.4" y="32.4" width="3.2" height="3.2"/><rect x="36.4" y="36.4" width="3.2" height="3.2"/><rect x="40.4" y="16.4" width="3.2" height="3.2"/><rect x="40.4" y="20.4" width="3.2" height="3.2"/><rect x="40.4" y="24.4" width="3.2" height="3.2"/><rect x="40.4" y="28.4" width="3.2" height="3.2"/></g></svg><b>Nysa</b></a>
@@ -733,7 +735,6 @@ var SDIR="img/accueil/scenes/"+SCN.id+"/";
 </div>
 </div>
 </div>
-<a class="cue" href="#instrument" aria-label="Défiler" data-tx-aria><span data-tx>Défiler</span><i></i></a>
 </section>
 
 <section class="s2 sec" id="instrument"><div class="s2-in">
@@ -884,6 +885,16 @@ function render(){
   $("simwrap").style.clipPath = "inset(0 0 0 " + w + ")";
   $("wline").style.left = w; $("whandle").style.left = w;
 }
+/* 13/12/2026 : le trait du curseur s'arrête au-dessus du titre au lieu de le traverser (sauf sur téléphone, où le titre est sous l'image) */
+function fitLine(){
+  var hero = $("hero"), h1 = hero.querySelector(".hero-l"), ln = $("wline");   // .hero-l : sans le décalage de l'apparition du titre
+  if(window.innerWidth <= 760){ ln.style.bottom = ""; return; }
+  var gap = hero.getBoundingClientRect().bottom - h1.getBoundingClientRect().top + 18;
+  ln.style.bottom = Math.max(0, gap) + "px";
+}
+window.addEventListener("resize", fitLine);
+window.addEventListener("load", fitLine);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitLine);
 var S0 = { D: 0.32, g: 3, W: 60, tdi: 3 };
 function mark(id){ ["D","g","W","tdi"].forEach(function(k){ $("c_" + k).classList.toggle("on", k === id); }); }
 function set(p){ for(var k in p) S[k] = p[k]; render(); }
@@ -893,6 +904,7 @@ $("W").addEventListener("input", function(){ mark("W"); set({ W: +this.value });
 $("tdi").addEventListener("input", function(){ mark("tdi"); set({ tdi: +this.value }); });
 $("wipe").addEventListener("input", function(){ stopAuto(); set({ wipe: +this.value }); });
 render();
+fitLine();
 /* Le curseur de comparaison se promène tout seul ; au premier clic ou toucher, l'utilisateur reprend la main pour de bon */
 var auto = !reduce, t0 = 0;
 function stopAuto(){ auto = false; $("hero").classList.add("touched"); }
@@ -982,6 +994,7 @@ if("IntersectionObserver" in window){
   var act = new IntersectionObserver(function(es){
     es.forEach(function(en){ if(en.isIntersecting){
       dots.forEach(function(d){ d.classList.toggle("on", d.getAttribute("data-s") === en.target.id); });
+      var dotsBox = document.querySelector(".dots"); if(dotsBox) dotsBox.classList.toggle("onimg", en.target.id === "hero");
       navLinks.forEach(function(a){ var on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("on", on); if(on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     } });
   }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
