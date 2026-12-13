@@ -1518,18 +1518,7 @@ function hasSimAccess(){
 }
 function paymentPending(){ return !!entitlement && entitlement.subscription_status === "past_due"; }
 async function loadEntitlement(){
-  // 05/10/2026 — bêta gratuite : tout compte reçoit l'accès au simulateur
-  // jusqu'à la fin de la bêta. C'est la base qui l'accorde (fonction
-  // claim_beta_access, cf. beta-gratuite.sql) : elle écrit une vraie ligne
-  // d'abonnement, celle que le serveur de simulation vérifie. Elle ne fait
-  // rien pour un abonné payant, ni après la date de fin. Si la fonction
-  // n'existe pas encore, l'appel échoue sans conséquence.
-  try {
-    if(typeof supabaseClient.rpc === "function"){
-      var betaRes = await supabaseClient.rpc("claim_beta_access");
-      if(betaRes && betaRes.error) console.warn("Accès bêta non accordé :", betaRes.error.message);
-    }
-  } catch(e){ console.warn("Accès bêta non accordé :", e); }
+  // 13/12/2026 : fin de la bêta. L'appel à claim_beta_access (accès gratuit donné à tout compte) est retiré.
   try {
     var { data, error } = await supabaseClient
       .from("account_entitlements")
@@ -1695,14 +1684,15 @@ function validateConditions(show){
   return !firstBad;
 }
 
-// 12/10/2026 : limite de simulations par semaine glissante (plan bêta). Le serveur la fait respecter (main.py,
-// _BETA_WEEKLY_LIMIT) ; ici on l'affiche, et on grise le bouton quand elle est atteinte. L'administrateur n'en a pas,
+// 12/10/2026 : limite de simulations par semaine glissante. Le serveur la fait respecter (main.py,
+// _BETA_WEEKLY_LIMIT et _PAID_WEEKLY_LIMIT) ; ici on l'affiche, et on grise le bouton quand elle est atteinte.
+// 13/12/2026 : étendue aux abonnés (30), les anciens comptes bêta gardent 20. L'administrateur n'en a pas,
 // ni le compte marqué unlimited_simulations (compte des tests automatiques, 19/10/2026).
-var QUOTA_MAX = 20;        // même valeur que _BETA_WEEKLY_LIMIT dans main.py
+function quotaMax(){ return (entitlement && entitlement.beta_access === true) ? 20 : 30; }   // mêmes valeurs que main.py
 var quotaMsg = "";
 var quotaUsed = null;      // dates (ms) des simulations réussies des 7 derniers jours ; null = sans objet ou illisible
-function quotaApplies(){ return !!entitlement && !entitlement.isAdmin && entitlement.beta_access === true && entitlement.unlimited_simulations !== true; }
-function quotaFull(){ return quotaApplies() && quotaUsed !== null && quotaUsed.length >= QUOTA_MAX; }
+function quotaApplies(){ return !!entitlement && !entitlement.isAdmin && entitlement.unlimited_simulations !== true && (entitlement.beta_access === true || entitlement.plan === "individuel" || entitlement.plan === "equipe"); }
+function quotaFull(){ return quotaApplies() && quotaUsed !== null && quotaUsed.length >= quotaMax(); }
 async function loadQuota(){
   var note = document.getElementById("quotaNote");
   quotaUsed = null;
@@ -1718,16 +1708,16 @@ async function loadQuota(){
   if(quotaUsed === null){ note.hidden = true; updatePanelButton(); return; }
   var n = quotaUsed.length;
   note.hidden = false;
-  note.classList.toggle("full", n >= QUOTA_MAX);
-  note.classList.toggle("warn", n >= QUOTA_MAX * 0.8 && n < QUOTA_MAX);
+  note.classList.toggle("full", n >= quotaMax());
+  note.classList.toggle("warn", n >= quotaMax() * 0.8 && n < quotaMax());
   document.getElementById("quotaLabel").textContent = t("sim.quota");
-  document.getElementById("quotaVal").textContent = n + " / " + QUOTA_MAX;
-  document.getElementById("quotaFill").style.width = Math.min(100, Math.round(100 * n / QUOTA_MAX)) + "%";
+  document.getElementById("quotaVal").textContent = n + " / " + quotaMax();
+  document.getElementById("quotaFill").style.width = Math.min(100, Math.round(100 * n / quotaMax())) + "%";
   var fm = document.getElementById("quotaFullMsg");
   quotaMsg = "";
-  if(n >= QUOTA_MAX){
-    var freeAt = new Date(quotaUsed[n - QUOTA_MAX] + 7 * 24 * 3600 * 1000);
-    quotaMsg = t("sim.quota.full", { max: QUOTA_MAX,
+  if(n >= quotaMax()){
+    var freeAt = new Date(quotaUsed[n - quotaMax()] + 7 * 24 * 3600 * 1000);
+    quotaMsg = t("sim.quota.full", { max: quotaMax(),
       date: freeAt.toLocaleString(nysaLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) });
   }
   fm.textContent = quotaMsg;
