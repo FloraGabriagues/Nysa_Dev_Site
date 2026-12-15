@@ -10,9 +10,20 @@
 // Stripe est la seule référence ; la valeur en base peut être en retard
 // (webhook pas encore arrivé) ou fausse (modifiée à la main).
 //
+// 13/12/2026 — fin de la bêta, abonnement réservé aux professionnels :
+//   - nom de l'entreprise ou de l'organisme obligatoire (il figure sur les factures) ;
+//   - adresse de facturation obligatoire ;
+//   - case obligatoire : acceptation des conditions générales et souscription pour une activité professionnelle.
+// Ces trois réglages ne touchent que cette page de paiement : le webhook et le reste ne changent pas.
+// La case à cocher (consent_collection) n'est possible qu'une fois le compte Stripe activé et l'adresse des
+// conditions renseignée dans Stripe (Paramètres, Informations publiques). En attendant, la même phrase est
+// affichée au-dessus du bouton de paiement, sans case. Pour passer à la case, sans toucher au code :
+// secret STRIPE_TERMS_CHECKBOX = 1 dans Supabase (Edge Functions, Secrets).
+//
 // Secrets nécessaires :
 //   STRIPE_SECRET_KEY
 //   STRIPE_PRICE_INDIVIDUEL
+//   STRIPE_TERMS_CHECKBOX   (facultatif, 1 = case obligatoire des conditions, cf. plus haut)
 //   SITE_URL                (ex: https://tonsite.github.io/Online_EO_Simulator)
 //   SUPABASE_URL
 //   SUPABASE_ANON_KEY
@@ -27,6 +38,7 @@ const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
 
 const SITE_URL = Deno.env.get("SITE_URL")!;
 const PRICE_ID = Deno.env.get("STRIPE_PRICE_INDIVIDUEL")!;
+const TERMS_CHECKBOX = Deno.env.get("STRIPE_TERMS_CHECKBOX") === "1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*", // restreins à ton domaine en prod
@@ -162,8 +174,23 @@ Deno.serve(async (req) => {
       customerId = customer.id;
     }
 
-    // 4. Créer la session Checkout.
-    const session = await stripe.checkout.sessions.create({
+    // 4. Texte de la case à cocher, dans la langue du compte (français, sinon anglais).
+    const lang = (user.user_metadata && user.user_metadata.lang) || "en";
+    const termsUrl = `${SITE_URL}/conditions.html`;
+    const consentText = lang === "fr"
+      ? `J'accepte les [conditions générales](${termsUrl}) et je souscris pour mon activité professionnelle.`
+      : `I accept the [general terms](${termsUrl}) and I am subscribing for my professional activity.`;
+    // Sans case (compte Stripe pas encore activé) : la même déclaration, au-dessus du bouton de paiement.
+    const submitText = lang === "fr"
+      ? `En vous abonnant, vous acceptez les [conditions générales](${termsUrl}) et déclarez souscrire pour votre activité professionnelle.`
+      : `By subscribing, you accept the [general terms](${termsUrl}) and declare that you are subscribing for your professional activity.`;
+
+    // 5. Créer la session Checkout.
+    // name_collection est récent (version d'API 2025-09-30.clover) : cette version est demandée pour cet appel
+    // seulement, sans changer celle du reste de la fonction ni du webhook. Les paramètres sont passés sans contrôle
+    // de type (as any), la bibliothèque stripe@17 ne connaissant pas encore name_collection.
+    // deno-lint-ignore no-explicit-any
+    const params: any = {
       mode: "subscription",
       customer: customerId,
       line_items: [{ price: PRICE_ID, quantity: 1 }],
@@ -175,7 +202,19 @@ Deno.serve(async (req) => {
       allow_promotion_codes: true,
       // TVA : à activer une fois Stripe Tax configuré côté dashboard.
       // automatic_tax: { enabled: true },
-    });
+      locale: lang === "fr" ? "fr" : "auto",
+      // Abonnement réservé aux professionnels (13/12/2026)
+      name_collection: { business: { enabled: true, optional: false } },
+      billing_address_collection: "required",
+      customer_update: { address: "auto", name: "auto" },
+    };
+    if (TERMS_CHECKBOX) {
+      params.consent_collection = { terms_of_service: "required" };
+      params.custom_text = { terms_of_service_acceptance: { message: consentText } };
+    } else {
+      params.custom_text = { submit: { message: submitText } };
+    }
+    const session = await stripe.checkout.sessions.create(params, { apiVersion: "2025-09-30.clover" });
 
     return json({ url: session.url });
   } catch (err) {
